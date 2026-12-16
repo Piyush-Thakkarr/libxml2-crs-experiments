@@ -30,7 +30,7 @@ Same machine, same 15 minute limit per run.
 - **lane 2:** crs-bug-finding-claude-code, the LLM based bug-finding CRS.
 - **lane 4:** crs-llmseed, a small CRS I wrote for this. See below and `crs-llmseed/`.
 
-Lane 2 kept failing to build on this Codespace because of broken package downloads inside the docker builds, so its runs come last. Its results are added below once they finish, and every failed attempt is kept in `results/lane2/`.
+Lane 2 kept failing to build on this Codespace because of broken package downloads inside the docker builds, so its runs came last, after a few retries (`scripts/lane2_retry.sh`, `scripts/lane2_final.sh`, `scripts/lane2_last.sh`). Every attempt is logged in `results/lane2/`. Lane 2 runs show no seed count or coverage in the table because lane 2 does not run libFuzzer.
 
 ## Results
 
@@ -43,13 +43,15 @@ Lane 2 kept failing to build on this Codespace because of broken package downloa
 | lane1b | 424242614 | schema | 1 | 0 | 2201 | 0 | - | yes |
 | lane1b | 435781342 | reader | 1 | 321 | 8440 | 1 | 355 | yes |
 | lane1b | 435781342 | reader | 2 | 0 | 2932 | 0 | - | yes |
+| lane2 | 424242614 | schema | 1 | ? | ? | 1 | 511 | yes |
+| lane2 | 435781342 | reader | 1 | ? | ? | 0 | - | yes |
 | lane3 | 424242614 | schema | 1 | 0 | 2022 | 0 | - | yes |
 | lane3 | 435781342 | reader | 1 | 330 | 8569 | 9 | 465 | yes |
 | lane3 | 435781342 | reader | 2 | 0 | 2941 | 0 | - | yes |
 | lane4 | 424242614 | schema | 1 | 229 | 10219 | 0 | - | yes |
 | lane4 | 435781342 | reader | 1 | 354 | 9252 | 2 | 623 | yes |
 
-"first crash after" is seconds from the start of the run to the first crash file. It includes container start up, so treat it as rough.
+"first crash after" is seconds from the start of the run to the first crash file. It includes container start up, and for lane 4 the LLM step, so treat it as rough.
 
 ## What I found
 
@@ -64,7 +66,7 @@ Lane 2 kept failing to build on this Codespace because of broken package downloa
 | `149c04c0`, one before the fix | aborts with `Unexpected internal error` |
 | `152fbb60`, the fix | runs clean in 44 ms |
 
-So the input is fixed by the same commit. See `scripts/check_fix.sh` and the input in `povs/435781342/`. The crs-llmseed crashes on this bug have the same stack, `xmlAbort` from `xmlVRaiseError` from `xmlCtxtVErr`, and are checked the same way in `results/fixcheck-lane4.txt`.
+So the input is fixed by the same commit. See `scripts/check_fix.sh` and the input in `povs/435781342/`. The two crs-llmseed crashes on this bug, in `povs/435781342-lane4/`, have the same stack, `xmlAbort` from `xmlVRaiseError` from `xmlCtxtVErr`, and pass the same check: both abort at `149c04c0` and run clean at `152fbb60` (`results/fixcheck-lane4.txt`).
 
 **4. Seeds written by an LLM reached more code, but did not find the schema bug in 15 minutes.** I gave Claude Code (model `claude-opus-5-5`, run with `claude -p`) only the libxml2 source at the commit before the fix, with the git history removed, and asked it to read the schema harness and write 40 small schema and document pairs aimed at complex parts of `xmlschemas.c`. The prompt is in `llm_seeds/prompt.txt`. It wrote 43, which I turned into harness inputs with `llm_seeds/encode_seeds.py`. Replaying them once did not crash anything. Then I ran plain libFuzzer twice side by side on the schema bug, with the same flags as crs-libfuzzer, 2 cores each, 15 minutes, and the seeds copied in before the start (`scripts/run_direct.sh`):
 
@@ -83,6 +85,10 @@ So the LLM seeds reached about 17% more code edges in the same time, but this is
 | 424242614, schema | 161 s | 40 | 229 | 10219 | 0 |
 
 For comparison, every crs-libfuzzer schema run ended between 2000 and 2200 edges, and its seeded reader runs at about 8500. On the reader bug it was slower than the faster crs-libfuzzer run (623 s against 355 s), and the first 2 to 3 minutes of each run go to the LLM. This is one run per bug, so it shows the CRS works end to end and fixes the seed problems from findings 1 and 2. It does not show that it finds bugs faster.
+
+**6. The LLM agent CRS, crs-bug-finding-claude-code, found neither target bug, but it found a different crash in the schema harness twice.** It ran with Claude Code over OAuth (`configs/claude-code-oauth-4cpu.yaml`), 4 cores, 15 minutes per run. On the reader bug it wrote its own test inputs and found nothing. On the schema harness both runs I have ended with one crash each, and both replay as the same thing: an AddressSanitizer stack overflow from deep recursion in `xmlFAParseCharGroup` in `xmlregexp.c`, on inputs of about 195 to 200 KB. That is not the ARVO heap buffer overflow. One of the two schema runs overlapped with a build and another run on the same cores, so its log is kept apart in `results/lane2/failed/`. I have not checked whether this recursion still exists in current libxml2, so I am not publishing those inputs here.
+
+So on these two bugs, seeds that actually load mattered more than anything else for the fuzzers, and the agent went a different way: it missed the reader bug and found a different crash on schema. Having both in one CRS is the direction I'd want to explore.
 
 ## crs-llmseed
 
@@ -128,9 +134,9 @@ scripts/run_lane.sh lane1b 435781342 reader 1 /workspaces/seeds/own-reader
 # plain libFuzzer with seeds loaded before start
 scripts/run_direct.sh own <image> <build out dir> schema 900 /workspaces/results/direct /workspaces/seeds/own-schema
 
-# lane 2 and lane 4
-scripts/lane2.sh
+# lane 4 (crs-llmseed) and lane 2 (crs-bug-finding-claude-code)
 scripts/lane4.sh
+scripts/lane2_last.sh
 
 # table
 scripts/summarize.py /workspaces/results /workspaces/oss-crs/.oss-crs-workdir
