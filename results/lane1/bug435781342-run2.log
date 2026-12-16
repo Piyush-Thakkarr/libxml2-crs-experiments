@@ -87,3 +87,122 @@ crs-libfuzzer_fuzzer-1  | reader
  Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Started
  Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Started
  Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Started
+ Compose Stopping Gracefully Stopping... press Ctrl+C again to force
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Stopping
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Stopping
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Stopping
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Stopping
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Stopped
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Stopped
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Stopped
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Stopped
+Error (Run CRSs!): ■ Timed out.
+Containers were gracefully stopped.
+docker compose -p crs_compose_1797432536e91ax9 -f 
+/tmp/9rd0o4b9tt/docker-compose.yaml up --abort-on-container-exit
+
+ Network crs_compose_1797432536e91ax9-crs-libfuzzer-network Creating
+ Network crs_compose_1797432536e91ax9-crs-libfuzzer-network Creating
+ Network crs_compose_1797432536e91ax9-infra-only-network Creating
+ Network crs_compose_1797432536e91ax9-infra-only-network Creating
+ Network crs_compose_1797432536e91ax9-network Creating
+ Network crs_compose_1797432536e91ax9-network Creating
+ Network crs_compose_1797432536e91ax9-infra-only-network Created
+ Network crs_compose_1797432536e91ax9-infra-only-network Created
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Creating
+ Network crs_compose_1797432536e91ax9-crs-libfuzzer-network Created
+ Network crs_compose_1797432536e91ax9-crs-libfuzzer-network Created
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Created
+ Network crs_compose_1797432536e91ax9-network Created
+ Network crs_compose_1797432536e91ax9-network Created
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Creating
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Creating
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Creating
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Created
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Created
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Created
+Attaching to crs-libfuzzer_fuzzer-1
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Starting
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Starting
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Starting
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Starting
+crs-libfuzzer_fuzzer-1  | reader
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Started
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Started
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Started
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Started
+ Compose Stopping Gracefully Stopping... press Ctrl+C again to force
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Stopping
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Stopping
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Stopping
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Stopping
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Stopped
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Stopped
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Stopped
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Stopped
+STOP Run CRSs!
+Error (Run CRSs!): ■ Timed out.
+Containers were gracefully stopped.
+docker compose -p crs_compose_1797432536e91ax9 -f 
+/tmp/9rd0o4b9tt/docker-compose.yaml up --abort-on-container-exit
+
+ Network crs_compose_1797432536e91ax9-crs-libfuzzer-network Creating
+ Network crs_compose_1797432536e91ax9-crs-libfuzzer-network Creating
+ Network crs_compose_1797432536e91ax9-infra-only-network Creating
+ Network crs_compose_1797432536e91ax9-infra-only-network Creating
+ Network crs_compose_1797432536e91ax9-network Creating
+ Network crs_compose_1797432536e91ax9-network Creating
+ Network crs_compose_1797432536e91ax9-infra-only-network Created
+ Network crs_compose_1797432536e91ax9-infra-only-network Created
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Creating
+ Network crs_compose_1797432536e91ax9-crs-libfuzzer-network Created
+ Network crs_compose_1797432536e91ax9-crs-libfuzzer-network Created
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Created
+ Network crs_compose_1797432536e91ax9-network Created
+ Network crs_compose_1797432536e91ax9-network Created
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Creating
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Creating
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Creating
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Created
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Created
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Created
+Attaching to crs-libfuzzer_fuzzer-1
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Starting
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Starting
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Starting
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Starting
+crs-libfuzzer_fuzzer-1  | reader
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Started
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Started
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Started
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Started
+ Compose Stopping Gracefully Stopping... press Ctrl+C again to force
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Stopping
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Stopping
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Stopping
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Stopping
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Stopped
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Stopped
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Stopped
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Stopped
+
+📝 Depending on your Dockerfile, You might need to run `uv run oss-crs prepare` 
+to apply your changes.
+START 🧹 Capture Docker Compose Logs
+OK 🧹 Capture Docker Compose Logs
+START 🧹 Cleanup Docker Compose
+Info: Stopping and removing containers with docker-compose down
+Command: docker compose down -v --rmi local --remove-orphans
+CWD: /tmp/9rd0o4b9tt
+OK 🧹 Cleanup Docker Compose
+
+CRS Run Results
+────────────────────────────────────────
+crs-libfuzzer:
+  Patches: 0
+  POVs: 0
+  Seeds: 3385
+    /workspaces/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1797432536e91ax9/crs/crs-libfuzzer/libxml2-vul-435781342_17076471ea05/SUBMIT_DIR/reader/seeds
+  Bug Candidates: 0
+
+END 1797433449

@@ -1,11 +1,12 @@
 # libxml2 + OSS-CRS experiments
 
-I wanted to see how OSS-CRS bug-finding CRSs do on real, already fixed libxml2 bugs, on a small machine. Everything here ran on a 4 core, 16 GB GitHub Codespace.
+I wanted to see how OSS-CRS bug-finding CRSs do on real, already fixed libxml2 bugs, on a small machine, and then try a small CRS of my own. Everything here ran on a 4 core, 16 GB GitHub Codespace.
 
 Versions used:
 
 - OSS-CRS `39592dc`, Dec 1 2026
 - crs-libfuzzer `dd60bdb` from Team-Atlanta/crs-libfuzzer
+- Claude Code CLI 2.1.348
 - libxml2 pinned to the commit right before each fix
 
 ## The two bugs
@@ -21,26 +22,32 @@ For each bug I copied the OSS-Fuzz libxml2 project and changed the Dockerfile so
 
 ## What I compared
 
-Same CRS, same machine, same 15 minute limit per run. Only the starting seeds change.
+Same machine, same 15 minute limit per run.
 
 - **lane 1:** crs-libfuzzer as it ships. No seeds.
 - **lane 1b:** crs-libfuzzer plus libxml2's own OSS-Fuzz seed corpus, passed with `--seed-dir`.
 - **lane 3:** lane 1b plus a small set of hand made seeds aimed at the code each bug lives in. 12 for reader, 7 for schema. See `scripts/gen_seeds.py`.
-- **lane 2:** crs-bug-finding-claude-code, the LLM based bug-finding CRS, same targets and limit.
+- **lane 2:** crs-bug-finding-claude-code, the LLM based bug-finding CRS.
+- **lane 4:** crs-llmseed, a small CRS I wrote for this. See below and `crs-llmseed/`.
+
+Lane 2 kept failing to build on this Codespace because of broken package downloads inside the docker builds, so its runs come last. Its results are added below once they finish, and every failed attempt is kept in `results/lane2/`.
 
 ## Results
 
-| lane | bug | harness | run | seeds at start | POV files | first crash after (s) | finished |
-|---|---|---|---|---|---|---|---|
-| lane1 | 424242614 | schema | 1 | 0 | 0 | - | yes |
-| lane1 | 435781342 | reader | 1 | 0 | 0 | - | yes |
-| lane1 | 435781342 | reader | 2 | 0 | ? | - | cut off |
-| lane1b | 424242614 | schema | 1 | 0 | 0 | - | yes |
-| lane1b | 435781342 | reader | 1 | 321 | 1 | 355 | yes |
-| lane3 | 424242614 | schema | 1 | 0 | 0 | - | yes |
-| lane3 | 435781342 | reader | 1 | 330 | 9 | 465 | yes |
-
-Runs are still going, this table gets updated as they finish.
+| lane | bug | harness | run | seeds at start | coverage at end | POV files | first crash after (s) | finished |
+|---|---|---|---|---|---|---|---|---|
+| lane1 | 424242614 | schema | 1 | 0 | 2176 | 0 | - | yes |
+| lane1 | 424242614 | schema | 2 | 0 | 2000 | 0 | - | yes |
+| lane1 | 435781342 | reader | 1 | 0 | 3242 | 0 | - | yes |
+| lane1 | 435781342 | reader | 2 | 0 | 2960 | 0 | - | yes |
+| lane1b | 424242614 | schema | 1 | 0 | 2201 | 0 | - | yes |
+| lane1b | 435781342 | reader | 1 | 321 | 8440 | 1 | 355 | yes |
+| lane1b | 435781342 | reader | 2 | 0 | 2932 | 0 | - | yes |
+| lane3 | 424242614 | schema | 1 | 0 | 2022 | 0 | - | yes |
+| lane3 | 435781342 | reader | 1 | 330 | 8569 | 9 | 465 | yes |
+| lane3 | 435781342 | reader | 2 | 0 | 2941 | 0 | - | yes |
+| lane4 | 424242614 | schema | 1 | 229 | 10219 | 0 | - | yes |
+| lane4 | 435781342 | reader | 1 | 354 | 9252 | 2 | 623 | yes |
 
 "first crash after" is seconds from the start of the run to the first crash file. It includes container start up, so treat it as rough.
 
@@ -48,24 +55,53 @@ Runs are still going, this table gets updated as they finish.
 
 **1. crs-libfuzzer skips the seed corpus of OSS-Fuzz projects.** The wrapper only copies `<harness>_seed_corpus` if it is a folder, but OSS-Fuzz builds ship it as a `.zip`. libxml2 ships 366 reader seeds and libFuzzer started with 0. This is already reported in crs-libfuzzer issue #2 and PR #3, so I did not open anything new. I worked around it with `--seed-dir`.
 
-**2. Seeds passed with `--seed-dir` can arrive after libFuzzer has started.** The wrapper starts the seed fetch in the background and launches libFuzzer right away. For the reader runs, libFuzzer started with 321 of 366 seeds and 330 of 378. For the lane 1b schema run libFuzzer reported 0 seed inputs at start, yet all 233 unique schema seeds show up among the seeds the CRS submitted from its corpus folder, so they did reach that folder at some point during the run. I have not checked yet whether fork mode picks up files that arrive after start, so the schema comparison is weak.
+**2. Seeds passed with `--seed-dir` often arrive after libFuzzer has started, and then they don't count.** The crs-libfuzzer wrapper starts the seed fetch in the background and launches libFuzzer right away. Out of the 6 crs-libfuzzer runs I gave seeds to, only 2 started with them (321 of 366 and 330 of 378). The other 4 started with 0 seed inputs, even though the seeds did land in the corpus folder later (for the lane 1b schema run, all 233 unique schema seeds show up among the seeds the CRS submitted). The coverage shows late seeds were not used: those 4 runs ended at about the same coverage as runs with no seeds at all, around 2000 to 2200 edges on schema and around 2900 to 3200 on reader, while the 2 runs that started with seeds reached about 8500 on reader. Because of this I dropped the second schema run of lanes 1b and 3 and tested the schema seeds with plain libFuzzer instead, see finding 4.
 
-**3. With seeds loaded, crs-libfuzzer found a crash for bug 435781342 that the no seed run did not.** The crash is not the use after free that ARVO recorded. It is libxml2's fuzzing only check for an internal error, raised from `xmlCtxtVErr`, the function the fix commit changed. To check it is the same bug I rebuilt libxml2 the same way at two commits and replayed the input:
+**3. Whether the run starts with seeds decides whether bug 435781342 gets found.** Every reader run that started with seeds found it (3 of 3, including crs-llmseed), and every reader run that started with 0 seeds found nothing in 15 minutes (0 of 4). The crash is not the use after free that ARVO recorded. It is libxml2's fuzzing only check for an internal error, raised from `xmlCtxtVErr`, the function the fix commit changed. To check it is the same bug I rebuilt libxml2 the same way at two commits and replayed the input:
 
 | libxml2 commit | result |
 |---|---|
 | `149c04c0`, one before the fix | aborts with `Unexpected internal error` |
 | `152fbb60`, the fix | runs clean in 44 ms |
 
-So the input is fixed by the same commit. See `scripts/check_fix.sh` and the input in `povs/435781342/`.
+So the input is fixed by the same commit. See `scripts/check_fix.sh` and the input in `povs/435781342/`. The crs-llmseed crashes on this bug have the same stack, `xmlAbort` from `xmlVRaiseError` from `xmlCtxtVErr`, and are checked the same way in `results/fixcheck-lane4.txt`.
+
+**4. Seeds written by an LLM reached more code, but did not find the schema bug in 15 minutes.** I gave Claude Code (model `claude-opus-5-5`, run with `claude -p`) only the libxml2 source at the commit before the fix, with the git history removed, and asked it to read the schema harness and write 40 small schema and document pairs aimed at complex parts of `xmlschemas.c`. The prompt is in `llm_seeds/prompt.txt`. It wrote 43, which I turned into harness inputs with `llm_seeds/encode_seeds.py`. Replaying them once did not crash anything. Then I ran plain libFuzzer twice side by side on the schema bug, with the same flags as crs-libfuzzer, 2 cores each, 15 minutes, and the seeds copied in before the start (`scripts/run_direct.sh`):
+
+| seeds | inputs libFuzzer loaded | coverage at the end (cov / ft) | crashes |
+|---|---|---|---|
+| libxml2's own schema seeds | 198 | 9070 / 33175 | 0 |
+| own seeds plus the 43 LLM seeds | 234 | 10643 / 36796 | 0 |
+
+So the LLM seeds reached about 17% more code edges in the same time, but this is one run each and neither run found the bug. Logs are in `results/direct/`.
+
+**5. crs-llmseed, my small CRS, found the reader bug and reached about 5 times the schema coverage of crs-libfuzzer, but found no schema crash.** It ran through the same OSS-CRS path with the same 4 cores and 15 minutes, and its LLM step counts against those 15 minutes.
+
+| bug | LLM step | LLM seeds | inputs at start | coverage at end | crashes |
+|---|---|---|---|---|---|
+| 435781342, reader | 137 s | 40 | 354 | 9252 | 2, first after 623 s |
+| 424242614, schema | 161 s | 40 | 229 | 10219 | 0 |
+
+For comparison, every crs-libfuzzer schema run ended between 2000 and 2200 edges, and its seeded reader runs at about 8500. On the reader bug it was slower than the faster crs-libfuzzer run (623 s against 355 s), and the first 2 to 3 minutes of each run go to the LLM. This is one run per bug, so it shows the CRS works end to end and fixes the seed problems from findings 1 and 2. It does not show that it finds bugs faster.
+
+## crs-llmseed
+
+`crs-llmseed/` is crs-libfuzzer with three changes:
+
+1. It unpacks the OSS-Fuzz seed corpus zip (finding 1).
+2. Before fuzzing, Claude Code reads the harness and the project source and writes a Python script that generates seeds in the exact byte format that harness expects. The build step ships the project source without its git history, so the model can't see later fixes.
+3. libFuzzer starts only after all seeds are in the corpus folder (finding 2).
+
+The LLM step counts against the 15 minutes. libFuzzer flags are the same as crs-libfuzzer. LLM seed generation is not a new idea: the OSS-CRS registry already has seed generation CRSs such as `buttercup-seed-gen`, `atlantis-c-deepgen` and `42-seedgen`. I have not compared against those yet.
 
 ## Limits
 
 - Very few runs per cell, so none of this is statistically strong.
 - 15 minutes is short for fuzzing.
-- The Codespace stopped twice during runs. Runs that got cut off are marked and not counted.
+- The Codespace stopped twice during earlier runs. Runs that got cut off are marked and not counted.
 - The fix check builds with the OSS-Fuzz `compile` script, not the OSS-CRS build path. Both sides of the check were built the same way.
-- The bug 2 comparison is limited by finding 2.
+- Some image builds overlapped some runs on the same 4 cores.
+- I only gave the LLM steps the harness and library source, no bug details, but I picked these two bugs, so a bigger and blind set of bugs is the real test.
 
 ## Reproduce
 
@@ -88,6 +124,13 @@ scripts/gen_seeds.py /workspaces/seeds/xml-reader /workspaces/seeds/xml-schema
 
 # one run
 scripts/run_lane.sh lane1b 435781342 reader 1 /workspaces/seeds/own-reader
+
+# plain libFuzzer with seeds loaded before start
+scripts/run_direct.sh own <image> <build out dir> schema 900 /workspaces/results/direct /workspaces/seeds/own-schema
+
+# lane 2 and lane 4
+scripts/lane2.sh
+scripts/lane4.sh
 
 # table
 scripts/summarize.py /workspaces/results /workspaces/oss-crs/.oss-crs-workdir

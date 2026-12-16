@@ -1,0 +1,86 @@
+INFO: found LLVMFuzzerCustomMutator (0x63e7c42cee50). Disabling -len_control by default.
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2709566558
+INFO: Loaded 1 modules   (47797 inline 8-bit counters): 47797 [0x63e7c46a85e8, 0x63e7c46b409d), 
+INFO: Loaded 1 PC tables (47797 PCs): 47797 [0x63e7c46b40a0,0x63e7c476ebf0), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 234 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork7.dir
+#1961: cov: 8391 ft: 26377 corp: 234 exec/s: 980 oom/timeout/crash: 0/0/0 time: 2s job: 1 dft_time: 0
+  NEW_FUNC: 0x63e7c42d2d10 in xmlRaiseMemoryError /src/libxml2/error.c:669
+  NEW_FUNC: 0x63e7c42d7750 in __xmlStructuredError /src/libxml2/globals.c:672
+  NEW_FUNC: 0x63e7c42e4940 in xmlParseNmtoken /src/libxml2/parser.c:3403
+  NEW_FUNC: 0x63e7c432cd90 in xmlUTF8MultibyteLen /src/libxml2/parser.c:837
+  NEW_FUNC: 0x63e7c43388e0 in xmlCtxtErrMemory /src/libxml2/parserInternals.c:176
+  NEW_FUNC: 0x63e7c4338b70 in xmlCtxtErrIO /src/libxml2/parserInternals.c:218
+  NEW_FUNC: 0x63e7c4339f30 in xmlFatalErr /src/libxml2/parserInternals.c:469
+  NEW_FUNC: 0x63e7c447f8f0 in xmlSchemaInternalErr2 /src/libxml2/xmlschemas.c:2298
+  NEW_FUNC: 0x63e7c4564ee0 in xmlFindExtraHandler /src/libxml2/encoding.c:908
+#5332: cov: 9010 ft: 29127 corp: 541 exec/s: 1123 oom/timeout/crash: 0/0/0 time: 3s job: 2 dft_time: 0
+  NEW_FUNC: 0x63e7c438c010 in xmlParse3986Query /src/libxml2/uri.c:300
+  NEW_FUNC: 0x63e7c438e970 in xmlParse3986PathAbsolute /src/libxml2/uri.c:649
+  NEW_FUNC: 0x63e7c456da00 in xmlIconvConvert /src/libxml2/encoding.c:1234
+  NEW_FUNC: 0x63e7c456de20 in xmlIconvFree /src/libxml2/encoding.c:1278
+#12445: cov: 9242 ft: 29728 corp: 737 exec/s: 1778 oom/timeout/crash: 0/0/0 time: 7s job: 3 dft_time: 0
+  NEW_FUNC: 0x63e7c445ecd0 in xmlSchemaFreeFacet /src/libxml2/xmlschemas.c:3884
+#20017: cov: 9366 ft: 30216 corp: 897 exec/s: 1514 oom/timeout/crash: 0/0/0 time: 9s job: 4 dft_time: 0
+#29982: cov: 9468 ft: 30546 corp: 1013 exec/s: 1660 oom/timeout/crash: 0/0/0 time: 15s job: 5 dft_time: 0
+#41754: cov: 9520 ft: 30804 corp: 1111 exec/s: 1681 oom/timeout/crash: 0/0/0 time: 17s job: 6 dft_time: 0
+#54902: cov: 9582 ft: 31074 corp: 1215 exec/s: 1643 oom/timeout/crash: 0/0/0 time: 23s job: 7 dft_time: 0
+#68111: cov: 9618 ft: 31295 corp: 1293 exec/s: 1467 oom/timeout/crash: 0/0/0 time: 27s job: 8 dft_time: 0
+#84936: cov: 9633 ft: 31475 corp: 1353 exec/s: 1682 oom/timeout/crash: 0/0/0 time: 34s job: 9 dft_time: 0
+#104301: cov: 9686 ft: 31764 corp: 1424 exec/s: 1760 oom/timeout/crash: 0/0/0 time: 39s job: 10 dft_time: 0
+#121912: cov: 9724 ft: 31965 corp: 1494 exec/s: 1467 oom/timeout/crash: 0/0/0 time: 47s job: 11 dft_time: 0
+  NEW_FUNC: 0x63e7c4358e10 in xmlNewDtd /src/libxml2/tree.c:636
+#143443: cov: 9778 ft: 32207 corp: 1561 exec/s: 1656 oom/timeout/crash: 0/0/0 time: 52s job: 12 dft_time: 0
+#164045: cov: 9803 ft: 32304 corp: 1601 exec/s: 1471 oom/timeout/crash: 0/0/0 time: 62s job: 13 dft_time: 0
+#182147: cov: 9835 ft: 32460 corp: 1667 exec/s: 1206 oom/timeout/crash: 0/0/0 time: 68s job: 14 dft_time: 0
+#200973: cov: 9879 ft: 32667 corp: 1731 exec/s: 1176 oom/timeout/crash: 0/0/0 time: 79s job: 15 dft_time: 0
+#224846: cov: 9894 ft: 32753 corp: 1776 exec/s: 1404 oom/timeout/crash: 0/0/0 time: 86s job: 16 dft_time: 0
+  NEW_FUNC: 0x63e7c433a310 in xmlHaltParser /src/libxml2/parserInternals.c:527
+#249330: cov: 9954 ft: 33029 corp: 1863 exec/s: 1360 oom/timeout/crash: 0/0/0 time: 97s job: 17 dft_time: 0
+#273884: cov: 9968 ft: 33140 corp: 1908 exec/s: 1292 oom/timeout/crash: 0/0/0 time: 106s job: 18 dft_time: 0
+#297625: cov: 10015 ft: 33312 corp: 1970 exec/s: 1187 oom/timeout/crash: 0/0/0 time: 118s job: 19 dft_time: 0
+#328236: cov: 10023 ft: 33437 corp: 2020 exec/s: 1457 oom/timeout/crash: 0/0/0 time: 127s job: 20 dft_time: 0
+  NEW_FUNC: 0x63e7c4387140 in xmlURIEscapeStr /src/libxml2/uri.c:1637
+#361355: cov: 10063 ft: 33545 corp: 2064 exec/s: 1505 oom/timeout/crash: 0/0/0 time: 141s job: 21 dft_time: 0
+#394450: cov: 10086 ft: 33660 corp: 2108 exec/s: 1438 oom/timeout/crash: 0/0/0 time: 151s job: 22 dft_time: 0
+#424269: cov: 10131 ft: 33857 corp: 2179 exec/s: 1242 oom/timeout/crash: 0/0/0 time: 166s job: 23 dft_time: 0
+#454251: cov: 10166 ft: 33981 corp: 2235 exec/s: 1199 oom/timeout/crash: 0/0/0 time: 177s job: 24 dft_time: 0
+#483137: cov: 10178 ft: 34049 corp: 2273 exec/s: 1111 oom/timeout/crash: 0/0/0 time: 193s job: 25 dft_time: 0
+#515720: cov: 10209 ft: 34325 corp: 2327 exec/s: 1206 oom/timeout/crash: 0/0/0 time: 205s job: 26 dft_time: 0
+#544557: cov: 10237 ft: 34421 corp: 2370 exec/s: 1029 oom/timeout/crash: 0/0/0 time: 221s job: 27 dft_time: 0
+#577130: cov: 10243 ft: 34477 corp: 2397 exec/s: 1123 oom/timeout/crash: 0/0/0 time: 235s job: 28 dft_time: 0
+#614955: cov: 10259 ft: 34553 corp: 2429 exec/s: 1260 oom/timeout/crash: 0/0/0 time: 252s job: 29 dft_time: 0
+#647793: cov: 10278 ft: 34629 corp: 2459 exec/s: 1059 oom/timeout/crash: 0/0/0 time: 267s job: 30 dft_time: 0
+  NEW_FUNC: 0x63e7c44846c0 in xmlSchemaGetPropNode /src/libxml2/xmlschemas.c:4479
+#676861: cov: 10291 ft: 34723 corp: 2494 exec/s: 908 oom/timeout/crash: 0/0/0 time: 285s job: 31 dft_time: 0
+  NEW_FUNC: 0x63e7c438f0c0 in xmlParse3986DecOctet /src/libxml2/uri.c:415
+#714735: cov: 10301 ft: 34801 corp: 2528 exec/s: 1147 oom/timeout/crash: 0/0/0 time: 301s job: 32 dft_time: 0
+#755734: cov: 10312 ft: 34900 corp: 2571 exec/s: 1205 oom/timeout/crash: 0/0/0 time: 320s job: 33 dft_time: 0
+#789177: cov: 10325 ft: 35005 corp: 2610 exec/s: 955 oom/timeout/crash: 0/0/0 time: 337s job: 34 dft_time: 0
+#821391: cov: 10336 ft: 35117 corp: 2643 exec/s: 894 oom/timeout/crash: 0/0/0 time: 356s job: 35 dft_time: 0
+#870272: cov: 10346 ft: 35181 corp: 2675 exec/s: 1321 oom/timeout/crash: 0/0/0 time: 375s job: 36 dft_time: 0
+#906053: cov: 10362 ft: 35253 corp: 2709 exec/s: 941 oom/timeout/crash: 0/0/0 time: 395s job: 37 dft_time: 0
+#948883: cov: 10365 ft: 35330 corp: 2744 exec/s: 1098 oom/timeout/crash: 0/0/0 time: 414s job: 38 dft_time: 0
+#996505: cov: 10370 ft: 35416 corp: 2775 exec/s: 1190 oom/timeout/crash: 0/0/0 time: 436s job: 39 dft_time: 0
+  NEW_FUNC: 0x63e7c4464bc0 in xmlSchemaFacetTypeToString /src/libxml2/xmlschemas.c:21070
+#1046791: cov: 10397 ft: 35518 corp: 2816 exec/s: 1226 oom/timeout/crash: 0/0/0 time: 456s job: 40 dft_time: 0
+  NEW_FUNC: 0x63e7c456bce0 in UTF16BEToUTF8 /src/libxml2/encoding.c:2688
+#1096642: cov: 10414 ft: 35622 corp: 2871 exec/s: 1186 oom/timeout/crash: 0/0/0 time: 479s job: 41 dft_time: 0
+#1143495: cov: 10429 ft: 35733 corp: 2900 exec/s: 1089 oom/timeout/crash: 0/0/0 time: 500s job: 42 dft_time: 0
+#1187487: cov: 10454 ft: 35879 corp: 2947 exec/s: 999 oom/timeout/crash: 0/0/0 time: 524s job: 43 dft_time: 0
+#1230934: cov: 10455 ft: 35917 corp: 2964 exec/s: 965 oom/timeout/crash: 0/0/0 time: 546s job: 44 dft_time: 0
+#1281755: cov: 10464 ft: 35982 corp: 2994 exec/s: 1104 oom/timeout/crash: 0/0/0 time: 570s job: 45 dft_time: 0
+#1330334: cov: 10473 ft: 36037 corp: 3023 exec/s: 1033 oom/timeout/crash: 0/0/0 time: 593s job: 46 dft_time: 0
+#1381853: cov: 10488 ft: 36171 corp: 3061 exec/s: 1073 oom/timeout/crash: 0/0/0 time: 620s job: 47 dft_time: 0
+#1430076: cov: 10493 ft: 36211 corp: 3080 exec/s: 984 oom/timeout/crash: 0/0/0 time: 643s job: 48 dft_time: 0
+#1477975: cov: 10494 ft: 36236 corp: 3092 exec/s: 957 oom/timeout/crash: 0/0/0 time: 670s job: 49 dft_time: 0
+#1533314: cov: 10494 ft: 36259 corp: 3105 exec/s: 1085 oom/timeout/crash: 0/0/0 time: 695s job: 50 dft_time: 0
+#1582350: cov: 10518 ft: 36327 corp: 3138 exec/s: 943 oom/timeout/crash: 0/0/0 time: 723s job: 51 dft_time: 0
+#1641674: cov: 10527 ft: 36378 corp: 3161 exec/s: 1119 oom/timeout/crash: 0/0/0 time: 749s job: 52 dft_time: 0
+#1701336: cov: 10541 ft: 36445 corp: 3196 exec/s: 1104 oom/timeout/crash: 0/0/0 time: 778s job: 53 dft_time: 0
+#1761539: cov: 10578 ft: 36576 corp: 3239 exec/s: 1094 oom/timeout/crash: 0/0/0 time: 804s job: 54 dft_time: 0
+#1819562: cov: 10619 ft: 36696 corp: 3292 exec/s: 1036 oom/timeout/crash: 0/0/0 time: 835s job: 55 dft_time: 0
+#1883694: cov: 10629 ft: 36754 corp: 3326 exec/s: 1125 oom/timeout/crash: 0/0/0 time: 863s job: 56 dft_time: 0
+#1936213: cov: 10643 ft: 36796 corp: 3351 exec/s: 905 oom/timeout/crash: 0/0/0 time: 895s job: 57 dft_time: 0
+==7== libFuzzer: run interrupted; exiting

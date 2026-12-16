@@ -1,0 +1,7 @@
+You are helping seed a fuzzer for libxml2's XML Schema fuzz harness. The libxml2 source is in ./libxml2. Only read files inside this folder.
+
+1. Read libxml2/fuzz/schema.c and libxml2/fuzz/fuzz.c to learn how the harness reads its input. The first entity is the schema. The second entity is the instance document that gets validated against it. Further entities can be loaded by url through xs:include, xs:import, xs:redefine or DTD references.
+2. Read libxml2/xmlschemas.c and find the parts of schema parsing and validation that are complex and easy to get wrong. For example identity constraints, substitution groups, derivation by restriction and extension, wildcards, redefine, attribute groups, facets, union and list types, default and fixed values, xsi:type, nillable, mixed content, and the code that builds and checks content models.
+3. Write seeds.json in this folder: a JSON array of 40 objects, each {"name": short id, "target": one line naming the function or feature in xmlschemas.c it aims at, "entities": [[url, content], ...]}. Entity 1 is a schema, entity 2 is an instance document. Make each one a small, well formed test that reaches deep into a different part of that code. Mix instances that should validate with ones that should fail validation in interesting ways. Use short urls like "s.xsd", "doc.xml", "inc.xsd".
+
+Only write seeds.json. Do not write any other file.

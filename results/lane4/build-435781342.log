@@ -1,0 +1,4189 @@
+CRS Compose Build Target
+START crs-llmseed
+START build
+START Prepare docker compose file
+OK Prepare docker compose file
+START Prepare docker images defined in docker compose file
+Info: Building Docker images with docker-compose
+Command: docker compose -p crs_ndgybbmpla -f /tmp/qp5ovh2aoa/docker-compose.yaml
+build
+CWD: .
+ Image crs_ndgybbmpla-target_builder Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 771B done
+#1 DONE 0.0s
+#2 [internal] load build definition from builder.Dockerfile
+#2 transferring dockerfile: 356B done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG $target_base_image 
+results in empty or invalid base image name (line 2)
+#2 DONE 0.0s
+#3 [internal] load metadata for 
+docker.io/library/libxml2-vul-435781342:17076471ea05
+#3 DONE 0.0s
+#4 [internal] load metadata for docker.io/library/oss-crs-deps:latest
+#4 DONE 0.0s
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+#6 [internal] load build context
+#6 transferring context: 481B done
+#6 DONE 0.0s
+#7 FROM 
+docker.io/library/oss-crs-deps:latest@sha256:9bf6b966e554fc400f4a450cf78f0a5f524
+fa53918a592454f2274041e2003f6
+#7 resolve 
+docker.io/library/oss-crs-deps:latest@sha256:9bf6b966e554fc400f4a450cf78f0a5f524
+fa53918a592454f2274041e2003f6 0.0s done
+#7 DONE 0.0s
+#8 [stage-0 1/5] FROM 
+docker.io/library/libxml2-vul-435781342:17076471ea05@sha256:6a4b1580c0e48cf6970c
+da35f7e8fef1ac839bb5bb8bf34ba50859350bf6bb65
+#8 resolve 
+docker.io/library/libxml2-vul-435781342:17076471ea05@sha256:6a4b1580c0e48cf6970c
+da35f7e8fef1ac839bb5bb8bf34ba50859350bf6bb65 0.1s done
+#8 DONE 0.1s
+#9 [stage-0 3/5] COPY --from=oss-crs-deps /usr/local/bin/libCRS 
+/usr/local/bin/libCRS
+#9 CACHED
+#10 [stage-0 2/5] COPY --from=oss-crs-deps /nix/store /nix/store
+#10 CACHED
+#11 [stage-0 4/5] COPY --from=oss-crs-deps /usr/local/bin/rsync 
+/usr/local/bin/rsync
+#11 CACHED
+#12 [stage-0 5/5] COPY bin/compile_target /usr/local/bin/compile_target
+#12 DONE 0.0s
+#13 exporting to image
+#13 exporting layers 0.1s done
+#13 exporting manifest 
+sha256:5c435e897e75dcb21ab810a1f9f349c72d912345b14a1877340efd3938225ef6 0.0s 
+done
+#13 exporting config 
+sha256:138d88b682f85eca186cfea1bd9e50dbc3c1d91d9d830d90617e2d7b494fccc4 0.0s 
+done
+#13 exporting attestation manifest 
+sha256:1b1092bdb2433eeb39d5753856a24a00524542d24269ad59b18fad768e44f546 0.0s 
+done
+#13 exporting manifest list 
+sha256:cb85bc67cb8a4f5fb1f3af543a7b3db2f3b6e5d2c1d27882cf54aad4dc01023e done
+#13 naming to docker.io/library/crs_ndgybbmpla-target_builder:latest done
+#13 unpacking to docker.io/library/crs_ndgybbmpla-target_builder:latest 0.0s 
+done
+#13 DONE 0.2s
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image crs_ndgybbmpla-target_builder Built
+OK Prepare docker images defined in docker compose file
+START Build target by executing the docker compose
+Command: docker inspect --format {{json .RootFS.Layers}} 
+crs_ndgybbmpla-target_builder
+CWD: .
+["sha256:9d592720ced4a7a4ddf16adef8a126e4c8c49f22114de769343320b37674321e","sha2
+56:11245db59aded6644598b4a21332bd92fa373257bd23be1103e2342d27db0a2a","sha256:fff
+ab8aa1d1c990a3b2abe57969ebced80fb16a0e3bc4bafb81fca3ec0096016","sha256:85870d9f4
+1b03aa81551a974ff8708960ef4d696ded8d76f33e53744793b41fe","sha256:1602fc9289968ee
+66b57f690c42de6f041b68aef2a479034b0064665fe24e7f9","sha256:f16048bf01654f62b9887
+0b789b8b555972798505dab09e8487fa4782836f6a9","sha256:7a4ebe8db6da8c0567aad1753ef
+ef98ba9a627861651898fc4e8dcf44004b51f","sha256:2aef2630d579ba24094f643441fa6f369
+deb08b17c287b73c832fa731d883c06","sha256:4ff55c94d65831300b810eeff445ca64f964580
+042a706e1c40f69530b66b39a","sha256:20c24436ac8748aa62e728ac6b734442c2cafb5618785
+4c7702c0aa97f267682","sha256:ff401e3ab4862aa0e93b504b00f54656d97e61cd1534b33c99b
+6122ad429cbd7","sha256:a3e68c38f754394f4c6cffb1f62872db80339bf7accae90387c85105e
+555a36c","sha256:068b23fa8217fc851430b768e10775fa7452c5885c2b4d4f7324fd53e08ddb8
+a","sha256:f144c85e1fda65d392a200612f624bf384cd1eba7b58cc565ae5c97f00d48bc3","sh
+a256:769f00155ee9035716dbc72fe090bf51d9a2f87b0408f434e5481fb2b64a09b4","sha256:8
+279fa3d3c4c75a5bf61002ef78df7bde53805a129d7bd14a7961c01d772c48f","sha256:325feee
+d274f6491209318e30e4f29c3297bd2a1aad70a445bca5da6aaf3edd5","sha256:5db38f2ef7673
+721c3a8c7acb5014c9d852afeedb60a6e4bcf34a4685cc2e260","sha256:55ec95b067d9dc092ab
+2ef26e864788bf65fb5c30b3062696c82db60a7ee5b8e","sha256:3ab537c9124e40c287286a2be
+ade725cbca0fb365583390d73be82195880a66e","sha256:14b15f446984505e3112f261f64431f
+cac4d819f4b03f77d241c43347169e7a0","sha256:72c85950ff858c994159f1053dca388530e63
+7922851edaa968fa9bc1d1b4f73","sha256:43d1857e08404cd85ecba9f12b8679e61b05c31fe31
+afe3d18fd3051351eb715","sha256:6cef4b462c5bb4b77003c8330231e7af5d2bafa732ca1dee1
+d9bc3e937423920","sha256:28762caa795dd771329ed2ad2d2a32035ca81b0990ab4aeda3800bf
+924a4c3af","sha256:af1b7be7a077fdcadc0f9b09d1f2e8794984dc3c4a5fb6fcf1d9471e9ee05
+21d","sha256:a7b1ceb49c6275cd950534be16c75437c75cf7cff7e6662f1193532ccc8655f9","
+sha256:b5999259107ec10928f8f3a88ba05b436b7c00fab8a404cb427742631df5ee71","sha256
+:1d9db4396570ee6f560b94cda86cc357afd092317030cd7eb12ea94a08b80fd9","sha256:6c758
+ef54a11100c759389013e553cb35f843ca819461ae20d7146306986bcae","sha256:face5bef690
+541d79e0caf647d9d4e485e710d81cb1865789834239cacac7abc","sha256:90d2ae1a41f993a6d
+a0a1535ca785ea6a2e8d63953c3b2187420cec895e8f09a","sha256:9cadc64974fb7b4e9177abb
+e7a3bd6472d21e660fa105e198576fc160b34a8ca","sha256:8b0f5ff09936df68327dd72290325
+2495ffcfdc31c9d8e7e0c11d7607956d311","sha256:3aff94410bd1c296509d706898fa9091873
+758468903022fd703b40f77f660a7","sha256:7c0fbc3f9fd9de251f13fc18d08f35ffaac19b033
+71946226b1be1de9c41b612","sha256:39ae9dd6889b19ca5206a018924aba781d128765a6bf122
+6399a0b1460a47ef9","sha256:5d9fd6956489eb24eca83ecd4de136a9f313b4b18aa9a7fc70b1d
+60323b25373","sha256:b71695874cf7e01cccc6d66fe5d4dca32a537a2c5b0ff7b58bc0875a9c7
+e5076","sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+,"sha256:b72e7507b551e062a1f7d67e3406c20133fbcdd068286c51eca9e7ef31ad0cb5","sha2
+56:cb40083f0fbe955a624f6d0ce8ed2137847f9216b7695ae5715ebaa8ba225565","sha256:588
+b764577fd2c3d6231c200728f823506be4e7676ff5dc5f10a4285209c68e0","sha256:7b373c5d5
+d5e4039a2f0baad0761e69811309837a9ed977d7e239aa9581ab6e1","sha256:3f6ee08c131dc97
+e8655eab8069e3e81ad48a47a8b37078ed6189d8ee089985e","sha256:fd1846e60e6edf99562b9
+9bdd36254da8ab66bb3a08922b1aec2979d8be9ff76"]
+Info: Running service target_builder with docker-compose
+Command: docker compose -p crs_ndgybbmpla -f /tmp/qp5ovh2aoa/docker-compose.yaml
+run --rm target_builder
+CWD: .
+ Network crs_ndgybbmpla_default Creating
+ Network crs_ndgybbmpla_default Creating
+ Network crs_ndgybbmpla_default Created
+ Network crs_ndgybbmpla_default Created
+ Container crs_ndgybbmpla-target_builder-run-d7388ed981e9 Creating
+ Container crs_ndgybbmpla-target_builder-run-d7388ed981e9 Created
+---------------------------------------------------------------
+vm.mmap_rnd_bits = 28
+Compiling libFuzzer to /usr/lib/libFuzzingEngine.a...  done.
+---------------------------------------------------------------
+CC=clang
+CXX=clang++
+CFLAGS=-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link
+CXXFLAGS=-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-stdlib=libc++
+RUSTFLAGS=--cfg fuzzing -Zsanitizer=address -Cdebuginfo=1 -Cforce-frame-pointers
+---------------------------------------------------------------
++ fuzz/oss-fuzz-build.sh
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, '.'.
+libtoolize: copying file './ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+libtoolize: copying file 'm4/libtool.m4'
+libtoolize: copying file 'm4/ltoptions.m4'
+libtoolize: copying file 'm4/ltsugar.m4'
+libtoolize: copying file 'm4/ltversion.m4'
+libtoolize: copying file 'm4/lt~obsolete.m4'
+configure.ac:52: installing './compile'
+configure.ac:11: installing './config.guess'
+configure.ac:11: installing './config.sub'
+configure.ac:47: installing './install-sh'
+configure.ac:47: installing './missing'
+Makefile.am: installing './depcomp'
+python/Makefile.am:30: installing './py-compile'
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+extra=v2.14.0-348-g149c04c0
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... no
+checking for mawk... mawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether to enable maintainer-specific portions of Makefiles... yes
+checking whether make supports nested variables... (cached) yes
+checking for gcc... clang
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables...
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether clang accepts -g... yes
+checking for clang option to enable C11 features... none needed
+checking whether clang understands -c and -o together... yes
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of clang... gcc3
+checking whether ln -s works... yes
+checking for pkg-config... /usr/bin/pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by clang... /usr/bin/ld
+checking if the linker (/usr/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu 
+format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... 
+func_convert_file_noop
+checking for /usr/bin/ld option to reload object files... -r
+checking for file... file
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for ar... ar
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /usr/bin/nm -B output from clang object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... no
+checking if : is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if clang supports -fno-rtti -fno-exceptions... yes
+checking for clang option to produce PIC... -fPIC -DPIC
+checking if clang PIC flag -fPIC -DPIC works... yes
+checking if clang static flag -static works... no
+checking if clang supports -c -o file.o... yes
+checking if clang supports -c -o file.o... (cached) yes
+checking whether the clang linker (/usr/bin/ld -m elf_x86_64) supports shared 
+libraries... yes
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... no
+checking whether to build static libraries... yes
+checking for cos in -lm... yes
+checking for __attribute__((destructor))... yes
+checking for stdint.h... (cached) yes
+checking for clang options needed to detect all undeclared functions... 
+-fno-builtin
+checking whether getentropy is declared... yes
+checking whether glob is declared... yes
+checking whether mmap is declared... yes
+Disabling DEBUG support
+checking for library containing dlopen... none required
+checking for pthread.h... yes
+checking for library containing pthread_create... none required
+Enabling zlib compression support
+checking for zlib... yes
+Enabling lzma compression support
+checking for liblzma... yes
+checking for libiconv... none required
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating include/Makefile
+config.status: creating include/libxml/Makefile
+config.status: creating include/private/Makefile
+config.status: creating doc/Makefile
+config.status: creating example/Makefile
+config.status: creating fuzz/Makefile
+config.status: creating python/Makefile
+config.status: creating python/tests/Makefile
+config.status: creating include/libxml/xmlversion.h
+config.status: creating libxml-2.0.pc
+config.status: creating libxml2-config.cmake
+config.status: creating python/setup.py
+config.status: creating xml2-config
+config.status: creating config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+Now type 'make' to compile libxml2.
+make  all-recursive
+make[1]: Entering directory '/src/libxml2'
+Making all in include
+make[2]: Entering directory '/src/libxml2/include'
+Making all in libxml
+make[3]: Entering directory '/src/libxml2/include/libxml'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/src/libxml2/include/libxml'
+Making all in private
+make[3]: Entering directory '/src/libxml2/include/private'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/src/libxml2/include/private'
+make[3]: Entering directory '/src/libxml2/include'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/src/libxml2/include'
+make[2]: Leaving directory '/src/libxml2/include'
+Making all in .
+make[2]: Entering directory '/src/libxml2'
+clang -DHAVE_CONFIG_H -I.  -I./include -I./include  -pedantic -Wall -Wextra 
+-Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings -Wstrict-prototypes 
+-Wmissing-prototypes -Wno-long-long -Wno-format-extra-args -Wno-array-bounds  
+-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT xmllint-xmllint.o -MD -MP -MF .deps/xmllint-xmllint.Tpo -c -o 
+xmllint-xmllint.o `test -f 'xmllint.c' || echo './'`xmllint.c
+clang -DHAVE_CONFIG_H -I.  -I./include -I./include  -pedantic -Wall -Wextra 
+-Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings -Wstrict-prototypes 
+-Wmissing-prototypes -Wno-long-long -Wno-format-extra-args -Wno-array-bounds  
+-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT xmllint-shell.o -MD -MP -MF .deps/xmllint-shell.Tpo -c -o xmllint-shell.o 
+`test -f 'shell.c' || echo './'`shell.c
+clang -DHAVE_CONFIG_H -I.  -I./include -I./include  -pedantic -Wall -Wextra 
+-Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings -Wstrict-prototypes 
+-Wmissing-prototypes -Wno-long-long -Wno-format-extra-args -Wno-array-bounds  
+-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT xmllint-lintmain.o -MD -MP -MF .deps/xmllint-lintmain.Tpo -c -o 
+xmllint-lintmain.o `test -f 'lintmain.c' || echo './'`lintmain.c
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-buf.lo -MD -MP -MF .deps/libxml2_la-buf.Tpo -c -o 
+libxml2_la-buf.lo `test -f 'buf.c' || echo './'`buf.c
+mv -f .deps/xmllint-lintmain.Tpo .deps/xmllint-lintmain.Po
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-chvalid.lo -MD -MP -MF .deps/libxml2_la-chvalid.Tpo -c -o 
+libxml2_la-chvalid.lo `test -f 'chvalid.c' || echo './'`chvalid.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-buf.lo -MD -MP -MF .deps/libxml2_la-buf.Tpo -c buf.c -o 
+libxml2_la-buf.o
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-chvalid.lo -MD -MP -MF .deps/libxml2_la-chvalid.Tpo -c chvalid.c 
+-o libxml2_la-chvalid.o
+mv -f .deps/libxml2_la-chvalid.Tpo .deps/libxml2_la-chvalid.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-dict.lo -MD -MP -MF .deps/libxml2_la-dict.Tpo -c -o 
+libxml2_la-dict.lo `test -f 'dict.c' || echo './'`dict.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-dict.lo -MD -MP -MF .deps/libxml2_la-dict.Tpo -c dict.c -o 
+libxml2_la-dict.o
+mv -f .deps/libxml2_la-buf.Tpo .deps/libxml2_la-buf.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-entities.lo -MD -MP -MF .deps/libxml2_la-entities.Tpo -c -o 
+libxml2_la-entities.lo `test -f 'entities.c' || echo './'`entities.c
+mv -f .deps/xmllint-shell.Tpo .deps/xmllint-shell.Po
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-encoding.lo -MD -MP -MF .deps/libxml2_la-encoding.Tpo -c -o 
+libxml2_la-encoding.lo `test -f 'encoding.c' || echo './'`encoding.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-entities.lo -MD -MP -MF .deps/libxml2_la-entities.Tpo -c 
+entities.c -o libxml2_la-entities.o
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-encoding.lo -MD -MP -MF .deps/libxml2_la-encoding.Tpo -c 
+encoding.c -o libxml2_la-encoding.o
+mv -f .deps/libxml2_la-dict.Tpo .deps/libxml2_la-dict.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-error.lo -MD -MP -MF .deps/libxml2_la-error.Tpo -c -o 
+libxml2_la-error.lo `test -f 'error.c' || echo './'`error.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-error.lo -MD -MP -MF .deps/libxml2_la-error.Tpo -c error.c -o 
+libxml2_la-error.o
+mv -f .deps/libxml2_la-entities.Tpo .deps/libxml2_la-entities.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-globals.lo -MD -MP -MF .deps/libxml2_la-globals.Tpo -c -o 
+libxml2_la-globals.lo `test -f 'globals.c' || echo './'`globals.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-globals.lo -MD -MP -MF .deps/libxml2_la-globals.Tpo -c globals.c 
+-o libxml2_la-globals.o
+mv -f .deps/xmllint-xmllint.Tpo .deps/xmllint-xmllint.Po
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-hash.lo -MD -MP -MF .deps/libxml2_la-hash.Tpo -c -o 
+libxml2_la-hash.lo `test -f 'hash.c' || echo './'`hash.c
+mv -f .deps/libxml2_la-error.Tpo .deps/libxml2_la-error.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-list.lo -MD -MP -MF .deps/libxml2_la-list.Tpo -c -o 
+libxml2_la-list.lo `test -f 'list.c' || echo './'`list.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-hash.lo -MD -MP -MF .deps/libxml2_la-hash.Tpo -c hash.c -o 
+libxml2_la-hash.o
+mv -f .deps/libxml2_la-globals.Tpo .deps/libxml2_la-globals.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-parser.lo -MD -MP -MF .deps/libxml2_la-parser.Tpo -c -o 
+libxml2_la-parser.lo `test -f 'parser.c' || echo './'`parser.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-list.lo -MD -MP -MF .deps/libxml2_la-list.Tpo -c list.c -o 
+libxml2_la-list.o
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-parser.lo -MD -MP -MF .deps/libxml2_la-parser.Tpo -c parser.c -o 
+libxml2_la-parser.o
+mv -f .deps/libxml2_la-list.Tpo .deps/libxml2_la-list.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-parserInternals.lo -MD -MP -MF 
+.deps/libxml2_la-parserInternals.Tpo -c -o libxml2_la-parserInternals.lo `test 
+-f 'parserInternals.c' || echo './'`parserInternals.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-parserInternals.lo -MD -MP -MF 
+.deps/libxml2_la-parserInternals.Tpo -c parserInternals.c -o 
+libxml2_la-parserInternals.o
+mv -f .deps/libxml2_la-encoding.Tpo .deps/libxml2_la-encoding.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-SAX2.lo -MD -MP -MF .deps/libxml2_la-SAX2.Tpo -c -o 
+libxml2_la-SAX2.lo `test -f 'SAX2.c' || echo './'`SAX2.c
+mv -f .deps/libxml2_la-hash.Tpo .deps/libxml2_la-hash.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-threads.lo -MD -MP -MF .deps/libxml2_la-threads.Tpo -c -o 
+libxml2_la-threads.lo `test -f 'threads.c' || echo './'`threads.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-SAX2.lo -MD -MP -MF .deps/libxml2_la-SAX2.Tpo -c SAX2.c -o 
+libxml2_la-SAX2.o
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-threads.lo -MD -MP -MF .deps/libxml2_la-threads.Tpo -c threads.c 
+-o libxml2_la-threads.o
+mv -f .deps/libxml2_la-threads.Tpo .deps/libxml2_la-threads.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-tree.lo -MD -MP -MF .deps/libxml2_la-tree.Tpo -c -o 
+libxml2_la-tree.lo `test -f 'tree.c' || echo './'`tree.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-tree.lo -MD -MP -MF .deps/libxml2_la-tree.Tpo -c tree.c -o 
+libxml2_la-tree.o
+mv -f .deps/libxml2_la-parserInternals.Tpo .deps/libxml2_la-parserInternals.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-uri.lo -MD -MP -MF .deps/libxml2_la-uri.Tpo -c -o 
+libxml2_la-uri.lo `test -f 'uri.c' || echo './'`uri.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-uri.lo -MD -MP -MF .deps/libxml2_la-uri.Tpo -c uri.c -o 
+libxml2_la-uri.o
+mv -f .deps/libxml2_la-SAX2.Tpo .deps/libxml2_la-SAX2.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-valid.lo -MD -MP -MF .deps/libxml2_la-valid.Tpo -c -o 
+libxml2_la-valid.lo `test -f 'valid.c' || echo './'`valid.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-valid.lo -MD -MP -MF .deps/libxml2_la-valid.Tpo -c valid.c -o 
+libxml2_la-valid.o
+mv -f .deps/libxml2_la-uri.Tpo .deps/libxml2_la-uri.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlIO.lo -MD -MP -MF .deps/libxml2_la-xmlIO.Tpo -c -o 
+libxml2_la-xmlIO.lo `test -f 'xmlIO.c' || echo './'`xmlIO.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlIO.lo -MD -MP -MF .deps/libxml2_la-xmlIO.Tpo -c xmlIO.c -o 
+libxml2_la-xmlIO.o
+mv -f .deps/libxml2_la-xmlIO.Tpo .deps/libxml2_la-xmlIO.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlmemory.lo -MD -MP -MF .deps/libxml2_la-xmlmemory.Tpo -c -o 
+libxml2_la-xmlmemory.lo `test -f 'xmlmemory.c' || echo './'`xmlmemory.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlmemory.lo -MD -MP -MF .deps/libxml2_la-xmlmemory.Tpo -c 
+xmlmemory.c -o libxml2_la-xmlmemory.o
+mv -f .deps/libxml2_la-xmlmemory.Tpo .deps/libxml2_la-xmlmemory.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlstring.lo -MD -MP -MF .deps/libxml2_la-xmlstring.Tpo -c -o 
+libxml2_la-xmlstring.lo `test -f 'xmlstring.c' || echo './'`xmlstring.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlstring.lo -MD -MP -MF .deps/libxml2_la-xmlstring.Tpo -c 
+xmlstring.c -o libxml2_la-xmlstring.o
+mv -f .deps/libxml2_la-valid.Tpo .deps/libxml2_la-valid.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-c14n.lo -MD -MP -MF .deps/libxml2_la-c14n.Tpo -c -o 
+libxml2_la-c14n.lo `test -f 'c14n.c' || echo './'`c14n.c
+mv -f .deps/libxml2_la-tree.Tpo .deps/libxml2_la-tree.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-catalog.lo -MD -MP -MF .deps/libxml2_la-catalog.Tpo -c -o 
+libxml2_la-catalog.lo `test -f 'catalog.c' || echo './'`catalog.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-c14n.lo -MD -MP -MF .deps/libxml2_la-c14n.Tpo -c c14n.c -o 
+libxml2_la-c14n.o
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-catalog.lo -MD -MP -MF .deps/libxml2_la-catalog.Tpo -c catalog.c 
+-o libxml2_la-catalog.o
+mv -f .deps/libxml2_la-xmlstring.Tpo .deps/libxml2_la-xmlstring.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-HTMLparser.lo -MD -MP -MF .deps/libxml2_la-HTMLparser.Tpo -c -o 
+libxml2_la-HTMLparser.lo `test -f 'HTMLparser.c' || echo './'`HTMLparser.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-HTMLparser.lo -MD -MP -MF .deps/libxml2_la-HTMLparser.Tpo -c 
+HTMLparser.c -o libxml2_la-HTMLparser.o
+HTMLparser.c:324:1: warning: unused function 'htmlFindEncoding' 
+[-Wunused-function]
+  324 | htmlFindEncoding(xmlParserCtxtPtr ctxt) {
+      | ^~~~~~~~~~~~~~~~
+mv -f .deps/libxml2_la-c14n.Tpo .deps/libxml2_la-c14n.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-HTMLtree.lo -MD -MP -MF .deps/libxml2_la-HTMLtree.Tpo -c -o 
+libxml2_la-HTMLtree.lo `test -f 'HTMLtree.c' || echo './'`HTMLtree.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-HTMLtree.lo -MD -MP -MF .deps/libxml2_la-HTMLtree.Tpo -c 
+HTMLtree.c -o libxml2_la-HTMLtree.o
+mv -f .deps/libxml2_la-catalog.Tpo .deps/libxml2_la-catalog.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xzlib.lo -MD -MP -MF .deps/libxml2_la-xzlib.Tpo -c -o 
+libxml2_la-xzlib.lo `test -f 'xzlib.c' || echo './'`xzlib.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xzlib.lo -MD -MP -MF .deps/libxml2_la-xzlib.Tpo -c xzlib.c -o 
+libxml2_la-xzlib.o
+mv -f .deps/libxml2_la-HTMLtree.Tpo .deps/libxml2_la-HTMLtree.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlmodule.lo -MD -MP -MF .deps/libxml2_la-xmlmodule.Tpo -c -o 
+libxml2_la-xmlmodule.lo `test -f 'xmlmodule.c' || echo './'`xmlmodule.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlmodule.lo -MD -MP -MF .deps/libxml2_la-xmlmodule.Tpo -c 
+xmlmodule.c -o libxml2_la-xmlmodule.o
+mv -f .deps/libxml2_la-xmlmodule.Tpo .deps/libxml2_la-xmlmodule.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlsave.lo -MD -MP -MF .deps/libxml2_la-xmlsave.Tpo -c -o 
+libxml2_la-xmlsave.lo `test -f 'xmlsave.c' || echo './'`xmlsave.c
+mv -f .deps/libxml2_la-xzlib.Tpo .deps/libxml2_la-xzlib.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-pattern.lo -MD -MP -MF .deps/libxml2_la-pattern.Tpo -c -o 
+libxml2_la-pattern.lo `test -f 'pattern.c' || echo './'`pattern.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlsave.lo -MD -MP -MF .deps/libxml2_la-xmlsave.Tpo -c xmlsave.c 
+-o libxml2_la-xmlsave.o
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-pattern.lo -MD -MP -MF .deps/libxml2_la-pattern.Tpo -c pattern.c 
+-o libxml2_la-pattern.o
+1 warning generated.
+mv -f .deps/libxml2_la-HTMLparser.Tpo .deps/libxml2_la-HTMLparser.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlreader.lo -MD -MP -MF .deps/libxml2_la-xmlreader.Tpo -c -o 
+libxml2_la-xmlreader.lo `test -f 'xmlreader.c' || echo './'`xmlreader.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlreader.lo -MD -MP -MF .deps/libxml2_la-xmlreader.Tpo -c 
+xmlreader.c -o libxml2_la-xmlreader.o
+mv -f .deps/libxml2_la-xmlsave.Tpo .deps/libxml2_la-xmlsave.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlregexp.lo -MD -MP -MF .deps/libxml2_la-xmlregexp.Tpo -c -o 
+libxml2_la-xmlregexp.lo `test -f 'xmlregexp.c' || echo './'`xmlregexp.c
+mv -f .deps/libxml2_la-parser.Tpo .deps/libxml2_la-parser.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-relaxng.lo -MD -MP -MF .deps/libxml2_la-relaxng.Tpo -c -o 
+libxml2_la-relaxng.lo `test -f 'relaxng.c' || echo './'`relaxng.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlregexp.lo -MD -MP -MF .deps/libxml2_la-xmlregexp.Tpo -c 
+xmlregexp.c -o libxml2_la-xmlregexp.o
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-relaxng.lo -MD -MP -MF .deps/libxml2_la-relaxng.Tpo -c relaxng.c 
+-o libxml2_la-relaxng.o
+mv -f .deps/libxml2_la-pattern.Tpo .deps/libxml2_la-pattern.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlschemas.lo -MD -MP -MF .deps/libxml2_la-xmlschemas.Tpo -c -o 
+libxml2_la-xmlschemas.lo `test -f 'xmlschemas.c' || echo './'`xmlschemas.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlschemas.lo -MD -MP -MF .deps/libxml2_la-xmlschemas.Tpo -c 
+xmlschemas.c -o libxml2_la-xmlschemas.o
+mv -f .deps/libxml2_la-xmlreader.Tpo .deps/libxml2_la-xmlreader.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlschemastypes.lo -MD -MP -MF 
+.deps/libxml2_la-xmlschemastypes.Tpo -c -o libxml2_la-xmlschemastypes.lo `test 
+-f 'xmlschemastypes.c' || echo './'`xmlschemastypes.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlschemastypes.lo -MD -MP -MF 
+.deps/libxml2_la-xmlschemastypes.Tpo -c xmlschemastypes.c -o 
+libxml2_la-xmlschemastypes.o
+mv -f .deps/libxml2_la-xmlregexp.Tpo .deps/libxml2_la-xmlregexp.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlwriter.lo -MD -MP -MF .deps/libxml2_la-xmlwriter.Tpo -c -o 
+libxml2_la-xmlwriter.lo `test -f 'xmlwriter.c' || echo './'`xmlwriter.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xmlwriter.lo -MD -MP -MF .deps/libxml2_la-xmlwriter.Tpo -c 
+xmlwriter.c -o libxml2_la-xmlwriter.o
+mv -f .deps/libxml2_la-xmlschemastypes.Tpo .deps/libxml2_la-xmlschemastypes.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xinclude.lo -MD -MP -MF .deps/libxml2_la-xinclude.Tpo -c -o 
+libxml2_la-xinclude.lo `test -f 'xinclude.c' || echo './'`xinclude.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xinclude.lo -MD -MP -MF .deps/libxml2_la-xinclude.Tpo -c 
+xinclude.c -o libxml2_la-xinclude.o
+mv -f .deps/libxml2_la-xmlwriter.Tpo .deps/libxml2_la-xmlwriter.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xpath.lo -MD -MP -MF .deps/libxml2_la-xpath.Tpo -c -o 
+libxml2_la-xpath.lo `test -f 'xpath.c' || echo './'`xpath.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xpath.lo -MD -MP -MF .deps/libxml2_la-xpath.Tpo -c xpath.c -o 
+libxml2_la-xpath.o
+mv -f .deps/libxml2_la-xinclude.Tpo .deps/libxml2_la-xinclude.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xlink.lo -MD -MP -MF .deps/libxml2_la-xlink.Tpo -c -o 
+libxml2_la-xlink.lo `test -f 'xlink.c' || echo './'`xlink.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xlink.lo -MD -MP -MF .deps/libxml2_la-xlink.Tpo -c xlink.c -o 
+libxml2_la-xlink.o
+mv -f .deps/libxml2_la-relaxng.Tpo .deps/libxml2_la-relaxng.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  
+-I./include -I./include  -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds  -O1   
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xpointer.lo -MD -MP -MF .deps/libxml2_la-xpointer.Tpo -c -o 
+libxml2_la-xpointer.lo `test -f 'xpointer.c' || echo './'`xpointer.c
+mv -f .deps/libxml2_la-xlink.Tpo .deps/libxml2_la-xlink.Plo
+clang -DHAVE_CONFIG_H -I.  -I./include -I./include  -pedantic -Wall -Wextra 
+-Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings -Wstrict-prototypes 
+-Wmissing-prototypes -Wno-long-long -Wno-format-extra-args -Wno-array-bounds  
+-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT xmlcatalog-xmlcatalog.o -MD -MP -MF .deps/xmlcatalog-xmlcatalog.Tpo -c -o 
+xmlcatalog-xmlcatalog.o `test -f 'xmlcatalog.c' || echo './'`xmlcatalog.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./include -I./include -pedantic 
+-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT libxml2_la-xpointer.lo -MD -MP -MF .deps/libxml2_la-xpointer.Tpo -c 
+xpointer.c -o libxml2_la-xpointer.o
+mv -f .deps/xmlcatalog-xmlcatalog.Tpo .deps/xmlcatalog-xmlcatalog.Po
+mv -f .deps/libxml2_la-xpointer.Tpo .deps/libxml2_la-xpointer.Plo
+mv -f .deps/libxml2_la-xpath.Tpo .deps/libxml2_la-xpath.Plo
+mv -f .deps/libxml2_la-xmlschemas.Tpo .deps/libxml2_la-xmlschemas.Plo
+/bin/bash ./libtool  --tag=CC   --mode=link clang -pedantic -Wall -Wextra 
+-Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings -Wstrict-prototypes 
+-Wmissing-prototypes -Wno-long-long -Wno-format-extra-args -Wno-array-bounds  
+-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-no-undefined -version-info 17:0:1  -o libxml2.la -rpath /usr/local/lib 
+libxml2_la-buf.lo libxml2_la-chvalid.lo libxml2_la-dict.lo 
+libxml2_la-entities.lo libxml2_la-encoding.lo libxml2_la-error.lo 
+libxml2_la-globals.lo libxml2_la-hash.lo libxml2_la-list.lo libxml2_la-parser.lo
+libxml2_la-parserInternals.lo libxml2_la-SAX2.lo libxml2_la-threads.lo 
+libxml2_la-tree.lo libxml2_la-uri.lo libxml2_la-valid.lo libxml2_la-xmlIO.lo 
+libxml2_la-xmlmemory.lo libxml2_la-xmlstring.lo libxml2_la-c14n.lo 
+libxml2_la-catalog.lo  libxml2_la-HTMLparser.lo libxml2_la-HTMLtree.lo  
+libxml2_la-xzlib.lo libxml2_la-xmlmodule.lo libxml2_la-xmlsave.lo 
+libxml2_la-pattern.lo libxml2_la-xmlreader.lo libxml2_la-xmlregexp.lo 
+libxml2_la-relaxng.lo libxml2_la-xmlschemas.lo libxml2_la-xmlschemastypes.lo  
+libxml2_la-xmlwriter.lo libxml2_la-xinclude.lo libxml2_la-xpath.lo 
+libxml2_la-xlink.lo libxml2_la-xpointer.lo -lz  -llzma   -lm
+libtool: link: ar cr .libs/libxml2.a  libxml2_la-buf.o libxml2_la-chvalid.o 
+libxml2_la-dict.o libxml2_la-entities.o libxml2_la-encoding.o libxml2_la-error.o
+libxml2_la-globals.o libxml2_la-hash.o libxml2_la-list.o libxml2_la-parser.o 
+libxml2_la-parserInternals.o libxml2_la-SAX2.o libxml2_la-threads.o 
+libxml2_la-tree.o libxml2_la-uri.o libxml2_la-valid.o libxml2_la-xmlIO.o 
+libxml2_la-xmlmemory.o libxml2_la-xmlstring.o libxml2_la-c14n.o 
+libxml2_la-catalog.o libxml2_la-HTMLparser.o libxml2_la-HTMLtree.o 
+libxml2_la-xzlib.o libxml2_la-xmlmodule.o libxml2_la-xmlsave.o 
+libxml2_la-pattern.o libxml2_la-xmlreader.o libxml2_la-xmlregexp.o 
+libxml2_la-relaxng.o libxml2_la-xmlschemas.o libxml2_la-xmlschemastypes.o 
+libxml2_la-xmlwriter.o libxml2_la-xinclude.o libxml2_la-xpath.o 
+libxml2_la-xlink.o libxml2_la-xpointer.o
+libtool: link: ranlib .libs/libxml2.a
+libtool: link: ( cd ".libs" && rm -f "libxml2.la" && ln -s "../libxml2.la" 
+"libxml2.la" )
+/bin/bash ./libtool  --tag=CC   --mode=link clang -pedantic -Wall -Wextra 
+-Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings -Wstrict-prototypes 
+-Wmissing-prototypes -Wno-long-long -Wno-format-extra-args -Wno-array-bounds  
+-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-o xmlcatalog xmlcatalog-xmlcatalog.o  libxml2.la
+/bin/bash ./libtool  --tag=CC   --mode=link clang -pedantic -Wall -Wextra 
+-Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings -Wstrict-prototypes 
+-Wmissing-prototypes -Wno-long-long -Wno-format-extra-args -Wno-array-bounds  
+-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-o xmllint xmllint-xmllint.o xmllint-shell.o xmllint-lintmain.o  libxml2.la
+libtool: link: clang -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds -O1 
+-fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-o xmllint xmllint-xmllint.o xmllint-shell.o xmllint-lintmain.o  
+./.libs/libxml2.a -lz -llzma -lm
+libtool: link: clang -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds -O1 
+-fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-o xmlcatalog xmlcatalog-xmlcatalog.o  ./.libs/libxml2.a -lz -llzma -lm
+make[2]: Leaving directory '/src/libxml2'
+Making all in example
+make[2]: Entering directory '/src/libxml2/example'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/libxml2/example'
+Making all in fuzz
+make[2]: Entering directory '/src/libxml2/fuzz'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/libxml2/fuzz'
+make[1]: Leaving directory '/src/libxml2'
+rm -rf seed
+depbase=`echo fuzz.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT fuzz.o -MD -MP -MF $depbase.Tpo -c -o fuzz.o fuzz.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo api.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT api.o -MD -MP -MF $depbase.Tpo -c -o api.o api.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo html.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT html.o -MD -MP -MF $depbase.Tpo -c -o html.o html.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo genSeed.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT genSeed.o -MD -MP -MF $depbase.Tpo -c -o genSeed.o genSeed.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../libtool  --tag=CC   --mode=link clang -pedantic -Wall -Wextra 
+-Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings -Wstrict-prototypes 
+-Wmissing-prototypes -Wno-long-long -Wno-format-extra-args -Wno-array-bounds -O1
+-fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-o genSeed genSeed.o fuzz.o ../libxml2.la
+libtool: link: clang -pedantic -Wall -Wextra -Wshadow -Wpointer-arith 
+-Wcast-align -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes 
+-Wno-long-long -Wno-format-extra-args -Wno-array-bounds -O1 
+-fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-o genSeed genSeed.o fuzz.o  ../.libs/libxml2.a -lz -llzma -lm
+./genSeed html '../test/HTML/*'
+  adding: 53867.html (deflated 98%)
+  adding: 758518-entity.html (deflated 27%)
+  adding: 758518-tag.html (deflated 25%)
+  adding: 758605.html (deflated 25%)
+  adding: 758606.html (deflated 13%)
+  adding: 758606_2.html (deflated 13%)
+  adding: Down.html (deflated 33%)
+  adding: attr-ents.html (deflated 51%)
+  adding: attrents.html (deflated 65%)
+  adding: autoclose.html (deflated 23%)
+  adding: autoclose2.html (deflated 19%)
+  adding: autoclose3.html (deflated 31%)
+  adding: cf_128.html (deflated 37%)
+  adding: chardata.html (deflated 78%)
+  adding: chunked_attr.html (deflated 96%)
+  adding: comments.html (deflated 48%)
+  adding: comments2.html (deflated 48%)
+  adding: comments3.html (deflated 56%)
+  adding: doc2.htm (deflated 50%)
+  adding: doc3.htm (deflated 77%)
+  adding: encoding-error.html (deflated 33%)
+  adding: entities.html (deflated 32%)
+  adding: entities2.html (deflated 22%)
+  adding: fp40.htm (deflated 68%)
+  adding: html5-entities.html (deflated 70%)
+  adding: html5_enc.html (deflated 21%)
+  adding: implied1.html (deflated 16%)
+  adding: issue318.html (deflated 18%)
+  adding: issue380.html (deflated 22%)
+  adding: liclose.html (deflated 29%)
+  adding: lt.html (deflated 17%)
+  adding: names.html (deflated 25%)
+  adding: noscript.html (deflated 36%)
+  adding: pre.html (deflated 21%)
+  adding: python.html (deflated 27%)
+  adding: reg1.html (deflated 33%)
+  adding: reg2.html (deflated 32%)
+  adding: reg3.html (deflated 33%)
+  adding: reg4.html (deflated 32%)
+  adding: repeat.html (deflated 19%)
+  adding: script.html (deflated 24%)
+  adding: script2.html (deflated 33%)
+  adding: test2.html (deflated 55%)
+  adding: test3.html (deflated 74%)
+  adding: utf8bug.html (deflated 66%)
+  adding: wired.html (deflated 75%)
+  adding: xml-declaration-1.html (deflated 4%)
+depbase=`echo lint.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT lint.o -MD -MP -MF $depbase.Tpo -c -o lint.o lint.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo ../xmllint.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT ../xmllint.o -MD -MP -MF $depbase.Tpo -c -o ../xmllint.o ../xmllint.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo ../shell.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT ../shell.o -MD -MP -MF $depbase.Tpo -c -o ../shell.o ../shell.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+./genSeed lint '../test/*' '../test/errors/*.xml' '../test/errors10/*.xml' 
+'../test/namespaces/*' '../test/recurse/*.xml' '../test/SVG/*.xml' 
+'../test/valid/*.xml' '../test/VC/*' '../test/VCM/*' '../test/XInclude/docs/*' 
+'../test/XInclude/without-reader/*' '../test/xmlid/*'
+  adding: 127772.xml (deflated 35%)
+  adding: 21.xml (deflated 44%)
+  adding: 4rects.xml (deflated 39%)
+  adding: 694228.xml (deflated 31%)
+  adding: 737840.xml (deflated 31%)
+  adding: 754946.xml (deflated 32%)
+  adding: 754947.xml (deflated 33%)
+  adding: 758588.xml (deflated 99%)
+  adding: 759020.xml (deflated 97%)
+  adding: 759398.xml (deflated 67%)
+  adding: 759573-2.xml (deflated 36%)
+  adding: 759573.xml (deflated 24%)
+  adding: 759579.xml (deflated 75%)
+  adding: 766956.xml (deflated 28%)
+  adding: 781205.xml (deflated 19%)
+  adding: 781333.xml (deflated 98%)
+  adding: 781361.xml (deflated 25%)
+  adding: AttributeDefaultLegal (deflated 47%)
+  adding: AttributeNmtokens (deflated 19%)
+  adding: AttributeNmtokens.xml (deflated 40%)
+  adding: DuplicateType (deflated 19%)
+  adding: ElementValid (deflated 21%)
+  adding: ElementValid2 (deflated 22%)
+  adding: ElementValid3 (deflated 22%)
+  adding: ElementValid4 (deflated 32%)
+  adding: ElementValid5 (deflated 31%)
+  adding: ElementValid6 (deflated 34%)
+  adding: ElementValid7 (deflated 37%)
+  adding: ElementValid8 (deflated 33%)
+  adding: Enumeration (deflated 22%)
+  adding: NS1 (deflated 42%)
+  adding: NS2 (deflated 39%)
+  adding: NS3 (deflated 39%)
+  adding: OneID (deflated 35%)
+  adding: OneID2 (deflated 35%)
+  adding: OneID3 (deflated 32%)
+  adding: PENesting (deflated 28%)
+  adding: PENesting2 (deflated 28%)
+  adding: REC-xml-19980210.xml (deflated 73%)
+  adding: UTF16Entity.xml (deflated 42%)
+  adding: UniqueElementTypeDeclaration (deflated 39%)
+  adding: UniqueElementTypeDeclaration2 (deflated 40%)
+  adding: a-valid.xml (deflated 30%)
+  adding: a-wf.xml (deflated 31%)
+  adding: adjacent-cdata.xml (deflated 35%)
+  adding: att1 (deflated 21%)
+  adding: att10 (deflated 58%)
+  adding: att11 (deflated 39%)
+  adding: att2 (deflated 19%)
+  adding: att3 (deflated 31%)
+  adding: att4 (deflated 82%)
+  adding: att5 (deflated 74%)
+  adding: att6 (deflated 74%)
+  adding: att7 (deflated 33%)
+  adding: att8 (deflated 48%)
+  adding: att9 (deflated 23%)
+  adding: attr1.xml (deflated 99%)
+  adding: attr2.xml (deflated 99%)
+  adding: attr3.xml (deflated 39%)
+  adding: attr4.xml (deflated 27%)
+  adding: attr5.xml (deflated 23%)
+  adding: attr6.xml (deflated 74%)
+  adding: attrib.xml (deflated 66%)
+  adding: badcomment.xml (deflated 50%)
+  adding: base.xml (deflated 61%)
+  adding: bigentname.xml (deflated 98%)
+  adding: bigname.xml (deflated 99%)
+  adding: bigname2.xml (deflated 99%)
+  adding: bike.xml (deflated 54%)
+  adding: boundaries1.xml (deflated 35%)
+  adding: cdata (deflated 25%)
+  adding: cdata-2-byte-UTF-8.xml (deflated 91%)
+  adding: cdata-3-byte-UTF-8.xml (deflated 93%)
+  adding: cdata-4-byte-UTF-8.xml (deflated 95%)
+  adding: cdata.xml (deflated 14%)
+  adding: cdata2 (deflated 27%)
+  adding: charref1.xml (deflated 58%)
+  adding: circle.xml (deflated 29%)
+  adding: coalesce.xml (deflated 44%)
+  adding: comment.xml (deflated 31%)
+  adding: comment1.xml (deflated 17%)
+  adding: comment2.xml (deflated 30%)
+  adding: comment3.xml (deflated 98%)
+  adding: comment4.xml (deflated 25%)
+  adding: comment5.xml (deflated 37%)
+  adding: comment6.xml (deflated 86%)
+  adding: cond_sect1.xml (deflated 64%)
+  adding: cond_sect2.xml (deflated 67%)
+  adding: content1.xml (deflated 30%)
+  adding: dav1 (deflated 55%)
+  adding: dav10 (deflated 25%)
+  adding: dav11 (deflated 49%)
+  adding: dav12 (deflated 21%)
+  adding: dav13 (deflated 53%)
+  adding: dav15 (deflated 65%)
+  adding: dav16 (deflated 25%)
+  adding: dav17 (deflated 56%)
+  adding: dav18 (deflated 25%)
+  adding: dav19 (deflated 57%)
+  adding: dav2 (deflated 61%)
+  adding: dav3 (deflated 57%)
+  adding: dav4 (deflated 48%)
+  adding: dav5 (deflated 51%)
+  adding: dav6 (deflated 59%)
+  adding: dav7 (deflated 62%)
+  adding: dav8 (deflated 63%)
+  adding: dav9 (deflated 67%)
+  adding: def-xml-attr.xml (deflated 27%)
+  adding: defattr.xml (deflated 18%)
+  adding: defattr2.xml (deflated 26%)
+  adding: defs.xml (deflated 37%)
+  adding: desc.xml (deflated 33%)
+  adding: dia.xml (deflated 80%)
+  adding: dia1 (deflated 81%)
+  adding: dia2 (deflated 81%)
+  adding: docids.xml (deflated 52%)
+  adding: doctype1.xml (deflated 25%)
+  adding: doctype2.xml (deflated 26%)
+  adding: dtd1 (deflated 24%)
+  adding: dtd10 (deflated 40%)
+  adding: dtd11 (deflated 25%)
+  adding: dtd12 (deflated 28%)
+  adding: dtd13 (deflated 31%)
+  adding: dtd2 (deflated 21%)
+  adding: dtd3 (deflated 22%)
+  adding: dtd4 (deflated 20%)
+  adding: dtd5 (deflated 34%)
+  adding: dtd6 (deflated 33%)
+  adding: dtd7 (deflated 31%)
+  adding: dtd8 (deflated 42%)
+  adding: dtd9 (deflated 42%)
+  adding: dup-xml-attr.xml (deflated 32%)
+  adding: dup-xml-attr2.xml (deflated 34%)
+  adding: ebcdic_566012.xml (deflated 8%)
+  adding: ellipse.xml (deflated 27%)
+  adding: empty.xml (deflated 39%)
+  adding: emptycdata.xml (deflated 18%)
+  adding: ent1 (deflated 17%)
+  adding: ent10 (deflated 61%)
+  adding: ent11 (deflated 13%)
+  adding: ent12 (deflated 22%)
+  adding: ent13 (deflated 19%)
+  adding: ent2 (deflated 34%)
+  adding: ent3 (deflated 20%)
+  adding: ent4 (deflated 19%)
+  adding: ent5 (deflated 25%)
+  adding: ent6 (deflated 47%)
+  adding: ent6hex (deflated 52%)
+  adding: ent7 (deflated 32%)
+  adding: ent8 (deflated 44%)
+  adding: ent9 (deflated 95%)
+  adding: ent_738805.xml (deflated 44%)
+  adding: ent_redecl.xml (deflated 18%)
+  adding: entity-in-ns-uri.xml (deflated 36%)
+  adding: err_0.xml (deflated 25%)
+  adding: err_1.xml (deflated 19%)
+  adding: err_10.xml (deflated 40%)
+  adding: err_11.xml (deflated 41%)
+  adding: err_2.xml (deflated 32%)
+  adding: err_3.xml (deflated 29%)
+  adding: err_4.xml (deflated 18%)
+  adding: err_5.xml (deflated 18%)
+  adding: err_6.xml (deflated 17%)
+  adding: err_7.xml (deflated 29%)
+  adding: err_8.xml (deflated 21%)
+  adding: err_9.xml (deflated 37%)
+  adding: eve.xml (deflated 39%)
+  adding: extparsedent.xml (deflated 13%)
+  adding: extra-content.xml (deflated 26%)
+  adding: fallback.xml (deflated 40%)
+  adding: fallback2.xml (deflated 62%)
+  adding: fallback3.xml (deflated 54%)
+  adding: fallback4.xml (deflated 47%)
+  adding: fallback5.xml (deflated 88%)
+  adding: fallback6.xml (deflated 45%)
+  adding: fallback7.xml (deflated 56%)
+  adding: fallback8.xml (deflated 31%)
+  adding: flower2.xml (deflated 60%)
+  adding: good.xml (deflated 98%)
+  adding: good_attr.xml (deflated 97%)
+  adding: gradient.xml (deflated 42%)
+  adding: group01.xml (deflated 49%)
+  adding: group02.xml (deflated 33%)
+  adding: group03.xml (deflated 31%)
+  adding: huge.xml (deflated 97%)
+  adding: huge_dtd.xml (deflated 29%)
+  adding: icu_parse_test.xml (deflated 50%)
+  adding: id1.xml (deflated 45%)
+  adding: id2.xml (deflated 42%)
+  adding: id3.xml (deflated 43%)
+  adding: id_err1.xml (deflated 23%)
+  adding: id_err2.xml (deflated 24%)
+  adding: id_tst1.xml (deflated 24%)
+  adding: id_tst2.xml (deflated 23%)
+  adding: id_tst3.xml (deflated 23%)
+  adding: id_tst4.xml (deflated 36%)
+  adding: image-valid.xml (deflated 31%)
+  adding: image-wf.xml (deflated 33%)
+  adding: include.xml (deflated 37%)
+  adding: index.xml (deflated 79%)
+  adding: intsubset.xml (deflated 17%)
+  adding: intsubset2.xml (deflated 62%)
+  adding: invalid-start-tag-1.xml (deflated 24%)
+  adding: invalid-start-tag-2.xml (deflated 24%)
+  adding: invalid_char.xml (deflated 34%)
+  adding: iso-8859-5.xml (deflated 2%)
+  adding: isolat1 (deflated 16%)
+  adding: isolat2 (deflated 71%)
+  adding: isolat3 (deflated 34%)
+  adding: issue151.xml (deflated 26%)
+  adding: issue424-1.xml (deflated 37%)
+  adding: issue424-2.xml (deflated 37%)
+  adding: issue626.xml (deflated 52%)
+  adding: issue643.xml (deflated 37%)
+  adding: issue655.xml (deflated 21%)
+  adding: issue733.xml (deflated 60%)
+  adding: issue868.xml (deflated 22%)
+  adding: japancrlf.xml (deflated 42%)
+  adding: lin-gradient.xml (deflated 40%)
+  adding: lol_classic.xml (deflated 75%)
+  adding: lol_eg.xml (deflated 86%)
+  adding: lol_ep.xml (deflated 86%)
+  adding: lol_ig_attr.xml (deflated 85%)
+  adding: lol_ig_content.xml (deflated 85%)
+  adding: lol_ip_content.xml (deflated 70%)
+  adding: lol_ip_value.xml (deflated 85%)
+  adding: lol_long_name.xml (deflated 99%)
+  adding: lol_long_value.xml (deflated 98%)
+  adding: lol_param.xml (deflated 69%)
+  adding: loop.xml (deflated 35%)
+  adding: marker.xml (deflated 50%)
+  adding: mask.xml (deflated 31%)
+  adding: mathswitch.xml (deflated 50%)
+  adding: max-recurse.xml (deflated 85%)
+  adding: mixed_ns.xml (deflated 45%)
+  adding: name.xml (deflated 99%)
+  adding: name2.xml (deflated 99%)
+  adding: name3.xml (deflated 36%)
+  adding: nodes.xml (deflated 37%)
+  adding: nodes2.xml (deflated 37%)
+  adding: nodes3.xml (deflated 26%)
+  adding: notes.xml (deflated 48%)
+  adding: ns (deflated 28%)
+  adding: ns-ent.xml (deflated 48%)
+  adding: ns-undeclared.xml (deflated 25%)
+  adding: ns.xml (deflated 41%)
+  adding: ns1.xml (deflated 48%)
+  adding: ns2 (deflated 23%)
+  adding: ns2.xml (deflated 48%)
+  adding: ns3 (deflated 23%)
+  adding: ns4 (deflated 19%)
+  adding: ns5 (deflated 33%)
+  adding: ns6 (deflated 26%)
+  adding: ns7 (deflated 31%)
+  adding: nsclean.xml (deflated 45%)
+  adding: objednavka.xml (deflated 65%)
+  adding: p3p (deflated 45%)
+  adding: parentns.xml (deflated 43%)
+  adding: path01.xml (deflated 22%)
+  adding: path02.xml (deflated 31%)
+  adding: patternfill.xml (deflated 31%)
+  adding: pe-in-text-decl.xml (deflated 30%)
+  adding: pe-latin1.xml (deflated 28%)
+  adding: pe-test.xml (deflated 31%)
+  adding: pe-val-latin1.xml (deflated 38%)
+  adding: pi.xml (deflated 33%)
+  adding: pi2.xml (deflated 32%)
+  adding: polyline.xml (deflated 28%)
+  adding: private.xml (deflated 51%)
+  adding: quadratic-defattr.xml (deflated 84%)
+  adding: rad-gradient.xml (deflated 44%)
+  adding: rdf1 (deflated 64%)
+  adding: rdf2 (deflated 89%)
+  adding: rec_att_default.xml (deflated 24%)
+  adding: rec_ext_ent.xml (deflated 38%)
+  adding: rectangle.xml (deflated 28%)
+  adding: recursive.xml (deflated 52%)
+  adding: red.xml (deflated 67%)
+  adding: richdesc.xml (deflated 40%)
+  adding: rss.xml (deflated 70%)
+  adding: script.xml (deflated 30%)
+  adding: slashdot.rdf (deflated 69%)
+  adding: slashdot.xml (deflated 77%)
+  adding: slashdot16.xml (deflated 27%)
+  adding: structure01.xml (deflated 33%)
+  adding: style.xml (deflated 28%)
+  adding: svg1 (deflated 65%)
+  adding: svg2 (deflated 64%)
+  adding: svg3 (deflated 68%)
+  adding: switch.xml (deflated 46%)
+  adding: symbol-use.xml (deflated 51%)
+  adding: t10.xml (deflated 44%)
+  adding: t11.xml (deflated 41%)
+  adding: t4.xml (deflated 29%)
+  adding: t4a.xml (deflated 28%)
+  adding: t6.xml (deflated 30%)
+  adding: t8.xml (deflated 44%)
+  adding: t8a.xml (deflated 44%)
+  adding: t9.xml (deflated 44%)
+  adding: t9a.xml (deflated 44%)
+  adding: template.xml (deflated 30%)
+  adding: text-4-byte-UTF-16-BE-offset.xml (deflated 19%)
+  adding: text-4-byte-UTF-16-BE.xml (deflated 22%)
+  adding: text-4-byte-UTF-16-LE-offset.xml (deflated 19%)
+  adding: text-4-byte-UTF-16-LE.xml (deflated 21%)
+  adding: text01.xml (deflated 30%)
+  adding: text02.xml (deflated 57%)
+  adding: text03.xml (deflated 29%)
+  adding: title.xml (deflated 25%)
+  adding: toap01.xml (deflated 31%)
+  adding: toap02.xml (deflated 63%)
+  adding: trailing-null-1.xml (deflated 23%)
+  adding: trailing-null-2.xml (deflated 24%)
+  adding: transform.xml (deflated 56%)
+  adding: trivial.xml (deflated 19%)
+  adding: truncated-utf16.xml (deflated 24%)
+  adding: tstblanks.xml (deflated 99%)
+  adding: tstencoding.xml (deflated 35%)
+  adding: twin-gradients.xml (deflated 44%)
+  adding: txtinclude.xml (deflated 34%)
+  adding: unclosed-element.xml (deflated 25%)
+  adding: undeclared-entity.xml (deflated 32%)
+  adding: unsupported-encoding.xml (deflated 34%)
+  adding: utf16bebom.xml (deflated 28%)
+  adding: utf16bom.xml (deflated 28%)
+  adding: utf16lebom.xml (deflated 28%)
+  adding: utf8-1.xml (deflated 73%)
+  adding: utf8-2.xml (deflated 71%)
+  adding: utf8bom.xml (deflated 27%)
+  adding: v-template.xml (deflated 22%)
+  adding: v1.xml (deflated 23%)
+  adding: v10.xml (deflated 29%)
+  adding: v11.xml (deflated 28%)
+  adding: v12.xml (deflated 36%)
+  adding: v13.xml (deflated 31%)
+  adding: v14.xml (deflated 36%)
+  adding: v15.xml (deflated 42%)
+  adding: v16.xml (deflated 38%)
+  adding: v17.xml (deflated 43%)
+  adding: v18.xml (deflated 42%)
+  adding: v19.xml (deflated 42%)
+  adding: v2.xml (deflated 22%)
+  adding: v20.xml (deflated 42%)
+  adding: v21.xml (deflated 40%)
+  adding: v22.xml (deflated 45%)
+  adding: v23.xml (deflated 47%)
+  adding: v24.xml (deflated 58%)
+  adding: v3.xml (deflated 18%)
+  adding: v4.xml (deflated 29%)
+  adding: v5.xml (deflated 31%)
+  adding: v6.xml (deflated 39%)
+  adding: v7.xml (deflated 38%)
+  adding: v8.xml (deflated 30%)
+  adding: v9.xml (deflated 29%)
+  adding: viewport-nest.xml (deflated 38%)
+  adding: viewport-transform.xml (deflated 64%)
+  adding: viewport.xml (deflated 35%)
+  adding: wap.xml (deflated 59%)
+  adding: wf-template.xml (deflated 20%)
+  adding: winblanks.xml (deflated 32%)
+  adding: wml.xml (deflated 19%)
+  adding: xhtml1 (deflated 42%)
+  adding: xhtmlcomp (deflated 24%)
+  adding: xlink.xml (deflated 73%)
+  adding: xml1 (deflated 23%)
+  adding: xml2 (deflated 22%)
+depbase=`echo reader.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT reader.o -MD -MP -MF $depbase.Tpo -c -o reader.o reader.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+./genSeed reader '../test/*' '../test/errors/*.xml' '../test/errors10/*.xml' 
+'../test/namespaces/*' '../test/recurse/*.xml' '../test/SVG/*.xml' 
+'../test/valid/*.xml' '../test/VC/*' '../test/VCM/*' '../test/XInclude/docs/*' 
+'../test/XInclude/without-reader/*' '../test/xmlid/*'
+  adding: 127772.xml (deflated 34%)
+  adding: 21.xml (deflated 41%)
+  adding: 4rects.xml (deflated 38%)
+  adding: 694228.xml (deflated 29%)
+  adding: 737840.xml (deflated 28%)
+  adding: 754946.xml (deflated 27%)
+  adding: 754947.xml (deflated 26%)
+  adding: 758588.xml (deflated 99%)
+  adding: 759020.xml (deflated 97%)
+  adding: 759398.xml (deflated 67%)
+  adding: 759573-2.xml (deflated 34%)
+  adding: 759573.xml (deflated 20%)
+  adding: 759579.xml (deflated 73%)
+  adding: 766956.xml (deflated 23%)
+  adding: 781205.xml (deflated 10%)
+  adding: 781333.xml (deflated 98%)
+  adding: 781361.xml (deflated 18%)
+  adding: AttributeDefaultLegal (deflated 46%)
+  adding: AttributeNmtokens (deflated 17%)
+  adding: AttributeNmtokens.xml (deflated 38%)
+  adding: DuplicateType (deflated 15%)
+  adding: ElementValid (deflated 12%)
+  adding: ElementValid2 (deflated 14%)
+  adding: ElementValid3 (deflated 17%)
+  adding: ElementValid4 (deflated 30%)
+  adding: ElementValid5 (deflated 29%)
+  adding: ElementValid6 (deflated 30%)
+  adding: ElementValid7 (deflated 34%)
+  adding: ElementValid8 (deflated 30%)
+  adding: Enumeration (deflated 18%)
+  adding: NS1 (deflated 41%)
+  adding: NS2 (deflated 37%)
+  adding: NS3 (deflated 39%)
+  adding: OneID (deflated 31%)
+  adding: OneID2 (deflated 31%)
+  adding: OneID3 (deflated 30%)
+  adding: PENesting (deflated 23%)
+  adding: PENesting2 (deflated 22%)
+  adding: REC-xml-19980210.xml (deflated 73%)
+  adding: UTF16Entity.xml (deflated 39%)
+  adding: UniqueElementTypeDeclaration (deflated 37%)
+  adding: UniqueElementTypeDeclaration2 (deflated 37%)
+  adding: a-valid.xml (deflated 28%)
+  adding: a-wf.xml (deflated 30%)
+  adding: adjacent-cdata.xml (deflated 29%)
+  adding: att1 (deflated 12%)
+  adding: att10 (deflated 57%)
+  adding: att11 (deflated 37%)
+  adding: att2 (deflated 10%)
+  adding: att3 (deflated 24%)
+  adding: att4 (deflated 82%)
+  adding: att5 (deflated 73%)
+  adding: att6 (deflated 73%)
+  adding: att7 (deflated 30%)
+  adding: att8 (deflated 47%)
+  adding: att9 (deflated 18%)
+  adding: attr1.xml (deflated 99%)
+  adding: attr2.xml (deflated 99%)
+  adding: attr3.xml (deflated 34%)
+  adding: attr4.xml (deflated 14%)
+  adding: attr5.xml (deflated 16%)
+  adding: attr6.xml (deflated 74%)
+  adding: attrib.xml (deflated 65%)
+  adding: badcomment.xml (deflated 48%)
+  adding: base.xml (deflated 60%)
+  adding: bigentname.xml (deflated 98%)
+  adding: bigname.xml (deflated 99%)
+  adding: bigname2.xml (deflated 99%)
+  adding: bike.xml (deflated 53%)
+  adding: boundaries1.xml (deflated 33%)
+  adding: cdata (deflated 18%)
+  adding: cdata-2-byte-UTF-8.xml (deflated 90%)
+  adding: cdata-3-byte-UTF-8.xml (deflated 93%)
+  adding: cdata-4-byte-UTF-8.xml (deflated 94%)
+  adding: cdata.xml (deflated 8%)
+  adding: cdata2 (deflated 24%)
+  adding: charref1.xml (deflated 52%)
+  adding: circle.xml (deflated 27%)
+  adding: coalesce.xml (deflated 41%)
+  adding: comment.xml (deflated 27%)
+  adding: comment1.xml (deflated 13%)
+  adding: comment2.xml (deflated 26%)
+  adding: comment3.xml (deflated 98%)
+  adding: comment4.xml (deflated 23%)
+  adding: comment5.xml (deflated 35%)
+  adding: comment6.xml (deflated 86%)
+  adding: cond_sect1.xml (deflated 63%)
+  adding: cond_sect2.xml (deflated 66%)
+  adding: content1.xml (deflated 28%)
+  adding: dav1 (deflated 54%)
+  adding: dav10 (deflated 21%)
+  adding: dav11 (deflated 48%)
+  adding: dav12 (deflated 18%)
+  adding: dav13 (deflated 52%)
+  adding: dav15 (deflated 64%)
+  adding: dav16 (deflated 23%)
+  adding: dav17 (deflated 55%)
+  adding: dav18 (deflated 24%)
+  adding: dav19 (deflated 56%)
+  adding: dav2 (deflated 60%)
+  adding: dav3 (deflated 56%)
+  adding: dav4 (deflated 46%)
+  adding: dav5 (deflated 50%)
+  adding: dav6 (deflated 58%)
+  adding: dav7 (deflated 61%)
+  adding: dav8 (deflated 62%)
+  adding: dav9 (deflated 66%)
+  adding: def-xml-attr.xml (deflated 24%)
+  adding: defattr.xml (deflated 13%)
+  adding: defattr2.xml (deflated 23%)
+  adding: defs.xml (deflated 36%)
+  adding: desc.xml (deflated 31%)
+  adding: dia.xml (deflated 80%)
+  adding: dia1 (deflated 81%)
+  adding: dia2 (deflated 81%)
+  adding: docids.xml (deflated 51%)
+  adding: doctype1.xml (deflated 14%)
+  adding: doctype2.xml (deflated 15%)
+  adding: dtd1 (deflated 21%)
+  adding: dtd10 (deflated 38%)
+  adding: dtd11 (deflated 20%)
+  adding: dtd12 (deflated 23%)
+  adding: dtd13 (deflated 26%)
+  adding: dtd2 (deflated 16%)
+  adding: dtd3 (deflated 17%)
+  adding: dtd4 (deflated 13%)
+  adding: dtd5 (deflated 31%)
+  adding: dtd6 (deflated 30%)
+  adding: dtd7 (deflated 28%)
+  adding: dtd8 (deflated 39%)
+  adding: dtd9 (deflated 39%)
+  adding: dup-xml-attr.xml (deflated 23%)
+  adding: dup-xml-attr2.xml (deflated 29%)
+  adding: ebcdic_566012.xml (deflated 2%)
+  adding: ellipse.xml (deflated 25%)
+  adding: empty.xml (deflated 16%)
+  adding: emptycdata.xml (deflated 12%)
+  adding: ent1 (deflated 14%)
+  adding: ent10 (deflated 60%)
+  adding: ent11 (deflated 9%)
+  adding: ent12 (deflated 18%)
+  adding: ent13 (deflated 13%)
+  adding: ent2 (deflated 32%)
+  adding: ent3 (deflated 18%)
+  adding: ent4 (deflated 17%)
+  adding: ent5 (deflated 21%)
+  adding: ent6 (deflated 45%)
+  adding: ent6hex (deflated 49%)
+  adding: ent7 (deflated 30%)
+  adding: ent8 (deflated 42%)
+  adding: ent9 (deflated 95%)
+  adding: ent_738805.xml (deflated 42%)
+  adding: ent_redecl.xml (deflated 10%)
+  adding: entity-in-ns-uri.xml (deflated 33%)
+  adding: err_0.xml (deflated 14%)
+  adding: err_1.xml (deflated 10%)
+  adding: err_10.xml (deflated 34%)
+  adding: err_11.xml (deflated 34%)
+  adding: err_2.xml (deflated 14%)
+  adding: err_3.xml (deflated 13%)
+  adding: err_4.xml (deflated 10%)
+  adding: err_5.xml (deflated 10%)
+  adding: err_6.xml (deflated 10%)
+  adding: err_7.xml (deflated 13%)
+  adding: err_8.xml (deflated 11%)
+  adding: err_9.xml (deflated 32%)
+  adding: eve.xml (deflated 38%)
+  adding: extparsedent.xml (deflated 9%)
+  adding: extra-content.xml (deflated 11%)
+  adding: fallback.xml (deflated 38%)
+  adding: fallback2.xml (deflated 61%)
+  adding: fallback3.xml (deflated 53%)
+  adding: fallback4.xml (deflated 45%)
+  adding: fallback5.xml (deflated 88%)
+  adding: fallback6.xml (deflated 43%)
+  adding: fallback7.xml (deflated 55%)
+  adding: fallback8.xml (deflated 29%)
+  adding: flower2.xml (deflated 60%)
+  adding: good.xml (deflated 98%)
+  adding: good_attr.xml (deflated 97%)
+  adding: gradient.xml (deflated 41%)
+  adding: group01.xml (deflated 49%)
+  adding: group02.xml (deflated 32%)
+  adding: group03.xml (deflated 28%)
+  adding: huge.xml (deflated 97%)
+  adding: huge_dtd.xml (deflated 26%)
+  adding: icu_parse_test.xml (deflated 49%)
+  adding: id1.xml (deflated 43%)
+  adding: id2.xml (deflated 40%)
+  adding: id3.xml (deflated 41%)
+  adding: id_err1.xml (deflated 13%)
+  adding: id_err2.xml (deflated 19%)
+  adding: id_tst1.xml (deflated 13%)
+  adding: id_tst2.xml (deflated 13%)
+  adding: id_tst3.xml (deflated 13%)
+  adding: id_tst4.xml (deflated 30%)
+  adding: image-valid.xml (deflated 30%)
+  adding: image-wf.xml (deflated 32%)
+  adding: include.xml (deflated 36%)
+  adding: index.xml (deflated 79%)
+  adding: intsubset.xml (deflated 12%)
+  adding: intsubset2.xml (deflated 62%)
+  adding: invalid-start-tag-1.xml (deflated 11%)
+  adding: invalid-start-tag-2.xml (deflated 11%)
+  adding: invalid_char.xml (deflated 32%)
+  adding: iso-8859-5.xml (stored 0%)
+  adding: isolat1 (deflated 9%)
+  adding: isolat2 (deflated 71%)
+  adding: isolat3 (deflated 33%)
+  adding: issue151.xml (deflated 22%)
+  adding: issue424-1.xml (deflated 36%)
+  adding: issue424-2.xml (deflated 36%)
+  adding: issue626.xml (deflated 51%)
+  adding: issue643.xml (deflated 34%)
+  adding: issue655.xml (deflated 17%)
+  adding: issue733.xml (deflated 59%)
+  adding: issue868.xml (deflated 18%)
+  adding: japancrlf.xml (deflated 40%)
+  adding: lin-gradient.xml (deflated 39%)
+  adding: lol_classic.xml (deflated 75%)
+  adding: lol_eg.xml (deflated 86%)
+  adding: lol_ep.xml (deflated 86%)
+  adding: lol_ig_attr.xml (deflated 85%)
+  adding: lol_ig_content.xml (deflated 85%)
+  adding: lol_ip_content.xml (deflated 69%)
+  adding: lol_ip_value.xml (deflated 85%)
+  adding: lol_long_name.xml (deflated 99%)
+  adding: lol_long_value.xml (deflated 98%)
+  adding: lol_param.xml (deflated 69%)
+  adding: loop.xml (deflated 32%)
+  adding: marker.xml (deflated 49%)
+  adding: mask.xml (deflated 29%)
+  adding: mathswitch.xml (deflated 50%)
+  adding: max-recurse.xml (deflated 85%)
+  adding: mixed_ns.xml (deflated 44%)
+  adding: name.xml (deflated 99%)
+  adding: name2.xml (deflated 99%)
+  adding: name3.xml (deflated 20%)
+  adding: nodes.xml (deflated 34%)
+  adding: nodes2.xml (deflated 36%)
+  adding: nodes3.xml (deflated 24%)
+  adding: notes.xml (deflated 48%)
+  adding: ns (deflated 24%)
+  adding: ns-ent.xml (deflated 46%)
+  adding: ns-undeclared.xml (deflated 19%)
+  adding: ns.xml (deflated 38%)
+  adding: ns1.xml (deflated 46%)
+  adding: ns2 (deflated 19%)
+  adding: ns2.xml (deflated 46%)
+  adding: ns3 (deflated 19%)
+  adding: ns4 (deflated 16%)
+  adding: ns5 (deflated 31%)
+  adding: ns6 (deflated 19%)
+  adding: ns7 (deflated 14%)
+  adding: nsclean.xml (deflated 43%)
+  adding: objednavka.xml (deflated 65%)
+  adding: p3p (deflated 44%)
+  adding: parentns.xml (deflated 41%)
+  adding: path01.xml (deflated 20%)
+  adding: path02.xml (deflated 29%)
+  adding: patternfill.xml (deflated 30%)
+  adding: pe-in-text-decl.xml (deflated 27%)
+  adding: pe-latin1.xml (deflated 25%)
+  adding: pe-test.xml (deflated 28%)
+  adding: pe-val-latin1.xml (deflated 36%)
+  adding: pi.xml (deflated 28%)
+  adding: pi2.xml (deflated 27%)
+  adding: polyline.xml (deflated 27%)
+  adding: private.xml (deflated 50%)
+  adding: quadratic-defattr.xml (deflated 84%)
+  adding: rad-gradient.xml (deflated 43%)
+  adding: rdf1 (deflated 64%)
+  adding: rdf2 (deflated 89%)
+  adding: rec_att_default.xml (deflated 21%)
+  adding: rec_ext_ent.xml (deflated 34%)
+  adding: rectangle.xml (deflated 27%)
+  adding: recursive.xml (deflated 50%)
+  adding: red.xml (deflated 66%)
+  adding: richdesc.xml (deflated 39%)
+  adding: rss.xml (deflated 70%)
+  adding: script.xml (deflated 28%)
+  adding: slashdot.rdf (deflated 68%)
+  adding: slashdot.xml (deflated 77%)
+  adding: slashdot16.xml (deflated 13%)
+  adding: structure01.xml (deflated 32%)
+  adding: style.xml (deflated 26%)
+  adding: svg1 (deflated 65%)
+  adding: svg2 (deflated 64%)
+  adding: svg3 (deflated 68%)
+  adding: switch.xml (deflated 45%)
+  adding: symbol-use.xml (deflated 50%)
+  adding: t10.xml (deflated 42%)
+  adding: t11.xml (deflated 39%)
+  adding: t4.xml (deflated 26%)
+  adding: t4a.xml (deflated 25%)
+  adding: t6.xml (deflated 26%)
+  adding: t8.xml (deflated 42%)
+  adding: t8a.xml (deflated 42%)
+  adding: t9.xml (deflated 43%)
+  adding: t9a.xml (deflated 42%)
+  adding: template.xml (deflated 29%)
+  adding: text-4-byte-UTF-16-BE-offset.xml (deflated 9%)
+  adding: text-4-byte-UTF-16-BE.xml (deflated 10%)
+  adding: text-4-byte-UTF-16-LE-offset.xml (deflated 9%)
+  adding: text-4-byte-UTF-16-LE.xml (deflated 10%)
+  adding: text01.xml (deflated 29%)
+  adding: text02.xml (deflated 56%)
+  adding: text03.xml (deflated 26%)
+  adding: title.xml (deflated 18%)
+  adding: toap01.xml (deflated 30%)
+  adding: toap02.xml (deflated 62%)
+  adding: trailing-null-1.xml (deflated 11%)
+  adding: trailing-null-2.xml (deflated 11%)
+  adding: transform.xml (deflated 55%)
+  adding: trivial.xml (deflated 17%)
+  adding: truncated-utf16.xml (deflated 11%)
+  adding: tstblanks.xml (deflated 99%)
+  adding: tstencoding.xml (deflated 34%)
+  adding: twin-gradients.xml (deflated 43%)
+  adding: txtinclude.xml (deflated 33%)
+  adding: unclosed-element.xml (deflated 11%)
+  adding: undeclared-entity.xml (deflated 30%)
+  adding: unsupported-encoding.xml (deflated 28%)
+  adding: utf16bebom.xml (deflated 13%)
+  adding: utf16bom.xml (deflated 14%)
+  adding: utf16lebom.xml (deflated 14%)
+  adding: utf8-1.xml (deflated 68%)
+  adding: utf8-2.xml (deflated 66%)
+  adding: utf8bom.xml (deflated 12%)
+  adding: v-template.xml (deflated 20%)
+  adding: v1.xml (deflated 15%)
+  adding: v10.xml (deflated 23%)
+  adding: v11.xml (deflated 22%)
+  adding: v12.xml (deflated 32%)
+  adding: v13.xml (deflated 25%)
+  adding: v14.xml (deflated 32%)
+  adding: v15.xml (deflated 39%)
+  adding: v16.xml (deflated 34%)
+  adding: v17.xml (deflated 38%)
+  adding: v18.xml (deflated 37%)
+  adding: v19.xml (deflated 37%)
+  adding: v2.xml (deflated 15%)
+  adding: v20.xml (deflated 39%)
+  adding: v21.xml (deflated 36%)
+  adding: v22.xml (deflated 43%)
+  adding: v23.xml (deflated 44%)
+  adding: v24.xml (deflated 56%)
+  adding: v3.xml (deflated 14%)
+  adding: v4.xml (deflated 23%)
+  adding: v5.xml (deflated 26%)
+  adding: v6.xml (deflated 35%)
+  adding: v7.xml (deflated 34%)
+  adding: v8.xml (deflated 23%)
+  adding: v9.xml (deflated 22%)
+  adding: viewport-nest.xml (deflated 37%)
+  adding: viewport-transform.xml (deflated 64%)
+  adding: viewport.xml (deflated 33%)
+  adding: wap.xml (deflated 58%)
+  adding: wf-template.xml (deflated 18%)
+  adding: winblanks.xml (deflated 25%)
+  adding: wml.xml (deflated 17%)
+  adding: xhtml1 (deflated 41%)
+  adding: xhtmlcomp (deflated 22%)
+  adding: xlink.xml (deflated 73%)
+  adding: xml1 (deflated 21%)
+  adding: xml2 (deflated 20%)
+depbase=`echo regexp.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT regexp.o -MD -MP -MF $depbase.Tpo -c -o regexp.o regexp.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+cp -r ./static_seed/regexp seed
+  adding: branch-1 (stored 0%)
+  adding: branch-10 (stored 0%)
+  adding: branch-11 (stored 0%)
+  adding: branch-12 (stored 0%)
+  adding: branch-13 (stored 0%)
+  adding: branch-2 (stored 0%)
+  adding: branch-3 (stored 0%)
+  adding: branch-4 (stored 0%)
+  adding: branch-5 (stored 0%)
+  adding: branch-6 (stored 0%)
+  adding: branch-7 (stored 0%)
+  adding: branch-8 (stored 0%)
+  adding: branch-9 (stored 0%)
+  adding: bug316338-1 (deflated 17%)
+  adding: bug316338-10 (deflated 81%)
+  adding: bug316338-11 (deflated 33%)
+  adding: bug316338-12 (deflated 32%)
+  adding: bug316338-13 (deflated 31%)
+  adding: bug316338-14 (deflated 30%)
+  adding: bug316338-15 (deflated 82%)
+  adding: bug316338-16 (deflated 88%)
+  adding: bug316338-2 (deflated 17%)
+  adding: bug316338-3 (deflated 16%)
+  adding: bug316338-4 (deflated 16%)
+  adding: bug316338-5 (deflated 81%)
+  adding: bug316338-6 (deflated 16%)
+  adding: bug316338-7 (deflated 15%)
+  adding: bug316338-8 (deflated 15%)
+  adding: bug316338-9 (deflated 14%)
+  adding: bug420596-1 (stored 0%)
+  adding: bug420596-2 (stored 0%)
+  adding: bug420596-3 (stored 0%)
+  adding: bug420596-4 (stored 0%)
+  adding: bug420596-5 (stored 0%)
+  adding: bug420596-6 (stored 0%)
+  adding: bug420596-7 (stored 0%)
+  adding: bug420596-8 (stored 0%)
+  adding: content-1 (stored 0%)
+  adding: content-10 (stored 0%)
+  adding: content-2 (stored 0%)
+  adding: content-3 (stored 0%)
+  adding: content-4 (stored 0%)
+  adding: content-5 (stored 0%)
+  adding: content-6 (stored 0%)
+  adding: content-7 (stored 0%)
+  adding: content-8 (stored 0%)
+  adding: content-9 (stored 0%)
+  adding: hard-1 (deflated 12%)
+  adding: hard-10 (deflated 13%)
+  adding: hard-2 (deflated 12%)
+  adding: hard-3 (deflated 20%)
+  adding: hard-4 (deflated 12%)
+  adding: hard-5 (deflated 14%)
+  adding: hard-6 (deflated 14%)
+  adding: hard-7 (deflated 12%)
+  adding: hard-8 (deflated 11%)
+  adding: hard-9 (deflated 13%)
+  adding: ncname-1 (deflated 9%)
+  adding: ncname-2 (deflated 8%)
+  adding: ncname-3 (deflated 7%)
+  adding: ncname-4 (deflated 8%)
+  adding: ncname-5 (deflated 7%)
+  adding: ranges-1 (stored 0%)
+  adding: ranges-10 (stored 0%)
+  adding: ranges-11 (stored 0%)
+  adding: ranges-12 (stored 0%)
+  adding: ranges-2 (stored 0%)
+  adding: ranges-3 (stored 0%)
+  adding: ranges-4 (stored 0%)
+  adding: ranges-5 (stored 0%)
+  adding: ranges-6 (stored 0%)
+  adding: ranges-7 (stored 0%)
+  adding: ranges-8 (deflated 5%)
+  adding: ranges-9 (stored 0%)
+  adding: ranges2-1 (stored 0%)
+  adding: ranges2-10 (deflated 35%)
+  adding: ranges2-11 (deflated 34%)
+  adding: ranges2-12 (deflated 34%)
+  adding: ranges2-2 (stored 0%)
+  adding: ranges2-3 (stored 0%)
+  adding: ranges2-4 (stored 0%)
+  adding: ranges2-5 (stored 0%)
+  adding: ranges2-6 (deflated 4%)
+  adding: ranges2-7 (stored 0%)
+  adding: ranges2-8 (stored 0%)
+  adding: ranges2-9 (deflated 36%)
+  adding: xpath-1 (deflated 68%)
+  adding: xpath-10 (deflated 64%)
+  adding: xpath-11 (deflated 68%)
+  adding: xpath-12 (deflated 67%)
+  adding: xpath-13 (deflated 67%)
+  adding: xpath-14 (deflated 68%)
+  adding: xpath-15 (deflated 65%)
+  adding: xpath-16 (deflated 68%)
+  adding: xpath-17 (deflated 56%)
+  adding: xpath-18 (deflated 61%)
+  adding: xpath-19 (deflated 50%)
+  adding: xpath-2 (deflated 73%)
+  adding: xpath-20 (deflated 68%)
+  adding: xpath-21 (deflated 76%)
+  adding: xpath-22 (deflated 78%)
+  adding: xpath-23 (deflated 76%)
+  adding: xpath-24 (deflated 75%)
+  adding: xpath-25 (deflated 74%)
+  adding: xpath-26 (deflated 75%)
+  adding: xpath-27 (deflated 75%)
+  adding: xpath-28 (deflated 74%)
+  adding: xpath-29 (deflated 75%)
+  adding: xpath-3 (deflated 68%)
+  adding: xpath-30 (deflated 72%)
+  adding: xpath-31 (deflated 76%)
+  adding: xpath-32 (deflated 75%)
+  adding: xpath-33 (deflated 75%)
+  adding: xpath-34 (deflated 76%)
+  adding: xpath-35 (deflated 73%)
+  adding: xpath-4 (deflated 67%)
+  adding: xpath-5 (deflated 67%)
+  adding: xpath-6 (deflated 67%)
+  adding: xpath-7 (deflated 67%)
+  adding: xpath-8 (deflated 66%)
+  adding: xpath-9 (deflated 67%)
+depbase=`echo schema.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT schema.o -MD -MP -MF $depbase.Tpo -c -o schema.o schema.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+./genSeed schema '../test/schemas/*.xsd'
+  adding: 570702_0_0 (deflated 63%)
+  adding: 579746_0_0 (deflated 51%)
+  adding: 579746_0_1 (deflated 51%)
+  adding: 579746_0_2 (deflated 52%)
+  adding: 579746_0_3 (deflated 54%)
+  adding: 579746_0_4 (deflated 52%)
+  adding: 579746_0_5 (deflated 52%)
+  adding: 579746_1_0 (deflated 51%)
+  adding: 579746_1_1 (deflated 52%)
+  adding: 579746_1_2 (deflated 52%)
+  adding: 579746_1_3 (deflated 54%)
+  adding: 579746_1_4 (deflated 52%)
+  adding: 579746_1_5 (deflated 52%)
+  adding: 582887_0_0 (deflated 71%)
+  adding: 582906-1_0_0 (deflated 78%)
+  adding: 582906-2_0_0 (deflated 70%)
+  adding: all1_0_0 (deflated 41%)
+  adding: all_0 (deflated 53%)
+  adding: all_0_0 (deflated 49%)
+  adding: all_0_1 (deflated 48%)
+  adding: all_0_2 (deflated 48%)
+  adding: all_0_3 (deflated 48%)
+  adding: all_0_4 (deflated 48%)
+  adding: all_0_5 (deflated 48%)
+  adding: all_0_6 (deflated 48%)
+  adding: all_0_7 (deflated 47%)
+  adding: all_1 (deflated 53%)
+  adding: all_1_0 (deflated 48%)
+  adding: all_1_1 (deflated 49%)
+  adding: all_1_2 (deflated 48%)
+  adding: all_1_3 (deflated 48%)
+  adding: all_1_4 (deflated 48%)
+  adding: all_1_5 (deflated 48%)
+  adding: all_1_6 (deflated 48%)
+  adding: all_1_7 (deflated 47%)
+  adding: all_2 (deflated 53%)
+  adding: all_2_0 (deflated 43%)
+  adding: all_2_1 (deflated 44%)
+  adding: all_2_2 (deflated 44%)
+  adding: all_2_3 (deflated 44%)
+  adding: all_2_4 (deflated 43%)
+  adding: all_2_5 (deflated 44%)
+  adding: all_2_6 (deflated 43%)
+  adding: all_2_7 (deflated 43%)
+  adding: all_3 (deflated 53%)
+  adding: all_4 (deflated 53%)
+  adding: all_5 (deflated 53%)
+  adding: all_6 (deflated 53%)
+  adding: all_7 (deflated 53%)
+  adding: allsg_0_0 (deflated 62%)
+  adding: allsg_0_1 (deflated 62%)
+  adding: allsg_0_2 (deflated 62%)
+  adding: allsg_0_3 (deflated 62%)
+  adding: allsg_0_4 (deflated 63%)
+  adding: allsg_0_5 (deflated 62%)
+  adding: annot-err_0_0 (deflated 45%)
+  adding: any1_0_0 (deflated 58%)
+  adding: any2_0_0 (deflated 61%)
+  adding: any3_0_0 (deflated 55%)
+  adding: any4_0_0 (deflated 55%)
+  adding: any5_0_0 (deflated 48%)
+  adding: any5_0_1 (deflated 58%)
+  adding: any5_0_2 (deflated 49%)
+  adding: any5_0_3 (deflated 57%)
+  adding: any5_0_4 (deflated 58%)
+  adding: any5_0_5 (deflated 57%)
+  adding: any5_0_6 (deflated 59%)
+  adding: any5_1_0 (deflated 50%)
+  adding: any5_1_1 (deflated 60%)
+  adding: any5_1_2 (deflated 51%)
+  adding: any5_1_3 (deflated 58%)
+  adding: any5_1_4 (deflated 59%)
+  adding: any5_1_5 (deflated 58%)
+  adding: any5_1_6 (deflated 60%)
+  adding: any6_1_0 (deflated 52%)
+  adding: any6_2_0 (deflated 47%)
+  adding: any7_1_0 (deflated 46%)
+  adding: any7_1_1 (deflated 50%)
+  adding: any7_1_2 (deflated 46%)
+  adding: any7_2_0 (deflated 46%)
+  adding: any7_2_1 (deflated 49%)
+  adding: any7_2_2 (deflated 46%)
+  adding: any8_1_0 (deflated 51%)
+  adding: anyAttr-derive-errors1_0_0 (deflated 86%)
+  adding: anyAttr-derive1_0_0 (deflated 86%)
+  adding: anyAttr-derive2_0_0 (deflated 64%)
+  adding: anyAttr-processContents-err1_0_0 (deflated 61%)
+  adding: anyAttr-processContents1_0_0 (deflated 67%)
+  adding: anyAttr1_0_0 (deflated 83%)
+  adding: attr0_0_0 (deflated 44%)
+  adding: attruse_0_0_0 (deflated 69%)
+  adding: attruse_0_0_1 (deflated 68%)
+  adding: attruse_0_0_2 (deflated 69%)
+  adding: bug141312_0_0 (deflated 42%)
+  adding: bug141333_0 (deflated 55%)
+  adding: bug141333_0_0 (deflated 55%)
+  adding: bug143951_0_0 (deflated 67%)
+  adding: bug145246_0_0 (deflated 77%)
+  adding: bug152470_1_1 (deflated 64%)
+  adding: bug167754_0_0 (deflated 72%)
+  adding: bug303566_1_1 (deflated 74%)
+  adding: bug306806_1_0 (deflated 91%)
+  adding: bug309338_1_0 (deflated 47%)
+  adding: bug310264_0_0 (deflated 76%)
+  adding: bug312957_1_0 (deflated 71%)
+  adding: bug313982_0_0 (deflated 59%)
+  adding: bug321475_1_0 (deflated 78%)
+  adding: bug322411_1_0 (deflated 80%)
+  adding: bug322411_1_1 (deflated 79%)
+  adding: bug323510_1_0 (deflated 45%)
+  adding: bug455953_0_0 (deflated 72%)
+  adding: changelog093_1_0 (deflated 77%)
+  adding: choice_0_0 (deflated 49%)
+  adding: choice_0_1 (deflated 48%)
+  adding: choice_0_2 (deflated 47%)
+  adding: choice_0_3 (deflated 48%)
+  adding: choice_0_4 (deflated 48%)
+  adding: choice_0_5 (deflated 48%)
+  adding: choice_0_6 (deflated 48%)
+  adding: choice_1_0 (deflated 47%)
+  adding: choice_1_1 (deflated 48%)
+  adding: choice_1_2 (deflated 47%)
+  adding: choice_1_3 (deflated 47%)
+  adding: choice_1_4 (deflated 48%)
+  adding: choice_1_5 (deflated 47%)
+  adding: choice_1_6 (deflated 47%)
+  adding: choice_2_0 (deflated 47%)
+  adding: choice_2_1 (deflated 48%)
+  adding: choice_2_2 (deflated 48%)
+  adding: choice_2_3 (deflated 48%)
+  adding: choice_2_4 (deflated 48%)
+  adding: choice_2_5 (deflated 47%)
+  adding: choice_2_6 (deflated 47%)
+  adding: complex-type-extension_0_0 (deflated 63%)
+  adding: cos-ct-extends-1-3_0_0 (deflated 63%)
+  adding: cos-st-restricts-1-2-err_0_0 (deflated 59%)
+  adding: ct-sc-nobase_0_0 (deflated 60%)
+  adding: date_0_0 (deflated 82%)
+  adding: decimal-1_0 (deflated 64%)
+  adding: decimal-1_1_0 (deflated 65%)
+  adding: decimal-2_1_0 (deflated 59%)
+  adding: decimal-3_1_0 (deflated 61%)
+  adding: derivation-ok-extension-err_0_0 (deflated 53%)
+  adding: derivation-ok-extension_0_0 (deflated 59%)
+  adding: derivation-ok-restriction-2-1-1_0_0 (deflated 78%)
+  adding: derivation-ok-restriction-4-1-err_0_0 (deflated 69%)
+  adding: derivation-restriction-anyAttr_0_0 (deflated 54%)
+  adding: deter0_0_0 (deflated 56%)
+  adding: dur_0_0 (deflated 81%)
+  adding: elem0_0_0 (deflated 49%)
+  adding: element-err_0_0 (deflated 67%)
+  adding: element-minmax-err_0_0 (deflated 39%)
+  adding: empty-value_1_0 (deflated 55%)
+  adding: empty-value_1_1 (deflated 55%)
+  adding: empty_0_0 (deflated 50%)
+  adding: empty_1_0 (deflated 41%)
+  adding: extension0_0_0 (deflated 62%)
+  adding: extension1_0_0 (deflated 51%)
+  adding: extension1_0_1 (deflated 50%)
+  adding: extension1_0_2 (deflated 50%)
+  adding: extension2_1_0 (deflated 56%)
+  adding: facet-unionST-err1_0_0 (deflated 63%)
+  adding: facet-whiteSpace_0_0 (deflated 51%)
+  adding: group0_0_0 (deflated 56%)
+  adding: hexbinary_0_0 (deflated 71%)
+  adding: hexbinary_0_1 (deflated 64%)
+  adding: idc-keyref-err1_1_0 (deflated 67%)
+  adding: import0_0_0 (deflated 67%)
+  adding: import1_0_0 (deflated 63%)
+  adding: import2_0_0 (deflated 64%)
+  adding: include1_0_0 (deflated 64%)
+  adding: include2_0_0 (deflated 64%)
+  adding: include3_0_0 (deflated 53%)
+  adding: issue303_0_0 (deflated 62%)
+  adding: issue40_0_0 (deflated 47%)
+  adding: issue491_0_0 (deflated 55%)
+  adding: item_0_0 (deflated 65%)
+  adding: item_1_0 (deflated 64%)
+  adding: length1_0_0 (deflated 42%)
+  adding: length2_0_0 (deflated 51%)
+  adding: length3_0_0 (deflated 41%)
+  adding: list0_0_0 (deflated 53%)
+  adding: list0_0_1 (deflated 46%)
+  adding: list0_0_2 (deflated 48%)
+  adding: list0_1_0 (deflated 53%)
+  adding: list0_1_1 (deflated 47%)
+  adding: list0_1_2 (deflated 48%)
+  adding: mixed0_0_0 (deflated 24%)
+  adding: mixed1_0_0 (deflated 35%)
+  adding: ns0_0_0 (deflated 49%)
+  adding: ns0_0_1 (deflated 48%)
+  adding: ns0_0_2 (deflated 46%)
+  adding: ns0_0_3 (deflated 48%)
+  adding: ns0_0_4 (deflated 51%)
+  adding: ns0_1_0 (deflated 49%)
+  adding: ns0_1_1 (deflated 49%)
+  adding: ns0_1_2 (deflated 46%)
+  adding: ns0_1_3 (deflated 49%)
+  adding: ns0_1_4 (deflated 51%)
+  adding: ns1_0_0 (deflated 25%)
+  adding: ns2_0_0 (deflated 46%)
+  adding: nvdcve_0_0 (deflated 89%)
+  adding: oss-fuzz-51295_0_0 (deflated 29%)
+  adding: po0_0_0 (deflated 68%)
+  adding: po1_0_0 (deflated 69%)
+  adding: poschargrp0_0_0 (deflated 52%)
+  adding: regexp-char-ref_0_0 (deflated 62%)
+  adding: regexp-char-ref_1_0 (deflated 62%)
+  adding: restrict-CT-attr-ref_0_0 (deflated 60%)
+  adding: restriction-attr1_0_0 (deflated 61%)
+  adding: restriction-enum-1_1_0 (deflated 62%)
+  adding: restriction0_0_0 (deflated 64%)
+  adding: scc-no-xmlns_0_0 (deflated 33%)
+  adding: scc-no-xsi_0_0 (deflated 31%)
+  adding: seq-dubl-elem1_0_0 (deflated 61%)
+  adding: seq0_0_0 (deflated 81%)
+  adding: src-attribute1_0_0 (deflated 33%)
+  adding: src-attribute2_0_0 (deflated 33%)
+  adding: src-attribute3-1_0_0 (deflated 36%)
+  adding: src-attribute3-2-form_0_0 (deflated 36%)
+  adding: src-attribute3-2-st_0_0 (deflated 44%)
+  adding: src-attribute3-2-type_0_0 (deflated 38%)
+  adding: src-attribute4_0_0 (deflated 37%)
+  adding: src-element1_0_0 (deflated 28%)
+  adding: src-element2-1_0_0 (deflated 39%)
+  adding: src-element2-2_0_0 (deflated 61%)
+  adding: src-element3_0_0 (deflated 53%)
+  adding: subst-group-1_0_1 (deflated 64%)
+  adding: union2_1_1 (deflated 63%)
+  adding: union_0_0_0 (deflated 69%)
+  adding: vdv-first0_0_0 (deflated 70%)
+  adding: vdv-first1_0_0 (deflated 70%)
+  adding: vdv-first2_0_0 (deflated 72%)
+  adding: vdv-first3_0_0 (deflated 71%)
+  adding: vdv-first4_0_0 (deflated 78%)
+  adding: vdv-first4_0_1 (deflated 78%)
+  adding: vdv-first4_0_2 (deflated 78%)
+  adding: vdv-first5_0_0 (deflated 78%)
+  adding: xsd-list-itemType_0_0 (deflated 51%)
+  adding: xsd-simpleType-varieties_0_0 (deflated 63%)
+depbase=`echo uri.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT uri.o -MD -MP -MF $depbase.Tpo -c -o uri.o uri.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+cp -r ./static_seed/uri seed
+  adding: dot (stored 0%)
+  adding: full (stored 0%)
+depbase=`echo valid.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT valid.o -MD -MP -MF $depbase.Tpo -c -o valid.o valid.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+./genSeed valid '../test/*' '../test/errors/*.xml' '../test/errors10/*.xml' 
+'../test/namespaces/*' '../test/recurse/*.xml' '../test/SVG/*.xml' 
+'../test/valid/*.xml' '../test/VC/*' '../test/VCM/*' '../test/XInclude/docs/*' 
+'../test/XInclude/without-reader/*' '../test/xmlid/*'
+  adding: 127772.xml (deflated 33%)
+  adding: 21.xml (deflated 40%)
+  adding: 4rects.xml (deflated 38%)
+  adding: 694228.xml (deflated 28%)
+  adding: 737840.xml (deflated 27%)
+  adding: 754946.xml (deflated 24%)
+  adding: 754947.xml (deflated 20%)
+  adding: 758588.xml (deflated 99%)
+  adding: 759020.xml (deflated 97%)
+  adding: 759398.xml (deflated 67%)
+  adding: 759573-2.xml (deflated 34%)
+  adding: 759573.xml (deflated 17%)
+  adding: 759579.xml (deflated 74%)
+  adding: 766956.xml (deflated 21%)
+  adding: 781205.xml (deflated 3%)
+  adding: 781333.xml (deflated 98%)
+  adding: 781361.xml (deflated 14%)
+  adding: AttributeDefaultLegal (deflated 46%)
+  adding: AttributeNmtokens (deflated 15%)
+  adding: AttributeNmtokens.xml (deflated 38%)
+  adding: DuplicateType (deflated 12%)
+  adding: ElementValid (deflated 2%)
+  adding: ElementValid2 (deflated 10%)
+  adding: ElementValid3 (deflated 13%)
+  adding: ElementValid4 (deflated 29%)
+  adding: ElementValid5 (deflated 27%)
+  adding: ElementValid6 (deflated 29%)
+  adding: ElementValid7 (deflated 33%)
+  adding: ElementValid8 (deflated 28%)
+  adding: Enumeration (deflated 15%)
+  adding: NS1 (deflated 40%)
+  adding: NS2 (deflated 36%)
+  adding: NS3 (deflated 38%)
+  adding: OneID (deflated 30%)
+  adding: OneID2 (deflated 30%)
+  adding: OneID3 (deflated 28%)
+  adding: PENesting (deflated 18%)
+  adding: PENesting2 (deflated 18%)
+  adding: REC-xml-19980210.xml (deflated 73%)
+  adding: UTF16Entity.xml (deflated 39%)
+  adding: UniqueElementTypeDeclaration (deflated 36%)
+  adding: UniqueElementTypeDeclaration2 (deflated 37%)
+  adding: a-valid.xml (deflated 27%)
+  adding: a-wf.xml (deflated 29%)
+  adding: adjacent-cdata.xml (deflated 25%)
+  adding: att1 (deflated 5%)
+  adding: att10 (deflated 57%)
+  adding: att11 (deflated 37%)
+  adding: att2 (deflated 2%)
+  adding: att3 (deflated 20%)
+  adding: att4 (deflated 82%)
+  adding: att5 (deflated 74%)
+  adding: att6 (deflated 73%)
+  adding: att7 (deflated 28%)
+  adding: att8 (deflated 47%)
+  adding: att9 (deflated 15%)
+  adding: attr1.xml (deflated 99%)
+  adding: attr2.xml (deflated 99%)
+  adding: attr3.xml (deflated 33%)
+  adding: attr4.xml (deflated 5%)
+  adding: attr5.xml (deflated 9%)
+  adding: attr6.xml (deflated 74%)
+  adding: attrib.xml (deflated 65%)
+  adding: badcomment.xml (deflated 48%)
+  adding: base.xml (deflated 59%)
+  adding: bigentname.xml (deflated 98%)
+  adding: bigname.xml (deflated 99%)
+  adding: bigname2.xml (deflated 99%)
+  adding: bike.xml (deflated 53%)
+  adding: boundaries1.xml (deflated 32%)
+  adding: cdata (deflated 14%)
+  adding: cdata-2-byte-UTF-8.xml (deflated 90%)
+  adding: cdata-3-byte-UTF-8.xml (deflated 93%)
+  adding: cdata-4-byte-UTF-8.xml (deflated 95%)
+  adding: cdata.xml (deflated 1%)
+  adding: cdata2 (deflated 22%)
+  adding: charref1.xml (deflated 52%)
+  adding: circle.xml (deflated 26%)
+  adding: coalesce.xml (deflated 41%)
+  adding: comment.xml (deflated 25%)
+  adding: comment1.xml (deflated 8%)
+  adding: comment2.xml (deflated 23%)
+  adding: comment3.xml (deflated 98%)
+  adding: comment4.xml (deflated 20%)
+  adding: comment5.xml (deflated 34%)
+  adding: comment6.xml (deflated 86%)
+  adding: cond_sect1.xml (deflated 63%)
+  adding: cond_sect2.xml (deflated 66%)
+  adding: content1.xml (deflated 26%)
+  adding: dav1 (deflated 54%)
+  adding: dav10 (deflated 19%)
+  adding: dav11 (deflated 48%)
+  adding: dav12 (deflated 15%)
+  adding: dav13 (deflated 52%)
+  adding: dav15 (deflated 64%)
+  adding: dav16 (deflated 20%)
+  adding: dav17 (deflated 55%)
+  adding: dav18 (deflated 21%)
+  adding: dav19 (deflated 56%)
+  adding: dav2 (deflated 61%)
+  adding: dav3 (deflated 56%)
+  adding: dav4 (deflated 46%)
+  adding: dav5 (deflated 50%)
+  adding: dav6 (deflated 58%)
+  adding: dav7 (deflated 61%)
+  adding: dav8 (deflated 62%)
+  adding: dav9 (deflated 66%)
+  adding: def-xml-attr.xml (deflated 23%)
+  adding: defattr.xml (deflated 10%)
+  adding: defattr2.xml (deflated 21%)
+  adding: defs.xml (deflated 36%)
+  adding: desc.xml (deflated 31%)
+  adding: dia.xml (deflated 80%)
+  adding: dia1 (deflated 81%)
+  adding: dia2 (deflated 81%)
+  adding: docids.xml (deflated 51%)
+  adding: doctype1.xml (deflated 4%)
+  adding: doctype2.xml (deflated 4%)
+  adding: dtd1 (deflated 19%)
+  adding: dtd10 (deflated 37%)
+  adding: dtd11 (deflated 17%)
+  adding: dtd12 (deflated 20%)
+  adding: dtd13 (deflated 24%)
+  adding: dtd2 (deflated 11%)
+  adding: dtd3 (deflated 12%)
+  adding: dtd4 (deflated 8%)
+  adding: dtd5 (deflated 30%)
+  adding: dtd6 (deflated 28%)
+  adding: dtd7 (deflated 26%)
+  adding: dtd8 (deflated 38%)
+  adding: dtd9 (deflated 39%)
+  adding: dup-xml-attr.xml (deflated 17%)
+  adding: dup-xml-attr2.xml (deflated 26%)
+  adding: ebcdic_566012.xml (stored 0%)
+  adding: ellipse.xml (deflated 24%)
+  adding: empty.xml (stored 0%)
+  adding: emptycdata.xml (deflated 9%)
+  adding: ent1 (deflated 12%)
+  adding: ent10 (deflated 60%)
+  adding: ent11 (deflated 4%)
+  adding: ent12 (deflated 16%)
+  adding: ent13 (deflated 9%)
+  adding: ent2 (deflated 32%)
+  adding: ent3 (deflated 16%)
+  adding: ent4 (deflated 14%)
+  adding: ent5 (deflated 19%)
+  adding: ent6 (deflated 44%)
+  adding: ent6hex (deflated 49%)
+  adding: ent7 (deflated 29%)
+  adding: ent8 (deflated 41%)
+  adding: ent9 (deflated 95%)
+  adding: ent_738805.xml (deflated 42%)
+  adding: ent_redecl.xml (deflated 3%)
+  adding: entity-in-ns-uri.xml (deflated 32%)
+  adding: err_0.xml (deflated 2%)
+  adding: err_1.xml (deflated 2%)
+  adding: err_10.xml (deflated 32%)
+  adding: err_11.xml (deflated 33%)
+  adding: err_2.xml (stored 0%)
+  adding: err_3.xml (stored 0%)
+  adding: err_4.xml (deflated 2%)
+  adding: err_5.xml (deflated 2%)
+  adding: err_6.xml (deflated 2%)
+  adding: err_7.xml (stored 0%)
+  adding: err_8.xml (deflated 3%)
+  adding: err_9.xml (deflated 30%)
+  adding: eve.xml (deflated 37%)
+  adding: extparsedent.xml (deflated 5%)
+  adding: extra-content.xml (stored 0%)
+  adding: fallback.xml (deflated 38%)
+  adding: fallback2.xml (deflated 61%)
+  adding: fallback3.xml (deflated 53%)
+  adding: fallback4.xml (deflated 45%)
+  adding: fallback5.xml (deflated 88%)
+  adding: fallback6.xml (deflated 42%)
+  adding: fallback7.xml (deflated 55%)
+  adding: fallback8.xml (deflated 28%)
+  adding: flower2.xml (deflated 60%)
+  adding: good.xml (deflated 98%)
+  adding: good_attr.xml (deflated 97%)
+  adding: gradient.xml (deflated 40%)
+  adding: group01.xml (deflated 49%)
+  adding: group02.xml (deflated 32%)
+  adding: group03.xml (deflated 27%)
+  adding: huge.xml (deflated 97%)
+  adding: huge_dtd.xml (deflated 24%)
+  adding: icu_parse_test.xml (deflated 48%)
+  adding: id1.xml (deflated 42%)
+  adding: id2.xml (deflated 40%)
+  adding: id3.xml (deflated 41%)
+  adding: id_err1.xml (deflated 2%)
+  adding: id_err2.xml (deflated 17%)
+  adding: id_tst1.xml (deflated 2%)
+  adding: id_tst2.xml (deflated 2%)
+  adding: id_tst3.xml (deflated 2%)
+  adding: id_tst4.xml (deflated 26%)
+  adding: image-valid.xml (deflated 29%)
+  adding: image-wf.xml (deflated 31%)
+  adding: include.xml (deflated 35%)
+  adding: index.xml (deflated 79%)
+  adding: intsubset.xml (deflated 9%)
+  adding: intsubset2.xml (deflated 62%)
+  adding: invalid-start-tag-1.xml (stored 0%)
+  adding: invalid-start-tag-2.xml (stored 0%)
+  adding: invalid_char.xml (deflated 30%)
+  adding: iso-8859-5.xml (stored 0%)
+  adding: isolat1 (deflated 4%)
+  adding: isolat2 (deflated 71%)
+  adding: isolat3 (deflated 33%)
+  adding: issue151.xml (deflated 20%)
+  adding: issue424-1.xml (deflated 35%)
+  adding: issue424-2.xml (deflated 35%)
+  adding: issue626.xml (deflated 50%)
+  adding: issue643.xml (deflated 33%)
+  adding: issue655.xml (deflated 12%)
+  adding: issue733.xml (deflated 59%)
+  adding: issue868.xml (deflated 16%)
+  adding: japancrlf.xml (deflated 39%)
+  adding: lin-gradient.xml (deflated 39%)
+  adding: lol_classic.xml (deflated 75%)
+  adding: lol_eg.xml (deflated 86%)
+  adding: lol_ep.xml (deflated 86%)
+  adding: lol_ig_attr.xml (deflated 85%)
+  adding: lol_ig_content.xml (deflated 86%)
+  adding: lol_ip_content.xml (deflated 69%)
+  adding: lol_ip_value.xml (deflated 85%)
+  adding: lol_long_name.xml (deflated 99%)
+  adding: lol_long_value.xml (deflated 98%)
+  adding: lol_param.xml (deflated 69%)
+  adding: loop.xml (deflated 30%)
+  adding: marker.xml (deflated 49%)
+  adding: mask.xml (deflated 29%)
+  adding: mathswitch.xml (deflated 50%)
+  adding: max-recurse.xml (deflated 85%)
+  adding: mixed_ns.xml (deflated 43%)
+  adding: name.xml (deflated 99%)
+  adding: name2.xml (deflated 99%)
+  adding: name3.xml (deflated 7%)
+  adding: nodes.xml (deflated 34%)
+  adding: nodes2.xml (deflated 35%)
+  adding: nodes3.xml (deflated 23%)
+  adding: notes.xml (deflated 48%)
+  adding: ns (deflated 22%)
+  adding: ns-ent.xml (deflated 46%)
+  adding: ns-undeclared.xml (deflated 17%)
+  adding: ns.xml (deflated 38%)
+  adding: ns1.xml (deflated 46%)
+  adding: ns2 (deflated 16%)
+  adding: ns2.xml (deflated 46%)
+  adding: ns3 (deflated 16%)
+  adding: ns4 (deflated 12%)
+  adding: ns5 (deflated 28%)
+  adding: ns6 (deflated 13%)
+  adding: ns7 (stored 0%)
+  adding: nsclean.xml (deflated 43%)
+  adding: objednavka.xml (deflated 65%)
+  adding: p3p (deflated 44%)
+  adding: parentns.xml (deflated 41%)
+  adding: path01.xml (deflated 18%)
+  adding: path02.xml (deflated 28%)
+  adding: patternfill.xml (deflated 29%)
+  adding: pe-in-text-decl.xml (deflated 25%)
+  adding: pe-latin1.xml (deflated 24%)
+  adding: pe-test.xml (deflated 26%)
+  adding: pe-val-latin1.xml (deflated 36%)
+  adding: pi.xml (deflated 25%)
+  adding: pi2.xml (deflated 25%)
+  adding: polyline.xml (deflated 26%)
+  adding: private.xml (deflated 50%)
+  adding: quadratic-defattr.xml (deflated 84%)
+  adding: rad-gradient.xml (deflated 43%)
+  adding: rdf1 (deflated 64%)
+  adding: rdf2 (deflated 89%)
+  adding: rec_att_default.xml (deflated 18%)
+  adding: rec_ext_ent.xml (deflated 32%)
+  adding: rectangle.xml (deflated 26%)
+  adding: recursive.xml (deflated 50%)
+  adding: red.xml (deflated 66%)
+  adding: richdesc.xml (deflated 38%)
+  adding: rss.xml (deflated 70%)
+  adding: script.xml (deflated 27%)
+  adding: slashdot.rdf (deflated 68%)
+  adding: slashdot.xml (deflated 77%)
+  adding: slashdot16.xml (stored 0%)
+  adding: structure01.xml (deflated 31%)
+  adding: style.xml (deflated 26%)
+  adding: svg1 (deflated 65%)
+  adding: svg2 (deflated 64%)
+  adding: svg3 (deflated 68%)
+  adding: switch.xml (deflated 45%)
+  adding: symbol-use.xml (deflated 50%)
+  adding: t10.xml (deflated 41%)
+  adding: t11.xml (deflated 38%)
+  adding: t4.xml (deflated 25%)
+  adding: t4a.xml (deflated 24%)
+  adding: t6.xml (deflated 25%)
+  adding: t8.xml (deflated 42%)
+  adding: t8a.xml (deflated 42%)
+  adding: t9.xml (deflated 42%)
+  adding: t9a.xml (deflated 42%)
+  adding: template.xml (deflated 28%)
+  adding: text-4-byte-UTF-16-BE-offset.xml (stored 0%)
+  adding: text-4-byte-UTF-16-BE.xml (stored 0%)
+  adding: text-4-byte-UTF-16-LE-offset.xml (stored 0%)
+  adding: text-4-byte-UTF-16-LE.xml (stored 0%)
+  adding: text01.xml (deflated 28%)
+  adding: text02.xml (deflated 56%)
+  adding: text03.xml (deflated 25%)
+  adding: title.xml (deflated 14%)
+  adding: toap01.xml (deflated 29%)
+  adding: toap02.xml (deflated 62%)
+  adding: trailing-null-1.xml (stored 0%)
+  adding: trailing-null-2.xml (stored 0%)
+  adding: transform.xml (deflated 55%)
+  adding: trivial.xml (deflated 16%)
+  adding: truncated-utf16.xml (stored 0%)
+  adding: tstblanks.xml (deflated 99%)
+  adding: tstencoding.xml (deflated 33%)
+  adding: twin-gradients.xml (deflated 43%)
+  adding: txtinclude.xml (deflated 32%)
+  adding: unclosed-element.xml (stored 0%)
+  adding: undeclared-entity.xml (deflated 28%)
+  adding: unsupported-encoding.xml (deflated 26%)
+  adding: utf16bebom.xml (stored 0%)
+  adding: utf16bom.xml (stored 0%)
+  adding: utf16lebom.xml (stored 0%)
+  adding: utf8-1.xml (deflated 69%)
+  adding: utf8-2.xml (deflated 67%)
+  adding: utf8bom.xml (stored 0%)
+  adding: v-template.xml (deflated 19%)
+  adding: v1.xml (deflated 9%)
+  adding: v10.xml (deflated 20%)
+  adding: v11.xml (deflated 19%)
+  adding: v12.xml (deflated 29%)
+  adding: v13.xml (deflated 22%)
+  adding: v14.xml (deflated 29%)
+  adding: v15.xml (deflated 38%)
+  adding: v16.xml (deflated 32%)
+  adding: v17.xml (deflated 38%)
+  adding: v18.xml (deflated 36%)
+  adding: v19.xml (deflated 36%)
+  adding: v2.xml (deflated 10%)
+  adding: v20.xml (deflated 38%)
+  adding: v21.xml (deflated 36%)
+  adding: v22.xml (deflated 43%)
+  adding: v23.xml (deflated 44%)
+  adding: v24.xml (deflated 56%)
+  adding: v3.xml (deflated 10%)
+  adding: v4.xml (deflated 20%)
+  adding: v5.xml (deflated 24%)
+  adding: v6.xml (deflated 33%)
+  adding: v7.xml (deflated 33%)
+  adding: v8.xml (deflated 20%)
+  adding: v9.xml (deflated 19%)
+  adding: viewport-nest.xml (deflated 37%)
+  adding: viewport-transform.xml (deflated 64%)
+  adding: viewport.xml (deflated 33%)
+  adding: wap.xml (deflated 58%)
+  adding: wf-template.xml (deflated 15%)
+  adding: winblanks.xml (deflated 20%)
+  adding: wml.xml (deflated 16%)
+  adding: xhtml1 (deflated 41%)
+  adding: xhtmlcomp (deflated 20%)
+  adding: xlink.xml (deflated 73%)
+  adding: xml1 (deflated 19%)
+  adding: xml2 (deflated 19%)
+depbase=`echo xinclude.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT xinclude.o -MD -MP -MF $depbase.Tpo -c -o xinclude.o xinclude.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+./genSeed xinclude '../test/*' '../test/errors/*.xml' '../test/errors10/*.xml' 
+'../test/namespaces/*' '../test/recurse/*.xml' '../test/SVG/*.xml' 
+'../test/valid/*.xml' '../test/VC/*' '../test/VCM/*' '../test/XInclude/docs/*' 
+'../test/XInclude/without-reader/*' '../test/xmlid/*'
+  adding: 127772.xml (deflated 33%)
+  adding: 21.xml (deflated 40%)
+  adding: 4rects.xml (deflated 38%)
+  adding: 694228.xml (deflated 28%)
+  adding: 737840.xml (deflated 27%)
+  adding: 754946.xml (deflated 24%)
+  adding: 754947.xml (deflated 20%)
+  adding: 758588.xml (deflated 99%)
+  adding: 759020.xml (deflated 97%)
+  adding: 759398.xml (deflated 67%)
+  adding: 759573-2.xml (deflated 34%)
+  adding: 759573.xml (deflated 17%)
+  adding: 759579.xml (deflated 74%)
+  adding: 766956.xml (deflated 21%)
+  adding: 781205.xml (deflated 3%)
+  adding: 781333.xml (deflated 98%)
+  adding: 781361.xml (deflated 14%)
+  adding: AttributeDefaultLegal (deflated 46%)
+  adding: AttributeNmtokens (deflated 15%)
+  adding: AttributeNmtokens.xml (deflated 38%)
+  adding: DuplicateType (deflated 12%)
+  adding: ElementValid (deflated 2%)
+  adding: ElementValid2 (deflated 10%)
+  adding: ElementValid3 (deflated 13%)
+  adding: ElementValid4 (deflated 29%)
+  adding: ElementValid5 (deflated 27%)
+  adding: ElementValid6 (deflated 29%)
+  adding: ElementValid7 (deflated 33%)
+  adding: ElementValid8 (deflated 28%)
+  adding: Enumeration (deflated 15%)
+  adding: NS1 (deflated 40%)
+  adding: NS2 (deflated 36%)
+  adding: NS3 (deflated 38%)
+  adding: OneID (deflated 30%)
+  adding: OneID2 (deflated 30%)
+  adding: OneID3 (deflated 28%)
+  adding: PENesting (deflated 18%)
+  adding: PENesting2 (deflated 18%)
+  adding: REC-xml-19980210.xml (deflated 73%)
+  adding: UTF16Entity.xml (deflated 39%)
+  adding: UniqueElementTypeDeclaration (deflated 36%)
+  adding: UniqueElementTypeDeclaration2 (deflated 37%)
+  adding: a-valid.xml (deflated 27%)
+  adding: a-wf.xml (deflated 29%)
+  adding: adjacent-cdata.xml (deflated 25%)
+  adding: att1 (deflated 5%)
+  adding: att10 (deflated 57%)
+  adding: att11 (deflated 37%)
+  adding: att2 (deflated 2%)
+  adding: att3 (deflated 20%)
+  adding: att4 (deflated 82%)
+  adding: att5 (deflated 74%)
+  adding: att6 (deflated 73%)
+  adding: att7 (deflated 28%)
+  adding: att8 (deflated 47%)
+  adding: att9 (deflated 15%)
+  adding: attr1.xml (deflated 99%)
+  adding: attr2.xml (deflated 99%)
+  adding: attr3.xml (deflated 33%)
+  adding: attr4.xml (deflated 5%)
+  adding: attr5.xml (deflated 9%)
+  adding: attr6.xml (deflated 74%)
+  adding: attrib.xml (deflated 65%)
+  adding: badcomment.xml (deflated 48%)
+  adding: base.xml (deflated 59%)
+  adding: bigentname.xml (deflated 98%)
+  adding: bigname.xml (deflated 99%)
+  adding: bigname2.xml (deflated 99%)
+  adding: bike.xml (deflated 53%)
+  adding: boundaries1.xml (deflated 32%)
+  adding: cdata (deflated 14%)
+  adding: cdata-2-byte-UTF-8.xml (deflated 90%)
+  adding: cdata-3-byte-UTF-8.xml (deflated 93%)
+  adding: cdata-4-byte-UTF-8.xml (deflated 95%)
+  adding: cdata.xml (deflated 1%)
+  adding: cdata2 (deflated 22%)
+  adding: charref1.xml (deflated 52%)
+  adding: circle.xml (deflated 26%)
+  adding: coalesce.xml (deflated 41%)
+  adding: comment.xml (deflated 25%)
+  adding: comment1.xml (deflated 8%)
+  adding: comment2.xml (deflated 23%)
+  adding: comment3.xml (deflated 98%)
+  adding: comment4.xml (deflated 20%)
+  adding: comment5.xml (deflated 34%)
+  adding: comment6.xml (deflated 86%)
+  adding: cond_sect1.xml (deflated 63%)
+  adding: cond_sect2.xml (deflated 66%)
+  adding: content1.xml (deflated 26%)
+  adding: dav1 (deflated 54%)
+  adding: dav10 (deflated 19%)
+  adding: dav11 (deflated 48%)
+  adding: dav12 (deflated 15%)
+  adding: dav13 (deflated 52%)
+  adding: dav15 (deflated 64%)
+  adding: dav16 (deflated 20%)
+  adding: dav17 (deflated 55%)
+  adding: dav18 (deflated 21%)
+  adding: dav19 (deflated 56%)
+  adding: dav2 (deflated 61%)
+  adding: dav3 (deflated 56%)
+  adding: dav4 (deflated 46%)
+  adding: dav5 (deflated 50%)
+  adding: dav6 (deflated 58%)
+  adding: dav7 (deflated 61%)
+  adding: dav8 (deflated 62%)
+  adding: dav9 (deflated 66%)
+  adding: def-xml-attr.xml (deflated 23%)
+  adding: defattr.xml (deflated 10%)
+  adding: defattr2.xml (deflated 21%)
+  adding: defs.xml (deflated 36%)
+  adding: desc.xml (deflated 31%)
+  adding: dia.xml (deflated 80%)
+  adding: dia1 (deflated 81%)
+  adding: dia2 (deflated 81%)
+  adding: docids.xml (deflated 51%)
+  adding: doctype1.xml (deflated 4%)
+  adding: doctype2.xml (deflated 4%)
+  adding: dtd1 (deflated 19%)
+  adding: dtd10 (deflated 37%)
+  adding: dtd11 (deflated 17%)
+  adding: dtd12 (deflated 20%)
+  adding: dtd13 (deflated 24%)
+  adding: dtd2 (deflated 11%)
+  adding: dtd3 (deflated 12%)
+  adding: dtd4 (deflated 8%)
+  adding: dtd5 (deflated 30%)
+  adding: dtd6 (deflated 28%)
+  adding: dtd7 (deflated 26%)
+  adding: dtd8 (deflated 38%)
+  adding: dtd9 (deflated 39%)
+  adding: dup-xml-attr.xml (deflated 17%)
+  adding: dup-xml-attr2.xml (deflated 26%)
+  adding: ebcdic_566012.xml (stored 0%)
+  adding: ellipse.xml (deflated 24%)
+  adding: empty.xml (stored 0%)
+  adding: emptycdata.xml (deflated 9%)
+  adding: ent1 (deflated 12%)
+  adding: ent10 (deflated 60%)
+  adding: ent11 (deflated 4%)
+  adding: ent12 (deflated 16%)
+  adding: ent13 (deflated 9%)
+  adding: ent2 (deflated 32%)
+  adding: ent3 (deflated 16%)
+  adding: ent4 (deflated 14%)
+  adding: ent5 (deflated 19%)
+  adding: ent6 (deflated 44%)
+  adding: ent6hex (deflated 49%)
+  adding: ent7 (deflated 29%)
+  adding: ent8 (deflated 41%)
+  adding: ent9 (deflated 95%)
+  adding: ent_738805.xml (deflated 42%)
+  adding: ent_redecl.xml (deflated 3%)
+  adding: entity-in-ns-uri.xml (deflated 32%)
+  adding: err_0.xml (deflated 2%)
+  adding: err_1.xml (deflated 2%)
+  adding: err_10.xml (deflated 32%)
+  adding: err_11.xml (deflated 33%)
+  adding: err_2.xml (stored 0%)
+  adding: err_3.xml (stored 0%)
+  adding: err_4.xml (deflated 2%)
+  adding: err_5.xml (deflated 2%)
+  adding: err_6.xml (deflated 2%)
+  adding: err_7.xml (stored 0%)
+  adding: err_8.xml (deflated 3%)
+  adding: err_9.xml (deflated 30%)
+  adding: eve.xml (deflated 37%)
+  adding: extparsedent.xml (deflated 5%)
+  adding: extra-content.xml (stored 0%)
+  adding: fallback.xml (deflated 38%)
+  adding: fallback2.xml (deflated 61%)
+  adding: fallback3.xml (deflated 53%)
+  adding: fallback4.xml (deflated 45%)
+  adding: fallback5.xml (deflated 88%)
+  adding: fallback6.xml (deflated 42%)
+  adding: fallback7.xml (deflated 55%)
+  adding: fallback8.xml (deflated 28%)
+  adding: flower2.xml (deflated 60%)
+  adding: good.xml (deflated 98%)
+  adding: good_attr.xml (deflated 97%)
+  adding: gradient.xml (deflated 40%)
+  adding: group01.xml (deflated 49%)
+  adding: group02.xml (deflated 32%)
+  adding: group03.xml (deflated 27%)
+  adding: huge.xml (deflated 97%)
+  adding: huge_dtd.xml (deflated 24%)
+  adding: icu_parse_test.xml (deflated 48%)
+  adding: id1.xml (deflated 42%)
+  adding: id2.xml (deflated 40%)
+  adding: id3.xml (deflated 41%)
+  adding: id_err1.xml (deflated 2%)
+  adding: id_err2.xml (deflated 17%)
+  adding: id_tst1.xml (deflated 2%)
+  adding: id_tst2.xml (deflated 2%)
+  adding: id_tst3.xml (deflated 2%)
+  adding: id_tst4.xml (deflated 26%)
+  adding: image-valid.xml (deflated 29%)
+  adding: image-wf.xml (deflated 31%)
+  adding: include.xml (deflated 35%)
+  adding: index.xml (deflated 79%)
+  adding: intsubset.xml (deflated 9%)
+  adding: intsubset2.xml (deflated 62%)
+  adding: invalid-start-tag-1.xml (stored 0%)
+  adding: invalid-start-tag-2.xml (stored 0%)
+  adding: invalid_char.xml (deflated 30%)
+  adding: iso-8859-5.xml (stored 0%)
+  adding: isolat1 (deflated 4%)
+  adding: isolat2 (deflated 71%)
+  adding: isolat3 (deflated 33%)
+  adding: issue151.xml (deflated 20%)
+  adding: issue424-1.xml (deflated 35%)
+  adding: issue424-2.xml (deflated 35%)
+  adding: issue626.xml (deflated 50%)
+  adding: issue643.xml (deflated 33%)
+  adding: issue655.xml (deflated 12%)
+  adding: issue733.xml (deflated 59%)
+  adding: issue868.xml (deflated 16%)
+  adding: japancrlf.xml (deflated 39%)
+  adding: lin-gradient.xml (deflated 39%)
+  adding: lol_classic.xml (deflated 75%)
+  adding: lol_eg.xml (deflated 86%)
+  adding: lol_ep.xml (deflated 86%)
+  adding: lol_ig_attr.xml (deflated 85%)
+  adding: lol_ig_content.xml (deflated 86%)
+  adding: lol_ip_content.xml (deflated 69%)
+  adding: lol_ip_value.xml (deflated 85%)
+  adding: lol_long_name.xml (deflated 99%)
+  adding: lol_long_value.xml (deflated 98%)
+  adding: lol_param.xml (deflated 69%)
+  adding: loop.xml (deflated 30%)
+  adding: marker.xml (deflated 49%)
+  adding: mask.xml (deflated 29%)
+  adding: mathswitch.xml (deflated 50%)
+  adding: max-recurse.xml (deflated 85%)
+  adding: mixed_ns.xml (deflated 43%)
+  adding: name.xml (deflated 99%)
+  adding: name2.xml (deflated 99%)
+  adding: name3.xml (deflated 7%)
+  adding: nodes.xml (deflated 34%)
+  adding: nodes2.xml (deflated 35%)
+  adding: nodes3.xml (deflated 23%)
+  adding: notes.xml (deflated 48%)
+  adding: ns (deflated 22%)
+  adding: ns-ent.xml (deflated 46%)
+  adding: ns-undeclared.xml (deflated 17%)
+  adding: ns.xml (deflated 38%)
+  adding: ns1.xml (deflated 46%)
+  adding: ns2 (deflated 16%)
+  adding: ns2.xml (deflated 46%)
+  adding: ns3 (deflated 16%)
+  adding: ns4 (deflated 12%)
+  adding: ns5 (deflated 28%)
+  adding: ns6 (deflated 13%)
+  adding: ns7 (stored 0%)
+  adding: nsclean.xml (deflated 43%)
+  adding: objednavka.xml (deflated 65%)
+  adding: p3p (deflated 44%)
+  adding: parentns.xml (deflated 41%)
+  adding: path01.xml (deflated 18%)
+  adding: path02.xml (deflated 28%)
+  adding: patternfill.xml (deflated 29%)
+  adding: pe-in-text-decl.xml (deflated 25%)
+  adding: pe-latin1.xml (deflated 24%)
+  adding: pe-test.xml (deflated 26%)
+  adding: pe-val-latin1.xml (deflated 36%)
+  adding: pi.xml (deflated 25%)
+  adding: pi2.xml (deflated 25%)
+  adding: polyline.xml (deflated 26%)
+  adding: private.xml (deflated 50%)
+  adding: quadratic-defattr.xml (deflated 84%)
+  adding: rad-gradient.xml (deflated 43%)
+  adding: rdf1 (deflated 64%)
+  adding: rdf2 (deflated 89%)
+  adding: rec_att_default.xml (deflated 18%)
+  adding: rec_ext_ent.xml (deflated 32%)
+  adding: rectangle.xml (deflated 26%)
+  adding: recursive.xml (deflated 50%)
+  adding: red.xml (deflated 66%)
+  adding: richdesc.xml (deflated 38%)
+  adding: rss.xml (deflated 70%)
+  adding: script.xml (deflated 27%)
+  adding: slashdot.rdf (deflated 68%)
+  adding: slashdot.xml (deflated 77%)
+  adding: slashdot16.xml (stored 0%)
+  adding: structure01.xml (deflated 31%)
+  adding: style.xml (deflated 26%)
+  adding: svg1 (deflated 65%)
+  adding: svg2 (deflated 64%)
+  adding: svg3 (deflated 68%)
+  adding: switch.xml (deflated 45%)
+  adding: symbol-use.xml (deflated 50%)
+  adding: t10.xml (deflated 41%)
+  adding: t11.xml (deflated 38%)
+  adding: t4.xml (deflated 25%)
+  adding: t4a.xml (deflated 24%)
+  adding: t6.xml (deflated 25%)
+  adding: t8.xml (deflated 42%)
+  adding: t8a.xml (deflated 42%)
+  adding: t9.xml (deflated 42%)
+  adding: t9a.xml (deflated 42%)
+  adding: template.xml (deflated 28%)
+  adding: text-4-byte-UTF-16-BE-offset.xml (stored 0%)
+  adding: text-4-byte-UTF-16-BE.xml (stored 0%)
+  adding: text-4-byte-UTF-16-LE-offset.xml (stored 0%)
+  adding: text-4-byte-UTF-16-LE.xml (stored 0%)
+  adding: text01.xml (deflated 28%)
+  adding: text02.xml (deflated 56%)
+  adding: text03.xml (deflated 25%)
+  adding: title.xml (deflated 14%)
+  adding: toap01.xml (deflated 29%)
+  adding: toap02.xml (deflated 62%)
+  adding: trailing-null-1.xml (stored 0%)
+  adding: trailing-null-2.xml (stored 0%)
+  adding: transform.xml (deflated 55%)
+  adding: trivial.xml (deflated 16%)
+  adding: truncated-utf16.xml (stored 0%)
+  adding: tstblanks.xml (deflated 99%)
+  adding: tstencoding.xml (deflated 33%)
+  adding: twin-gradients.xml (deflated 43%)
+  adding: txtinclude.xml (deflated 32%)
+  adding: unclosed-element.xml (stored 0%)
+  adding: undeclared-entity.xml (deflated 28%)
+  adding: unsupported-encoding.xml (deflated 26%)
+  adding: utf16bebom.xml (stored 0%)
+  adding: utf16bom.xml (stored 0%)
+  adding: utf16lebom.xml (stored 0%)
+  adding: utf8-1.xml (deflated 69%)
+  adding: utf8-2.xml (deflated 67%)
+  adding: utf8bom.xml (stored 0%)
+  adding: v-template.xml (deflated 19%)
+  adding: v1.xml (deflated 9%)
+  adding: v10.xml (deflated 20%)
+  adding: v11.xml (deflated 19%)
+  adding: v12.xml (deflated 29%)
+  adding: v13.xml (deflated 22%)
+  adding: v14.xml (deflated 29%)
+  adding: v15.xml (deflated 38%)
+  adding: v16.xml (deflated 32%)
+  adding: v17.xml (deflated 38%)
+  adding: v18.xml (deflated 36%)
+  adding: v19.xml (deflated 36%)
+  adding: v2.xml (deflated 10%)
+  adding: v20.xml (deflated 38%)
+  adding: v21.xml (deflated 36%)
+  adding: v22.xml (deflated 43%)
+  adding: v23.xml (deflated 44%)
+  adding: v24.xml (deflated 56%)
+  adding: v3.xml (deflated 10%)
+  adding: v4.xml (deflated 20%)
+  adding: v5.xml (deflated 24%)
+  adding: v6.xml (deflated 33%)
+  adding: v7.xml (deflated 33%)
+  adding: v8.xml (deflated 20%)
+  adding: v9.xml (deflated 19%)
+  adding: viewport-nest.xml (deflated 37%)
+  adding: viewport-transform.xml (deflated 64%)
+  adding: viewport.xml (deflated 33%)
+  adding: wap.xml (deflated 58%)
+  adding: wf-template.xml (deflated 15%)
+  adding: winblanks.xml (deflated 20%)
+  adding: wml.xml (deflated 16%)
+  adding: xhtml1 (deflated 41%)
+  adding: xhtmlcomp (deflated 20%)
+  adding: xlink.xml (deflated 73%)
+  adding: xml1 (deflated 19%)
+  adding: xml2 (deflated 19%)
+depbase=`echo xml.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT xml.o -MD -MP -MF $depbase.Tpo -c -o xml.o xml.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+./genSeed xml '../test/*' '../test/errors/*.xml' '../test/errors10/*.xml' 
+'../test/namespaces/*' '../test/recurse/*.xml' '../test/SVG/*.xml' 
+'../test/valid/*.xml' '../test/VC/*' '../test/VCM/*' '../test/XInclude/docs/*' 
+'../test/XInclude/without-reader/*' '../test/xmlid/*'
+  adding: 127772.xml (deflated 33%)
+  adding: 21.xml (deflated 40%)
+  adding: 4rects.xml (deflated 37%)
+  adding: 694228.xml (deflated 29%)
+  adding: 737840.xml (deflated 27%)
+  adding: 754946.xml (deflated 25%)
+  adding: 754947.xml (deflated 22%)
+  adding: 758588.xml (deflated 99%)
+  adding: 759020.xml (deflated 97%)
+  adding: 759398.xml (deflated 67%)
+  adding: 759573-2.xml (deflated 34%)
+  adding: 759573.xml (deflated 18%)
+  adding: 759579.xml (deflated 73%)
+  adding: 766956.xml (deflated 22%)
+  adding: 781205.xml (deflated 6%)
+  adding: 781333.xml (deflated 98%)
+  adding: 781361.xml (deflated 16%)
+  adding: AttributeDefaultLegal (deflated 46%)
+  adding: AttributeNmtokens (deflated 15%)
+  adding: AttributeNmtokens.xml (deflated 38%)
+  adding: DuplicateType (deflated 13%)
+  adding: ElementValid (deflated 6%)
+  adding: ElementValid2 (deflated 12%)
+  adding: ElementValid3 (deflated 14%)
+  adding: ElementValid4 (deflated 29%)
+  adding: ElementValid5 (deflated 28%)
+  adding: ElementValid6 (deflated 29%)
+  adding: ElementValid7 (deflated 34%)
+  adding: ElementValid8 (deflated 29%)
+  adding: Enumeration (deflated 16%)
+  adding: NS1 (deflated 40%)
+  adding: NS2 (deflated 36%)
+  adding: NS3 (deflated 38%)
+  adding: OneID (deflated 31%)
+  adding: OneID2 (deflated 30%)
+  adding: OneID3 (deflated 28%)
+  adding: PENesting (deflated 20%)
+  adding: PENesting2 (deflated 19%)
+  adding: REC-xml-19980210.xml (deflated 73%)
+  adding: UTF16Entity.xml (deflated 39%)
+  adding: UniqueElementTypeDeclaration (deflated 36%)
+  adding: UniqueElementTypeDeclaration2 (deflated 37%)
+  adding: a-valid.xml (deflated 28%)
+  adding: a-wf.xml (deflated 29%)
+  adding: adjacent-cdata.xml (deflated 26%)
+  adding: att1 (deflated 8%)
+  adding: att10 (deflated 57%)
+  adding: att11 (deflated 37%)
+  adding: att2 (deflated 5%)
+  adding: att3 (deflated 22%)
+  adding: att4 (deflated 82%)
+  adding: att5 (deflated 73%)
+  adding: att6 (deflated 73%)
+  adding: att7 (deflated 29%)
+  adding: att8 (deflated 47%)
+  adding: att9 (deflated 16%)
+  adding: attr1.xml (deflated 99%)
+  adding: attr2.xml (deflated 99%)
+  adding: attr3.xml (deflated 34%)
+  adding: attr4.xml (deflated 9%)
+  adding: attr5.xml (deflated 12%)
+  adding: attr6.xml (deflated 74%)
+  adding: attrib.xml (deflated 65%)
+  adding: badcomment.xml (deflated 48%)
+  adding: base.xml (deflated 59%)
+  adding: bigentname.xml (deflated 98%)
+  adding: bigname.xml (deflated 99%)
+  adding: bigname2.xml (deflated 99%)
+  adding: bike.xml (deflated 53%)
+  adding: boundaries1.xml (deflated 32%)
+  adding: cdata (deflated 16%)
+  adding: cdata-2-byte-UTF-8.xml (deflated 90%)
+  adding: cdata-3-byte-UTF-8.xml (deflated 93%)
+  adding: cdata-4-byte-UTF-8.xml (deflated 94%)
+  adding: cdata.xml (deflated 3%)
+  adding: cdata2 (deflated 23%)
+  adding: charref1.xml (deflated 52%)
+  adding: circle.xml (deflated 26%)
+  adding: coalesce.xml (deflated 41%)
+  adding: comment.xml (deflated 26%)
+  adding: comment1.xml (deflated 10%)
+  adding: comment2.xml (deflated 24%)
+  adding: comment3.xml (deflated 98%)
+  adding: comment4.xml (deflated 21%)
+  adding: comment5.xml (deflated 35%)
+  adding: comment6.xml (deflated 86%)
+  adding: cond_sect1.xml (deflated 63%)
+  adding: cond_sect2.xml (deflated 66%)
+  adding: content1.xml (deflated 27%)
+  adding: dav1 (deflated 54%)
+  adding: dav10 (deflated 19%)
+  adding: dav11 (deflated 48%)
+  adding: dav12 (deflated 16%)
+  adding: dav13 (deflated 52%)
+  adding: dav15 (deflated 64%)
+  adding: dav16 (deflated 21%)
+  adding: dav17 (deflated 55%)
+  adding: dav18 (deflated 21%)
+  adding: dav19 (deflated 56%)
+  adding: dav2 (deflated 60%)
+  adding: dav3 (deflated 56%)
+  adding: dav4 (deflated 46%)
+  adding: dav5 (deflated 50%)
+  adding: dav6 (deflated 58%)
+  adding: dav7 (deflated 61%)
+  adding: dav8 (deflated 62%)
+  adding: dav9 (deflated 66%)
+  adding: def-xml-attr.xml (deflated 23%)
+  adding: defattr.xml (deflated 12%)
+  adding: defattr2.xml (deflated 22%)
+  adding: defs.xml (deflated 36%)
+  adding: desc.xml (deflated 31%)
+  adding: dia.xml (deflated 80%)
+  adding: dia1 (deflated 81%)
+  adding: dia2 (deflated 81%)
+  adding: docids.xml (deflated 51%)
+  adding: doctype1.xml (deflated 8%)
+  adding: doctype2.xml (deflated 8%)
+  adding: dtd1 (deflated 20%)
+  adding: dtd10 (deflated 37%)
+  adding: dtd11 (deflated 18%)
+  adding: dtd12 (deflated 21%)
+  adding: dtd13 (deflated 25%)
+  adding: dtd2 (deflated 13%)
+  adding: dtd3 (deflated 13%)
+  adding: dtd4 (deflated 10%)
+  adding: dtd5 (deflated 30%)
+  adding: dtd6 (deflated 28%)
+  adding: dtd7 (deflated 26%)
+  adding: dtd8 (deflated 39%)
+  adding: dtd9 (deflated 39%)
+  adding: dup-xml-attr.xml (deflated 19%)
+  adding: dup-xml-attr2.xml (deflated 27%)
+  adding: ebcdic_566012.xml (stored 0%)
+  adding: ellipse.xml (deflated 25%)
+  adding: empty.xml (deflated 8%)
+  adding: emptycdata.xml (deflated 10%)
+  adding: ent1 (deflated 13%)
+  adding: ent10 (deflated 60%)
+  adding: ent11 (deflated 6%)
+  adding: ent12 (deflated 16%)
+  adding: ent13 (deflated 11%)
+  adding: ent2 (deflated 32%)
+  adding: ent3 (deflated 17%)
+  adding: ent4 (deflated 15%)
+  adding: ent5 (deflated 20%)
+  adding: ent6 (deflated 44%)
+  adding: ent6hex (deflated 49%)
+  adding: ent7 (deflated 29%)
+  adding: ent8 (deflated 41%)
+  adding: ent9 (deflated 95%)
+  adding: ent_738805.xml (deflated 42%)
+  adding: ent_redecl.xml (deflated 5%)
+  adding: entity-in-ns-uri.xml (deflated 32%)
+  adding: err_0.xml (deflated 7%)
+  adding: err_1.xml (deflated 5%)
+  adding: err_10.xml (deflated 33%)
+  adding: err_11.xml (deflated 33%)
+  adding: err_2.xml (deflated 7%)
+  adding: err_3.xml (deflated 6%)
+  adding: err_4.xml (deflated 5%)
+  adding: err_5.xml (deflated 5%)
+  adding: err_6.xml (deflated 4%)
+  adding: err_7.xml (deflated 6%)
+  adding: err_8.xml (deflated 6%)
+  adding: err_9.xml (deflated 31%)
+  adding: eve.xml (deflated 37%)
+  adding: extparsedent.xml (deflated 7%)
+  adding: extra-content.xml (deflated 5%)
+  adding: fallback.xml (deflated 38%)
+  adding: fallback2.xml (deflated 61%)
+  adding: fallback3.xml (deflated 53%)
+  adding: fallback4.xml (deflated 45%)
+  adding: fallback5.xml (deflated 88%)
+  adding: fallback6.xml (deflated 42%)
+  adding: fallback7.xml (deflated 55%)
+  adding: fallback8.xml (deflated 28%)
+  adding: flower2.xml (deflated 60%)
+  adding: good.xml (deflated 98%)
+  adding: good_attr.xml (deflated 97%)
+  adding: gradient.xml (deflated 40%)
+  adding: group01.xml (deflated 48%)
+  adding: group02.xml (deflated 32%)
+  adding: group03.xml (deflated 28%)
+  adding: huge.xml (deflated 97%)
+  adding: huge_dtd.xml (deflated 25%)
+  adding: icu_parse_test.xml (deflated 48%)
+  adding: id1.xml (deflated 42%)
+  adding: id2.xml (deflated 40%)
+  adding: id3.xml (deflated 41%)
+  adding: id_err1.xml (deflated 6%)
+  adding: id_err2.xml (deflated 18%)
+  adding: id_tst1.xml (deflated 6%)
+  adding: id_tst2.xml (deflated 6%)
+  adding: id_tst3.xml (deflated 6%)
+  adding: id_tst4.xml (deflated 28%)
+  adding: image-valid.xml (deflated 29%)
+  adding: image-wf.xml (deflated 31%)
+  adding: include.xml (deflated 35%)
+  adding: index.xml (deflated 79%)
+  adding: intsubset.xml (deflated 11%)
+  adding: intsubset2.xml (deflated 62%)
+  adding: invalid-start-tag-1.xml (deflated 5%)
+  adding: invalid-start-tag-2.xml (deflated 5%)
+  adding: invalid_char.xml (deflated 30%)
+  adding: iso-8859-5.xml (stored 0%)
+  adding: isolat1 (deflated 6%)
+  adding: isolat2 (deflated 71%)
+  adding: isolat3 (deflated 33%)
+  adding: issue151.xml (deflated 21%)
+  adding: issue424-1.xml (deflated 35%)
+  adding: issue424-2.xml (deflated 35%)
+  adding: issue626.xml (deflated 50%)
+  adding: issue643.xml (deflated 33%)
+  adding: issue655.xml (deflated 14%)
+  adding: issue733.xml (deflated 59%)
+  adding: issue868.xml (deflated 17%)
+  adding: japancrlf.xml (deflated 40%)
+  adding: lin-gradient.xml (deflated 39%)
+  adding: lol_classic.xml (deflated 75%)
+  adding: lol_eg.xml (deflated 86%)
+  adding: lol_ep.xml (deflated 86%)
+  adding: lol_ig_attr.xml (deflated 85%)
+  adding: lol_ig_content.xml (deflated 85%)
+  adding: lol_ip_content.xml (deflated 69%)
+  adding: lol_ip_value.xml (deflated 85%)
+  adding: lol_long_name.xml (deflated 99%)
+  adding: lol_long_value.xml (deflated 98%)
+  adding: lol_param.xml (deflated 69%)
+  adding: loop.xml (deflated 30%)
+  adding: marker.xml (deflated 49%)
+  adding: mask.xml (deflated 29%)
+  adding: mathswitch.xml (deflated 50%)
+  adding: max-recurse.xml (deflated 85%)
+  adding: mixed_ns.xml (deflated 43%)
+  adding: name.xml (deflated 99%)
+  adding: name2.xml (deflated 99%)
+  adding: name3.xml (deflated 12%)
+  adding: nodes.xml (deflated 34%)
+  adding: nodes2.xml (deflated 35%)
+  adding: nodes3.xml (deflated 23%)
+  adding: notes.xml (deflated 47%)
+  adding: ns (deflated 23%)
+  adding: ns-ent.xml (deflated 46%)
+  adding: ns-undeclared.xml (deflated 18%)
+  adding: ns.xml (deflated 38%)
+  adding: ns1.xml (deflated 46%)
+  adding: ns2 (deflated 16%)
+  adding: ns2.xml (deflated 46%)
+  adding: ns3 (deflated 17%)
+  adding: ns4 (deflated 13%)
+  adding: ns5 (deflated 28%)
+  adding: ns6 (deflated 15%)
+  adding: ns7 (deflated 6%)
+  adding: nsclean.xml (deflated 43%)
+  adding: objednavka.xml (deflated 65%)
+  adding: p3p (deflated 44%)
+  adding: parentns.xml (deflated 41%)
+  adding: path01.xml (deflated 18%)
+  adding: path02.xml (deflated 28%)
+  adding: patternfill.xml (deflated 29%)
+  adding: pe-in-text-decl.xml (deflated 25%)
+  adding: pe-latin1.xml (deflated 24%)
+  adding: pe-test.xml (deflated 27%)
+  adding: pe-val-latin1.xml (deflated 36%)
+  adding: pi.xml (deflated 26%)
+  adding: pi2.xml (deflated 26%)
+  adding: polyline.xml (deflated 26%)
+  adding: private.xml (deflated 50%)
+  adding: quadratic-defattr.xml (deflated 84%)
+  adding: rad-gradient.xml (deflated 43%)
+  adding: rdf1 (deflated 64%)
+  adding: rdf2 (deflated 89%)
+  adding: rec_att_default.xml (deflated 19%)
+  adding: rec_ext_ent.xml (deflated 32%)
+  adding: rectangle.xml (deflated 26%)
+  adding: recursive.xml (deflated 50%)
+  adding: red.xml (deflated 66%)
+  adding: richdesc.xml (deflated 39%)
+  adding: rss.xml (deflated 70%)
+  adding: script.xml (deflated 28%)
+  adding: slashdot.rdf (deflated 68%)
+  adding: slashdot.xml (deflated 77%)
+  adding: slashdot16.xml (deflated 6%)
+  adding: structure01.xml (deflated 31%)
+  adding: style.xml (deflated 26%)
+  adding: svg1 (deflated 65%)
+  adding: svg2 (deflated 64%)
+  adding: svg3 (deflated 68%)
+  adding: switch.xml (deflated 45%)
+  adding: symbol-use.xml (deflated 50%)
+  adding: t10.xml (deflated 42%)
+  adding: t11.xml (deflated 39%)
+  adding: t4.xml (deflated 25%)
+  adding: t4a.xml (deflated 24%)
+  adding: t6.xml (deflated 26%)
+  adding: t8.xml (deflated 42%)
+  adding: t8a.xml (deflated 42%)
+  adding: t9.xml (deflated 42%)
+  adding: t9a.xml (deflated 42%)
+  adding: template.xml (deflated 28%)
+  adding: text-4-byte-UTF-16-BE-offset.xml (deflated 4%)
+  adding: text-4-byte-UTF-16-BE.xml (deflated 5%)
+  adding: text-4-byte-UTF-16-LE-offset.xml (deflated 4%)
+  adding: text-4-byte-UTF-16-LE.xml (deflated 5%)
+  adding: text01.xml (deflated 28%)
+  adding: text02.xml (deflated 56%)
+  adding: text03.xml (deflated 25%)
+  adding: title.xml (deflated 16%)
+  adding: toap01.xml (deflated 29%)
+  adding: toap02.xml (deflated 62%)
+  adding: trailing-null-1.xml (deflated 5%)
+  adding: trailing-null-2.xml (deflated 5%)
+  adding: transform.xml (deflated 55%)
+  adding: trivial.xml (deflated 16%)
+  adding: truncated-utf16.xml (deflated 5%)
+  adding: tstblanks.xml (deflated 99%)
+  adding: tstencoding.xml (deflated 33%)
+  adding: twin-gradients.xml (deflated 43%)
+  adding: txtinclude.xml (deflated 32%)
+  adding: unclosed-element.xml (deflated 5%)
+  adding: undeclared-entity.xml (deflated 29%)
+  adding: unsupported-encoding.xml (deflated 27%)
+  adding: utf16bebom.xml (deflated 6%)
+  adding: utf16bom.xml (deflated 6%)
+  adding: utf16lebom.xml (deflated 6%)
+  adding: utf8-1.xml (deflated 69%)
+  adding: utf8-2.xml (deflated 67%)
+  adding: utf8bom.xml (deflated 3%)
+  adding: v-template.xml (deflated 19%)
+  adding: v1.xml (deflated 12%)
+  adding: v10.xml (deflated 21%)
+  adding: v11.xml (deflated 20%)
+  adding: v12.xml (deflated 30%)
+  adding: v13.xml (deflated 23%)
+  adding: v14.xml (deflated 30%)
+  adding: v15.xml (deflated 39%)
+  adding: v16.xml (deflated 33%)
+  adding: v17.xml (deflated 38%)
+  adding: v18.xml (deflated 37%)
+  adding: v19.xml (deflated 37%)
+  adding: v2.xml (deflated 12%)
+  adding: v20.xml (deflated 38%)
+  adding: v21.xml (deflated 36%)
+  adding: v22.xml (deflated 43%)
+  adding: v23.xml (deflated 44%)
+  adding: v24.xml (deflated 56%)
+  adding: v3.xml (deflated 12%)
+  adding: v4.xml (deflated 21%)
+  adding: v5.xml (deflated 25%)
+  adding: v6.xml (deflated 34%)
+  adding: v7.xml (deflated 33%)
+  adding: v8.xml (deflated 22%)
+  adding: v9.xml (deflated 21%)
+  adding: viewport-nest.xml (deflated 37%)
+  adding: viewport-transform.xml (deflated 64%)
+  adding: viewport.xml (deflated 33%)
+  adding: wap.xml (deflated 58%)
+  adding: wf-template.xml (deflated 16%)
+  adding: winblanks.xml (deflated 21%)
+  adding: wml.xml (deflated 16%)
+  adding: xhtml1 (deflated 41%)
+  adding: xhtmlcomp (deflated 21%)
+  adding: xlink.xml (deflated 73%)
+  adding: xml1 (deflated 19%)
+  adding: xml2 (deflated 19%)
+depbase=`echo xpath.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\\
+clang -DHAVE_CONFIG_H -I. -I..  -I../include -I../include  -pedantic -Wall 
+-Wextra -Wshadow -Wpointer-arith -Wcast-align -Wwrite-strings 
+-Wstrict-prototypes -Wmissing-prototypes -Wno-long-long -Wno-format-extra-args 
+-Wno-array-bounds -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-MT xpath.o -MD -MP -MF $depbase.Tpo -c -o xpath.o xpath.c &&\\
+mv -f $depbase.Tpo $depbase.Po
+./genSeed xpath '../test/XPath'
+  adding: chapters-1 (deflated 63%)
+  adding: chapters-10 (deflated 63%)
+  adding: chapters-11 (deflated 63%)
+  adding: chapters-12 (deflated 63%)
+  adding: chapters-13 (deflated 63%)
+  adding: chapters-14 (deflated 62%)
+  adding: chapters-15 (deflated 63%)
+  adding: chapters-16 (deflated 62%)
+  adding: chapters-17 (deflated 62%)
+  adding: chapters-18 (deflated 62%)
+  adding: chapters-19 (deflated 62%)
+  adding: chapters-2 (deflated 63%)
+  adding: chapters-20 (deflated 62%)
+  adding: chapters-21 (deflated 62%)
+  adding: chapters-22 (deflated 62%)
+  adding: chapters-23 (deflated 62%)
+  adding: chapters-24 (deflated 62%)
+  adding: chapters-25 (deflated 62%)
+  adding: chapters-26 (deflated 64%)
+  adding: chapters-27 (deflated 63%)
+  adding: chapters-28 (deflated 63%)
+  adding: chapters-29 (deflated 63%)
+  adding: chapters-3 (deflated 63%)
+  adding: chapters-30 (deflated 64%)
+  adding: chapters-31 (deflated 63%)
+  adding: chapters-32 (deflated 63%)
+  adding: chapters-33 (deflated 63%)
+  adding: chapters-34 (deflated 63%)
+  adding: chapters-35 (deflated 63%)
+  adding: chapters-36 (deflated 63%)
+  adding: chapters-37 (deflated 63%)
+  adding: chapters-38 (deflated 63%)
+  adding: chapters-39 (deflated 63%)
+  adding: chapters-4 (deflated 63%)
+  adding: chapters-5 (deflated 63%)
+  adding: chapters-6 (deflated 63%)
+  adding: chapters-7 (deflated 63%)
+  adding: chapters-8 (deflated 63%)
+  adding: chapters-9 (deflated 62%)
+  adding: expr-1 (stored 0%)
+  adding: expr-10 (stored 0%)
+  adding: expr-100 (stored 0%)
+  adding: expr-101 (stored 0%)
+  adding: expr-102 (stored 0%)
+  adding: expr-103 (stored 0%)
+  adding: expr-104 (stored 0%)
+  adding: expr-105 (stored 0%)
+  adding: expr-106 (stored 0%)
+  adding: expr-107 (stored 0%)
+  adding: expr-108 (stored 0%)
+  adding: expr-109 (stored 0%)
+  adding: expr-11 (stored 0%)
+  adding: expr-110 (deflated 10%)
+  adding: expr-111 (deflated 9%)
+  adding: expr-112 (deflated 10%)
+  adding: expr-113 (deflated 10%)
+  adding: expr-114 (deflated 9%)
+  adding: expr-115 (deflated 9%)
+  adding: expr-116 (deflated 9%)
+  adding: expr-117 (deflated 9%)
+  adding: expr-118 (deflated 9%)
+  adding: expr-119 (deflated 9%)
+  adding: expr-12 (stored 0%)
+  adding: expr-120 (deflated 9%)
+  adding: expr-121 (deflated 9%)
+  adding: expr-122 (deflated 10%)
+  adding: expr-123 (deflated 9%)
+  adding: expr-124 (deflated 10%)
+  adding: expr-125 (deflated 10%)
+  adding: expr-126 (deflated 9%)
+  adding: expr-127 (deflated 9%)
+  adding: expr-128 (deflated 7%)
+  adding: expr-129 (stored 0%)
+  adding: expr-13 (stored 0%)
+  adding: expr-130 (stored 0%)
+  adding: expr-131 (stored 0%)
+  adding: expr-132 (stored 0%)
+  adding: expr-133 (stored 0%)
+  adding: expr-134 (stored 0%)
+  adding: expr-135 (stored 0%)
+  adding: expr-136 (stored 0%)
+  adding: expr-137 (stored 0%)
+  adding: expr-138 (stored 0%)
+  adding: expr-139 (stored 0%)
+  adding: expr-14 (stored 0%)
+  adding: expr-140 (stored 0%)
+  adding: expr-141 (stored 0%)
+  adding: expr-142 (stored 0%)
+  adding: expr-143 (deflated 10%)
+  adding: expr-144 (deflated 5%)
+  adding: expr-145 (deflated 5%)
+  adding: expr-146 (stored 0%)
+  adding: expr-147 (stored 0%)
+  adding: expr-148 (stored 0%)
+  adding: expr-149 (stored 0%)
+  adding: expr-15 (stored 0%)
+  adding: expr-150 (stored 0%)
+  adding: expr-151 (deflated 16%)
+  adding: expr-152 (deflated 15%)
+  adding: expr-153 (stored 0%)
+  adding: expr-154 (stored 0%)
+  adding: expr-155 (stored 0%)
+  adding: expr-156 (stored 0%)
+  adding: expr-157 (stored 0%)
+  adding: expr-158 (stored 0%)
+  adding: expr-159 (stored 0%)
+  adding: expr-16 (stored 0%)
+  adding: expr-160 (stored 0%)
+  adding: expr-161 (stored 0%)
+  adding: expr-162 (stored 0%)
+  adding: expr-163 (stored 0%)
+  adding: expr-164 (stored 0%)
+  adding: expr-165 (deflated 30%)
+  adding: expr-166 (deflated 30%)
+  adding: expr-167 (stored 0%)
+  adding: expr-168 (stored 0%)
+  adding: expr-169 (stored 0%)
+  adding: expr-17 (stored 0%)
+  adding: expr-170 (stored 0%)
+  adding: expr-171 (stored 0%)
+  adding: expr-172 (stored 0%)
+  adding: expr-173 (stored 0%)
+  adding: expr-174 (stored 0%)
+  adding: expr-175 (stored 0%)
+  adding: expr-176 (deflated 29%)
+  adding: expr-177 (deflated 29%)
+  adding: expr-178 (stored 0%)
+  adding: expr-179 (stored 0%)
+  adding: expr-18 (stored 0%)
+  adding: expr-180 (stored 0%)
+  adding: expr-181 (stored 0%)
+  adding: expr-182 (stored 0%)
+  adding: expr-183 (stored 0%)
+  adding: expr-184 (stored 0%)
+  adding: expr-185 (stored 0%)
+  adding: expr-186 (stored 0%)
+  adding: expr-187 (stored 0%)
+  adding: expr-188 (stored 0%)
+  adding: expr-189 (stored 0%)
+  adding: expr-19 (stored 0%)
+  adding: expr-190 (stored 0%)
+  adding: expr-191 (deflated 30%)
+  adding: expr-192 (deflated 30%)
+  adding: expr-193 (stored 0%)
+  adding: expr-194 (stored 0%)
+  adding: expr-195 (stored 0%)
+  adding: expr-196 (stored 0%)
+  adding: expr-197 (stored 0%)
+  adding: expr-198 (stored 0%)
+  adding: expr-199 (stored 0%)
+  adding: expr-2 (stored 0%)
+  adding: expr-20 (stored 0%)
+  adding: expr-200 (stored 0%)
+  adding: expr-201 (deflated 13%)
+  adding: expr-202 (deflated 13%)
+  adding: expr-203 (stored 0%)
+  adding: expr-204 (deflated 2%)
+  adding: expr-205 (stored 0%)
+  adding: expr-206 (stored 0%)
+  adding: expr-207 (deflated 5%)
+  adding: expr-208 (deflated 2%)
+  adding: expr-209 (deflated 9%)
+  adding: expr-21 (stored 0%)
+  adding: expr-210 (deflated 7%)
+  adding: expr-211 (deflated 9%)
+  adding: expr-212 (deflated 7%)
+  adding: expr-213 (stored 0%)
+  adding: expr-214 (stored 0%)
+  adding: expr-215 (stored 0%)
+  adding: expr-216 (stored 0%)
+  adding: expr-217 (stored 0%)
+  adding: expr-218 (stored 0%)
+  adding: expr-219 (deflated 2%)
+  adding: expr-22 (stored 0%)
+  adding: expr-220 (stored 0%)
+  adding: expr-221 (stored 0%)
+  adding: expr-222 (stored 0%)
+  adding: expr-223 (stored 0%)
+  adding: expr-224 (stored 0%)
+  adding: expr-225 (stored 0%)
+  adding: expr-226 (stored 0%)
+  adding: expr-227 (stored 0%)
+  adding: expr-228 (deflated 7%)
+  adding: expr-229 (stored 0%)
+  adding: expr-23 (stored 0%)
+  adding: expr-230 (stored 0%)
+  adding: expr-231 (deflated 18%)
+  adding: expr-232 (deflated 3%)
+  adding: expr-233 (deflated 2%)
+  adding: expr-234 (stored 0%)
+  adding: expr-235 (stored 0%)
+  adding: expr-236 (stored 0%)
+  adding: expr-237 (stored 0%)
+  adding: expr-238 (stored 0%)
+  adding: expr-239 (stored 0%)
+  adding: expr-24 (stored 0%)
+  adding: expr-240 (stored 0%)
+  adding: expr-241 (stored 0%)
+  adding: expr-242 (stored 0%)
+  adding: expr-243 (stored 0%)
+  adding: expr-244 (stored 0%)
+  adding: expr-245 (stored 0%)
+  adding: expr-25 (stored 0%)
+  adding: expr-26 (stored 0%)
+  adding: expr-27 (stored 0%)
+  adding: expr-28 (stored 0%)
+  adding: expr-29 (stored 0%)
+  adding: expr-3 (stored 0%)
+  adding: expr-30 (stored 0%)
+  adding: expr-31 (stored 0%)
+  adding: expr-32 (stored 0%)
+  adding: expr-33 (stored 0%)
+  adding: expr-34 (stored 0%)
+  adding: expr-35 (stored 0%)
+  adding: expr-36 (stored 0%)
+  adding: expr-37 (stored 0%)
+  adding: expr-38 (stored 0%)
+  adding: expr-39 (stored 0%)
+  adding: expr-4 (stored 0%)
+  adding: expr-40 (stored 0%)
+  adding: expr-41 (stored 0%)
+  adding: expr-42 (stored 0%)
+  adding: expr-43 (stored 0%)
+  adding: expr-44 (stored 0%)
+  adding: expr-45 (stored 0%)
+  adding: expr-46 (stored 0%)
+  adding: expr-47 (stored 0%)
+  adding: expr-48 (stored 0%)
+  adding: expr-49 (stored 0%)
+  adding: expr-5 (stored 0%)
+  adding: expr-50 (stored 0%)
+  adding: expr-51 (stored 0%)
+  adding: expr-52 (stored 0%)
+  adding: expr-53 (stored 0%)
+  adding: expr-54 (stored 0%)
+  adding: expr-55 (stored 0%)
+  adding: expr-56 (stored 0%)
+  adding: expr-57 (stored 0%)
+  adding: expr-58 (stored 0%)
+  adding: expr-59 (stored 0%)
+  adding: expr-6 (deflated 69%)
+  adding: expr-60 (stored 0%)
+  adding: expr-61 (stored 0%)
+  adding: expr-62 (stored 0%)
+  adding: expr-63 (stored 0%)
+  adding: expr-64 (stored 0%)
+  adding: expr-65 (stored 0%)
+  adding: expr-66 (stored 0%)
+  adding: expr-67 (stored 0%)
+  adding: expr-68 (deflated 8%)
+  adding: expr-69 (deflated 8%)
+  adding: expr-7 (deflated 58%)
+  adding: expr-70 (stored 0%)
+  adding: expr-71 (stored 0%)
+  adding: expr-72 (deflated 8%)
+  adding: expr-73 (deflated 8%)
+  adding: expr-74 (deflated 5%)
+  adding: expr-75 (deflated 5%)
+  adding: expr-76 (stored 0%)
+  adding: expr-77 (stored 0%)
+  adding: expr-78 (stored 0%)
+  adding: expr-79 (stored 0%)
+  adding: expr-8 (deflated 57%)
+  adding: expr-80 (stored 0%)
+  adding: expr-81 (stored 0%)
+  adding: expr-82 (stored 0%)
+  adding: expr-83 (stored 0%)
+  adding: expr-84 (stored 0%)
+  adding: expr-85 (stored 0%)
+  adding: expr-86 (stored 0%)
+  adding: expr-87 (stored 0%)
+  adding: expr-88 (stored 0%)
+  adding: expr-89 (stored 0%)
+  adding: expr-9 (stored 0%)
+  adding: expr-90 (stored 0%)
+  adding: expr-91 (stored 0%)
+  adding: expr-92 (stored 0%)
+  adding: expr-93 (stored 0%)
+  adding: expr-94 (stored 0%)
+  adding: expr-95 (stored 0%)
+  adding: expr-96 (stored 0%)
+  adding: expr-97 (stored 0%)
+  adding: expr-98 (stored 0%)
+  adding: expr-99 (stored 0%)
+  adding: id-1 (deflated 63%)
+  adding: id-2 (deflated 63%)
+  adding: id-3 (deflated 63%)
+  adding: issue289-1 (deflated 17%)
+  adding: lang-1 (deflated 49%)
+  adding: lang-2 (deflated 49%)
+  adding: lang-3 (deflated 49%)
+  adding: lang-4 (deflated 49%)
+  adding: lang-5 (deflated 50%)
+  adding: mixed-1 (deflated 34%)
+  adding: mixed-2 (deflated 32%)
+  adding: mixed-3 (deflated 32%)
+  adding: mixed-4 (deflated 32%)
+  adding: mixed-5 (deflated 33%)
+  adding: mixed-6 (deflated 32%)
+  adding: mixed-7 (deflated 32%)
+  adding: nodes-1 (deflated 31%)
+  adding: nodes-2 (deflated 31%)
+  adding: nodes-3 (deflated 31%)
+  adding: nodes-4 (deflated 33%)
+  adding: nodes-5 (deflated 32%)
+  adding: ns-1 (deflated 21%)
+  adding: ns-2 (deflated 20%)
+  adding: ns-3 (deflated 20%)
+  adding: ns-4 (deflated 25%)
+  adding: ns-5 (deflated 27%)
+  adding: simple-1 (deflated 35%)
+  adding: simple-10 (deflated 33%)
+  adding: simple-11 (deflated 32%)
+  adding: simple-12 (deflated 33%)
+  adding: simple-13 (deflated 35%)
+  adding: simple-14 (deflated 35%)
+  adding: simple-15 (deflated 36%)
+  adding: simple-16 (deflated 38%)
+  adding: simple-17 (deflated 35%)
+  adding: simple-18 (deflated 34%)
+  adding: simple-19 (deflated 34%)
+  adding: simple-2 (deflated 35%)
+  adding: simple-20 (deflated 33%)
+  adding: simple-21 (deflated 33%)
+  adding: simple-22 (deflated 34%)
+  adding: simple-23 (deflated 34%)
+  adding: simple-24 (deflated 34%)
+  adding: simple-25 (deflated 33%)
+  adding: simple-26 (deflated 33%)
+  adding: simple-3 (deflated 35%)
+  adding: simple-4 (deflated 34%)
+  adding: simple-5 (deflated 34%)
+  adding: simple-6 (deflated 33%)
+  adding: simple-7 (deflated 32%)
+  adding: simple-8 (deflated 33%)
+  adding: simple-9 (deflated 32%)
+  adding: str-1 (deflated 40%)
+  adding: unicode-1 (deflated 15%)
+  adding: usr1-1 (deflated 25%)
+  adding: vid-1 (deflated 65%)
+  adding: vid-10 (deflated 65%)
+  adding: vid-11 (deflated 65%)
+  adding: vid-12 (deflated 65%)
+  adding: vid-13 (deflated 65%)
+  adding: vid-14 (deflated 65%)
+  adding: vid-2 (deflated 65%)
+  adding: vid-3 (deflated 65%)
+  adding: vid-4 (deflated 65%)
+  adding: vid-5 (deflated 65%)
+  adding: vid-6 (deflated 65%)
+  adding: vid-7 (deflated 66%)
+  adding: vid-8 (deflated 65%)
+  adding: vid-9 (deflated 66%)
+OK Build target by executing the docker compose
+START Check outputs
+START 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/d84f37a7ed85/address/builds/179
+7438790pqx231/crs/crs-llmseed/libxml2-vul-435781342_17076471ea05/BUILD_OUT_DIR/b
+uild
+OK 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/d84f37a7ed85/address/builds/179
+7438790pqx231/crs/crs-llmseed/libxml2-vul-435781342_17076471ea05/BUILD_OUT_DIR/b
+uild
+START 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/d84f37a7ed85/address/builds/179
+7438790pqx231/crs/crs-llmseed/libxml2-vul-435781342_17076471ea05/BUILD_OUT_DIR/s
+rc
+OK 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/d84f37a7ed85/address/builds/179
+7438790pqx231/crs/crs-llmseed/libxml2-vul-435781342_17076471ea05/BUILD_OUT_DIR/s
+rc
+OK Check outputs
+START Tag builder image
+Command: docker tag crs_ndgybbmpla-target_builder 
+oss-crs-builder:crs-llmseed-build-1797438790pqx231
+CWD: .
+OK Tag builder image
+START 🧹 Cleanup Docker Compose
+Info: Stopping and removing containers with docker-compose down
+Command: docker compose down -v --rmi local --remove-orphans
+CWD: /tmp/qp5ovh2aoa
+OK 🧹 Cleanup Docker Compose
+OK build
+OK crs-llmseed

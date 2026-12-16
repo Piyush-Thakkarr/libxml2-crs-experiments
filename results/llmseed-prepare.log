@@ -1,0 +1,222 @@
+CRS Compose Prepare
+START oss-crs-infra
+OK oss-crs-infra
+START mcp-servers
+OK mcp-servers
+START crs-llmseed
+START run image: fuzzer
+Info: Module: fuzzer
+Image: oss-crs-runner:crs-llmseed-fuzzer
+Command: docker buildx build -f 
+/workspaces/crs-llmseed/oss-crs/dockerfiles/runner.Dockerfile
+-t oss-crs-runner:crs-llmseed-fuzzer --build-context 
+libcrs=/workspaces/oss-crs/libCRS --load --build-arg 
+crs_version=0.1.0 /workspaces/crs-llmseed
+CWD: /workspaces/crs-llmseed
+#0 building with "default" instance using docker driver
+#1 [internal] load build definition from runner.Dockerfile
+#1 transferring dockerfile: 1.01kB done
+#1 DONE 0.0s
+#2 [context libcrs] load .dockerignore
+#2 transferring libcrs: 78B done
+#2 DONE 0.0s
+#3 [internal] load metadata for 
+gcr.io/oss-fuzz-base/base-runner:latest
+#3 DONE 0.5s
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 transferring context: 82B done
+#5 DONE 0.0s
+#6 [stage-0 1/7] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:6858752f80200a
+7328bfbc5afd017c401874cb6f42751bcd06611308a6bce10d
+#6 resolve 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:6858752f80200a
+7328bfbc5afd017c401874cb6f42751bcd06611308a6bce10d 0.0s done
+#6 DONE 0.0s
+#7 [context libcrs] load from client
+#7 transferring libcrs: 893B done
+#7 DONE 0.0s
+#8 [stage-0 2/7] RUN apt-get update && apt-get install -y 
+--no-install-recommends inotify-tools curl xz-utils 
+ca-certificates     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+#9 [stage-0 3/7] RUN curl -fsSL 
+https://nodejs.org/dist/v20.18.1/node-v20.18.1-linux-x64.tar.
+xz       | tar -xJ -C /usr/local --strip-components=1     && 
+npm install -g @anthropic-ai/claude-code@2.1.348     && 
+claude --version
+#9 CACHED
+#10 [stage-0 4/7] COPY --from=libcrs . /libCRS
+#10 CACHED
+#11 [stage-0 5/7] RUN /libCRS/install.sh
+#11 1.052 downloading uv 0.13.16 x86_64-unknown-linux-gnu
+#11 1.914 installing to /root/.local/bin
+#11 1.936   uv
+#11 1.939   uvx
+#11 1.960 everything's installed!
+#11 2.104
+#11 2.104 To add $HOME/.local/bin to your PATH, either 
+restart your shell or run:
+#11 2.104
+#11 2.104     source $HOME/.local/bin/env (sh, bash, zsh)
+#11 2.104     source $HOME/.local/bin/env.fish (fish)
+#11 2.531 Get:1 https://deb.nodesource.com/node_20.x nodistro
+InRelease [12.1 kB]
+#11 2.851 Get:2 http://archive.ubuntu.com/ubuntu noble 
+InRelease [256 kB]
+#11 2.867 Get:3 http://security.ubuntu.com/ubuntu 
+noble-security InRelease [126 kB]
+#11 3.053 Get:4 https://deb.nodesource.com/node_20.x 
+nodistro/main amd64 Packages [14.7 kB]
+#11 4.172 Get:5 http://archive.ubuntu.com/ubuntu 
+noble-updates InRelease [126 kB]
+#11 4.237 Get:6 http://security.ubuntu.com/ubuntu 
+noble-security/universe amd64 Packages [1637 kB]
+#11 4.500 Get:7 http://archive.ubuntu.com/ubuntu 
+noble-backports InRelease [126 kB]
+#11 4.830 Get:8 http://archive.ubuntu.com/ubuntu 
+noble/restricted amd64 Packages [117 kB]
+#11 4.911 Get:9 http://archive.ubuntu.com/ubuntu 
+noble/universe amd64 Packages [19.3 MB]
+#11 5.711 Get:10 http://security.ubuntu.com/ubuntu 
+noble-security/multiverse amd64 Packages [68.4 kB]
+#11 6.553 Get:11 http://security.ubuntu.com/ubuntu 
+noble-security/main amd64 Packages [1616 kB]
+#11 6.741 Get:12 http://archive.ubuntu.com/ubuntu 
+noble/multiverse amd64 Packages [331 kB]
+#11 6.756 Get:13 http://archive.ubuntu.com/ubuntu noble/main 
+amd64 Packages [1808 kB]
+#11 6.867 Get:14 http://archive.ubuntu.com/ubuntu 
+noble-updates/universe amd64 Packages [2234 kB]
+#11 6.985 Get:15 http://archive.ubuntu.com/ubuntu 
+noble-updates/main amd64 Packages [1915 kB]
+#11 7.100 Get:16 http://archive.ubuntu.com/ubuntu 
+noble-updates/restricted amd64 Packages [2565 kB]
+#11 7.240 Get:17 http://archive.ubuntu.com/ubuntu 
+noble-updates/multiverse amd64 Packages [61.2 kB]
+#11 7.240 Get:18 http://archive.ubuntu.com/ubuntu 
+noble-backports/universe amd64 Packages [36.3 kB]
+#11 7.242 Get:19 http://archive.ubuntu.com/ubuntu 
+noble-backports/multiverse amd64 Packages [669 B]
+#11 7.242 Get:20 http://archive.ubuntu.com/ubuntu 
+noble-backports/main amd64 Packages [49.0 kB]
+#11 7.956 Get:21 http://security.ubuntu.com/ubuntu 
+noble-security/restricted amd64 Packages [2442 kB]
+#11 8.957 Fetched 34.9 MB in 7s (5301 kB/s)
+#11 8.957 Reading package lists...
+#11 10.61 Reading package lists...
+#11 12.00 Building dependency tree...
+#11 12.32 Reading state information...
+#11 12.63 Suggested packages:
+#11 12.63   openssh-client openssh-server python3-braceexpand
+#11 12.68 The following packages will be upgraded:
+#11 12.68   rsync
+#11 13.21 1 upgraded, 0 newly installed, 0 to remove and 6 
+not upgraded.
+#11 13.21 Need to get 482 kB of archives.
+#11 13.21 After this operation, 1024 B of additional disk 
+space will be used.
+#11 13.21 Get:1 http://security.ubuntu.com/ubuntu 
+noble-security/main amd64 rsync amd64 3.2.8-0ubuntu0.24.04.2 
+[482 kB]
+#11 15.03 debconf: delaying package configuration, since 
+apt-utils is not installed
+#11 15.24 Fetched 482 kB in 2s (266 kB/s)
+#11 15.37 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 22359 files and directories currently 
+installed.)
+#11 15.51 Preparing to unpack 
+.../rsync_3.2.8-0ubuntu0.24.04.2_amd64.deb ...
+#11 15.58 Unpacking rsync (3.2.8-0ubuntu0.24.04.2) over 
+(3.2.8-0ubuntu0.24.04.1) ...
+#11 15.91 Setting up rsync (3.2.8-0ubuntu0.24.04.2) ...
+#11 15.97 invoke-rc.d: could not determine current runlevel
+#11 15.98 invoke-rc.d: policy-rc.d denied execution of 
+restart.
+#11 83.05 Resolved 7 packages in 1m 06s
+#11 83.06    Building libcrs @ file:///libCRS
+#11 96.11       Built libcrs @ file:///libCRS
+#11 96.11 Prepared 7 packages in 13.05s
+#11 96.13 Installed 7 packages in 18ms
+#11 96.13  + certifi==2026.11.20
+#11 96.14  + charset-normalizer==3.5.3
+#11 96.14  + idna==3.22
+#11 96.14  + libcrs==0.1.0 (from file:///libCRS)
+#11 96.14  + requests==2.34.2
+#11 96.14  + urllib3==2.8.1
+#11 96.14  + watchdog==7.1.1
+#11 96.14 Installed 1 executable: libCRS
+#11 96.28 Using Python 3.11.13 environment at: /usr/local
+#11 96.29 Resolved 7 packages in 5ms
+#11 96.29    Building libcrs @ file:///libCRS
+#11 97.44       Built libcrs @ file:///libCRS
+#11 97.45 Prepared 1 package in 1.15s
+#11 97.48 Installed 7 packages in 23ms
+#11 97.48  + certifi==2026.11.20
+#11 97.48  + charset-normalizer==3.5.3
+#11 97.48  + idna==3.22
+#11 97.48  + libcrs==0.1.0 (from file:///libCRS)
+#11 97.48  + requests==2.34.2
+#11 97.48  + urllib3==2.8.1
+#11 97.48  + watchdog==7.1.1
+#11 DONE 98.9s
+#12 [stage-0 6/7] COPY ./llm_seed_prompt.txt 
+/usr/local/share/llm_seed_prompt.txt
+#12 DONE 0.6s
+#13 [stage-0 7/7] COPY ./run_fuzzer_wrapper.sh 
+/usr/local/bin/run_fuzzer_wrapper.sh
+#13 DONE 0.3s
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 51.5s done
+#14 exporting manifest 
+sha256:2af836497e06a318dd5ab32c3041056b04c4c393810d6c9a9dcd17
+3d5f6a5d25
+#14 exporting manifest 
+sha256:2af836497e06a318dd5ab32c3041056b04c4c393810d6c9a9dcd17
+3d5f6a5d25 0.0s done
+#14 exporting config 
+sha256:0e5a4d263186d3f334eb88f7e9f0c5772a10305aae7d715f134ed4
+36e76bd878 0.0s done
+#14 exporting attestation manifest 
+sha256:364287092a4f72861c27c5edbfc1a39f1be191dde5f695252c62a1
+c48546ed66 0.0s done
+#14 exporting manifest list 
+sha256:83593d37886cc42cf397b1e300b35f56bcaa4c0c7798fb16156b83
+eb76c89658
+#14 exporting manifest list 
+sha256:83593d37886cc42cf397b1e300b35f56bcaa4c0c7798fb16156b83
+eb76c89658 0.0s done
+#14 naming to 
+docker.io/library/oss-crs-runner:crs-llmseed-fuzzer done
+#14 unpacking to 
+docker.io/library/oss-crs-runner:crs-llmseed-fuzzer
+#14 unpacking to 
+docker.io/library/oss-crs-runner:crs-llmseed-fuzzer 30.7s 
+done
+#14 DONE 82.4s
+OK run image: fuzzer
+OK crs-llmseed

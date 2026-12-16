@@ -1,0 +1,214 @@
+START 1797439931 lane=lane4 bug=424242614 harness=schema run=1
+Validate Configuration for Running
+START Validate required inputs for CRS targets
+OK Validate required inputs for CRS targets
+START Validate required environment variables for CRS targets
+OK Validate required environment variables for CRS targets
+CRS Compose Check Target Built
+START crs-llmseed
+START Check build outputs for build
+START 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/d84f37a7ed85/address/builds/179
+7438865kxhmid/crs/crs-llmseed/libxml2-vul-424242614_5e5c34236aea/BUILD_OUT_DIR/b
+uild
+OK 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/d84f37a7ed85/address/builds/179
+7438865kxhmid/crs/crs-llmseed/libxml2-vul-424242614_5e5c34236aea/BUILD_OUT_DIR/b
+uild
+START 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/d84f37a7ed85/address/builds/179
+7438865kxhmid/crs/crs-llmseed/libxml2-vul-424242614_5e5c34236aea/BUILD_OUT_DIR/s
+rc
+OK 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/d84f37a7ed85/address/builds/179
+7438865kxhmid/crs/crs-llmseed/libxml2-vul-424242614_5e5c34236aea/BUILD_OUT_DIR/s
+rc
+OK Check build outputs for build
+OK crs-llmseed
+CRS Compose Run
+START Prepare Running Environment
+START Clean up exchange directory
+OK Clean up exchange directory
+START Clean up shared directories
+START Clean up shared directory for crs-llmseed
+OK Clean up shared directory for crs-llmseed
+OK Clean up shared directories
+START Prepare combined docker compose file
+OK Prepare combined docker compose file
+START Build docker images in the combined docker compose file
+Info: Building Docker images with docker-compose
+Command: docker compose -p crs_compose_17974399313agk0z -f 
+/tmp/q138ezya4j/docker-compose.yaml build
+CWD: .
+time="2026-12-16T16:52:12Z" level=warning msg="No services to build"
+OK Build docker images in the combined docker compose file
+OK Prepare Running Environment
+START Run CRSs!
+Info: Bringing up services with docker-compose
+Command: docker compose -p crs_compose_17974399313agk0z -f 
+/tmp/q138ezya4j/docker-compose.yaml up --abort-on-container-exit
+CWD: .
+ Network crs_compose_17974399313agk0z-crs-llmseed-network Creating
+ Network crs_compose_17974399313agk0z-crs-llmseed-network Creating
+ Network crs_compose_17974399313agk0z-infra-only-network Creating
+ Network crs_compose_17974399313agk0z-infra-only-network Creating
+ Network crs_compose_17974399313agk0z-network Creating
+ Network crs_compose_17974399313agk0z-network Creating
+ Network crs_compose_17974399313agk0z-network Created
+ Network crs_compose_17974399313agk0z-network Created
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Creating
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Creating
+ Network crs_compose_17974399313agk0z-infra-only-network Created
+ Network crs_compose_17974399313agk0z-infra-only-network Created
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Creating
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Created
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Created
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Created
+ Network crs_compose_17974399313agk0z-crs-llmseed-network Created
+ Network crs_compose_17974399313agk0z-crs-llmseed-network Created
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Creating
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Created
+Attaching to crs-llmseed_fuzzer-1
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Starting
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Starting
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Starting
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Starting
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Started
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Started
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Started
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Started
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797439936 harness=schema
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797439936 own seeds in corpus: 240
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797439936 llm start
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797440097 llm seeds added: 40
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797440097 libfuzzer start, corpus=280 
+fork=4
+ Compose Stopping Gracefully Stopping... press Ctrl+C again to force
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Stopping
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Stopping
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Stopping
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Stopping
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Stopped
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Stopped
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Stopped
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Stopped
+Error (Run CRSs!): ■ Timed out.
+Containers were gracefully stopped.
+docker compose -p crs_compose_17974399313agk0z -f 
+/tmp/q138ezya4j/docker-compose.yaml up --abort-on-container-exit
+
+ Network crs_compose_17974399313agk0z-crs-llmseed-network Creating
+ Network crs_compose_17974399313agk0z-crs-llmseed-network Creating
+ Network crs_compose_17974399313agk0z-infra-only-network Creating
+ Network crs_compose_17974399313agk0z-infra-only-network Creating
+ Network crs_compose_17974399313agk0z-network Creating
+ Network crs_compose_17974399313agk0z-network Creating
+ Network crs_compose_17974399313agk0z-network Created
+ Network crs_compose_17974399313agk0z-network Created
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Creating
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Creating
+ Network crs_compose_17974399313agk0z-infra-only-network Created
+ Network crs_compose_17974399313agk0z-infra-only-network Created
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Creating
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Created
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Created
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Created
+ Network crs_compose_17974399313agk0z-crs-llmseed-network Created
+ Network crs_compose_17974399313agk0z-crs-llmseed-network Created
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Creating
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Created
+Attaching to crs-llmseed_fuzzer-1
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Starting
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Starting
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Starting
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Starting
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Started
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Started
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Started
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Started
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797439936 harness=schema
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797439936 own seeds in corpus: 240
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797439936 llm start
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797440097 llm seeds added: 40
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797440097 libfuzzer start, corpus=280 
+fork=4
+ Compose Stopping Gracefully Stopping... press Ctrl+C again to force
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Stopping
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Stopping
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Stopping
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Stopping
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Stopped
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Stopped
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Stopped
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Stopped
+STOP Run CRSs!
+Error (Run CRSs!): ■ Timed out.
+Containers were gracefully stopped.
+docker compose -p crs_compose_17974399313agk0z -f 
+/tmp/q138ezya4j/docker-compose.yaml up --abort-on-container-exit
+
+ Network crs_compose_17974399313agk0z-crs-llmseed-network Creating
+ Network crs_compose_17974399313agk0z-crs-llmseed-network Creating
+ Network crs_compose_17974399313agk0z-infra-only-network Creating
+ Network crs_compose_17974399313agk0z-infra-only-network Creating
+ Network crs_compose_17974399313agk0z-network Creating
+ Network crs_compose_17974399313agk0z-network Creating
+ Network crs_compose_17974399313agk0z-network Created
+ Network crs_compose_17974399313agk0z-network Created
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Creating
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Creating
+ Network crs_compose_17974399313agk0z-infra-only-network Created
+ Network crs_compose_17974399313agk0z-infra-only-network Created
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Creating
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Created
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Created
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Created
+ Network crs_compose_17974399313agk0z-crs-llmseed-network Created
+ Network crs_compose_17974399313agk0z-crs-llmseed-network Created
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Creating
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Created
+Attaching to crs-llmseed_fuzzer-1
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Starting
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Starting
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Starting
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Starting
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Started
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Started
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Started
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Started
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797439936 harness=schema
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797439936 own seeds in corpus: 240
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797439936 llm start
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797440097 llm seeds added: 40
+crs-llmseed_fuzzer-1  | [crs-llmseed] 1797440097 libfuzzer start, corpus=280 
+fork=4
+ Compose Stopping Gracefully Stopping... press Ctrl+C again to force
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Stopping
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Stopping
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Stopping
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Stopping
+ Container crs_compose_17974399313agk0z-oss-crs-runner-sidecar-1 Stopped
+ Container crs_compose_17974399313agk0z-oss-crs-builder-sidecar-1 Stopped
+ Container crs_compose_17974399313agk0z-oss-crs-exchange-1 Stopped
+ Container crs_compose_17974399313agk0z-crs-llmseed_fuzzer-1 Stopped
+
+📝 Depending on your Dockerfile, You might need to run `uv run oss-crs prepare` 
+to apply your changes.
+START 🧹 Capture Docker Compose Logs
+OK 🧹 Capture Docker Compose Logs
+START 🧹 Cleanup Docker Compose
+Info: Stopping and removing containers with docker-compose down
+Command: docker compose down -v --rmi local --remove-orphans
+CWD: /tmp/q138ezya4j
+OK 🧹 Cleanup Docker Compose
+
+CRS Run Results
+────────────────────────────────────────
+crs-llmseed:
+  Patches: 0
+  POVs: 0
+  Seeds: 3782
+    /workspaces/oss-crs/.oss-crs-workdir/crs_compose/d84f37a7ed85/address/runs/17974399313agk0z/crs/crs-llmseed/libxml2-vul-424242614_5e5c34236aea/SUBMIT_DIR/schema/seeds
+  Bug Candidates: 0
+
+END 1797440844

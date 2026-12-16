@@ -1,0 +1,5 @@
+START 1797437932 name=own harness=schema seeds=240
+START 1797437932 name=own_plus_llm harness=schema seeds=283
+END 1797438833 name=own_plus_llm povs=0 first_pov_epoch=- corpus=3422
+END 1797438833 name=own povs=0 first_pov_epoch=- corpus=3380
+DIRECT FINISHED 1797438834

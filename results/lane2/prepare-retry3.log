@@ -1,0 +1,245 @@
+Init CRS: crs-bug-finding-claude-code
+START Git Fetch
+Command: git fetch --recurse-submodules origin main
+CWD: 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/498c98127891/../crs_src/crs-bug
+-finding-claude-code
+From https://github.com/Team-Atlanta/crs-bug-finding-claude-code
+ * branch            main       -> FETCH_HEAD
+OK Git Fetch
+START Git Reset
+Command: git reset --hard origin/main
+CWD: 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/498c98127891/../crs_src/crs-bug
+-finding-claude-code
+HEAD is now at 942659d bump claude code to 2.1.168
+OK Git Reset
+CRS Compose Prepare
+START oss-crs-infra
+OK oss-crs-infra
+START mcp-servers
+OK mcp-servers
+START crs-bug-finding-claude-code
+Failed to pull ghcr.io/team-atlanta/claude-code-bug-finding-base:1.0.0, falling 
+back to bake
+Info: HCL: 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/crs_src/crs-bug-finding-claude-
+code/oss-crs/docker-bake.hcl
+Version: 1.0.0
+Registry: local
+Publish: False
+Command: docker buildx bake -f 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/crs_src/crs-bug-finding-claude-
+code/oss-crs/docker-bake.hcl
+CWD: 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/crs_src/crs-bug-finding-claude-
+code
+#0 building with "default" instance using docker driver
+#1 [internal] load local bake definitions
+#1 reading 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/crs_src/crs-bug-finding-claude-
+code/oss-crs/docker-bake.hcl 1.47kB / 1.47kB done
+#1 DONE 0.0s
+#2 [internal] load build definition from base.Dockerfile
+#2 transferring dockerfile: 1.77kB done
+#2 DONE 0.0s
+#3 [internal] load metadata for docker.io/library/ubuntu:22.04
+#3 DONE 0.3s
+#4 [internal] load .dockerignore
+#4 transferring context: 340B done
+#4 DONE 0.0s
+#5 [ 1/10] FROM 
+docker.io/library/ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfae
+fc6653c8215aa876f7762f
+#5 resolve 
+docker.io/library/ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfae
+fc6653c8215aa876f7762f done
+#5 DONE 0.0s
+#6 [ 6/10] RUN install -m 0755 -d /etc/apt/keyrings     && curl -fsSL 
+https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o 
+/etc/apt/keyrings/docker.gpg     && echo "deb [arch=$(dpkg --print-architecture)
+signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu
+jammy stable"     > /etc/apt/sources.list.d/docker.list     && apt-get update &&
+apt-get install -y docker-ce-cli     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+#7 [ 2/10] RUN apt-get update && apt-get install -y     git     rsync     curl  
+ca-certificates     gnupg     software-properties-common     && rm -rf 
+/var/lib/apt/lists/*
+#7 CACHED
+#8 [ 5/10] RUN ln -sf /usr/bin/python3.12 /usr/bin/python3     && ln -sf python3
+/usr/bin/python
+#8 CACHED
+#9 [ 3/10] RUN add-apt-repository ppa:deadsnakes/ppa     && apt-get update && 
+apt-get install -y     python3.12 python3.12-venv python3.12-dev     && rm -rf 
+/var/lib/apt/lists/*
+#9 CACHED
+#10 [ 4/10] RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.12
+#10 CACHED
+#11 [ 7/10] RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash -     &&
+apt-get install -y nodejs     && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+#12 [ 8/10] RUN npm install -g @anthropic-ai/claude-code@2.1.168
+#12 0.164 /bin/sh: 1: npm: not found
+#12 ERROR: process "/bin/sh -c npm install -g 
+@anthropic-ai/claude-code@${CLAUDE_CODE_CLI_VERSION}" did not complete 
+successfully: exit code: 127
+------
+ > [ 8/10] RUN npm install -g @anthropic-ai/claude-code@2.1.168:
+0.164 /bin/sh: 1: npm: not found
+------
+base.Dockerfile:40
+--------------------
+  38 |
+  39 |     # Claude Code CLI (pinned to avoid breaking .claude.json schema 
+changes)
+  40 | >>> RUN npm install -g 
+@anthropic-ai/claude-code@${CLAUDE_CODE_CLI_VERSION}
+  41 |
+  42 |     # pwntools for input crafting
+--------------------
+ERROR: failed to solve: process "/bin/sh -c npm install -g 
+@anthropic-ai/claude-code@${CLAUDE_CODE_CLI_VERSION}" did not complete 
+successfully: exit code: 127
+Error (crs-bug-finding-claude-code): Command failed with exit code 1:
+docker buildx bake -f 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/crs_src/crs-bug-finding-claude-
+code/oss-crs/docker-bake.hcl
+
+#0 building with "default" instance using docker driver
+#1 [internal] load local bake definitions
+#1 reading 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/crs_src/crs-bug-finding-claude-
+code/oss-crs/docker-bake.hcl 1.47kB / 1.47kB done
+#1 DONE 0.0s
+#2 [internal] load build definition from base.Dockerfile
+#2 transferring dockerfile: 1.77kB done
+#2 DONE 0.0s
+#3 [internal] load metadata for docker.io/library/ubuntu:22.04
+#3 DONE 0.3s
+#4 [internal] load .dockerignore
+#4 transferring context: 340B done
+#4 DONE 0.0s
+#5 [ 1/10] FROM 
+docker.io/library/ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfae
+fc6653c8215aa876f7762f
+#5 resolve 
+docker.io/library/ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfae
+fc6653c8215aa876f7762f done
+#5 DONE 0.0s
+#6 [ 6/10] RUN install -m 0755 -d /etc/apt/keyrings     && curl -fsSL 
+https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o 
+/etc/apt/keyrings/docker.gpg     && echo "deb [arch=$(dpkg --print-architecture)
+signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu
+jammy stable"     > /etc/apt/sources.list.d/docker.list     && apt-get update &&
+apt-get install -y docker-ce-cli     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+#7 [ 2/10] RUN apt-get update && apt-get install -y     git     rsync     curl  
+ca-certificates     gnupg     software-properties-common     && rm -rf 
+/var/lib/apt/lists/*
+#7 CACHED
+#8 [ 5/10] RUN ln -sf /usr/bin/python3.12 /usr/bin/python3     && ln -sf python3
+/usr/bin/python
+#8 CACHED
+#9 [ 3/10] RUN add-apt-repository ppa:deadsnakes/ppa     && apt-get update && 
+apt-get install -y     python3.12 python3.12-venv python3.12-dev     && rm -rf 
+/var/lib/apt/lists/*
+#9 CACHED
+#10 [ 4/10] RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.12
+#10 CACHED
+#11 [ 7/10] RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash -     &&
+apt-get install -y nodejs     && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+#12 [ 8/10] RUN npm install -g @anthropic-ai/claude-code@2.1.168
+#12 0.164 /bin/sh: 1: npm: not found
+#12 ERROR: process "/bin/sh -c npm install -g 
+@anthropic-ai/claude-code@${CLAUDE_CODE_CLI_VERSION}" did not complete 
+successfully: exit code: 127
+------
+ > [ 8/10] RUN npm install -g @anthropic-ai/claude-code@2.1.168:
+0.164 /bin/sh: 1: npm: not found
+------
+base.Dockerfile:40
+--------------------
+  38 |
+  39 |     # Claude Code CLI (pinned to avoid breaking .claude.json schema 
+changes)
+  40 | >>> RUN npm install -g 
+@anthropic-ai/claude-code@${CLAUDE_CODE_CLI_VERSION}
+  41 |
+  42 |     # pwntools for input crafting
+--------------------
+ERROR: failed to solve: process "/bin/sh -c npm install -g 
+@anthropic-ai/claude-code@${CLAUDE_CODE_CLI_VERSION}" did not complete 
+successfully: exit code: 127
+FAIL crs-bug-finding-claude-code
+Error (crs-bug-finding-claude-code): Command failed with exit code 1:
+docker buildx bake -f 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/crs_src/crs-bug-finding-claude-
+code/oss-crs/docker-bake.hcl
+
+#0 building with "default" instance using docker driver
+#1 [internal] load local bake definitions
+#1 reading 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/crs_src/crs-bug-finding-claude-
+code/oss-crs/docker-bake.hcl 1.47kB / 1.47kB done
+#1 DONE 0.0s
+#2 [internal] load build definition from base.Dockerfile
+#2 transferring dockerfile: 1.77kB done
+#2 DONE 0.0s
+#3 [internal] load metadata for docker.io/library/ubuntu:22.04
+#3 DONE 0.3s
+#4 [internal] load .dockerignore
+#4 transferring context: 340B done
+#4 DONE 0.0s
+#5 [ 1/10] FROM 
+docker.io/library/ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfae
+fc6653c8215aa876f7762f
+#5 resolve 
+docker.io/library/ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfae
+fc6653c8215aa876f7762f done
+#5 DONE 0.0s
+#6 [ 6/10] RUN install -m 0755 -d /etc/apt/keyrings     && curl -fsSL 
+https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o 
+/etc/apt/keyrings/docker.gpg     && echo "deb [arch=$(dpkg --print-architecture)
+signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu
+jammy stable"     > /etc/apt/sources.list.d/docker.list     && apt-get update &&
+apt-get install -y docker-ce-cli     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+#7 [ 2/10] RUN apt-get update && apt-get install -y     git     rsync     curl  
+ca-certificates     gnupg     software-properties-common     && rm -rf 
+/var/lib/apt/lists/*
+#7 CACHED
+#8 [ 5/10] RUN ln -sf /usr/bin/python3.12 /usr/bin/python3     && ln -sf python3
+/usr/bin/python
+#8 CACHED
+#9 [ 3/10] RUN add-apt-repository ppa:deadsnakes/ppa     && apt-get update && 
+apt-get install -y     python3.12 python3.12-venv python3.12-dev     && rm -rf 
+/var/lib/apt/lists/*
+#9 CACHED
+#10 [ 4/10] RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.12
+#10 CACHED
+#11 [ 7/10] RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash -     &&
+apt-get install -y nodejs     && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+#12 [ 8/10] RUN npm install -g @anthropic-ai/claude-code@2.1.168
+#12 0.164 /bin/sh: 1: npm: not found
+#12 ERROR: process "/bin/sh -c npm install -g 
+@anthropic-ai/claude-code@${CLAUDE_CODE_CLI_VERSION}" did not complete 
+successfully: exit code: 127
+------
+ > [ 8/10] RUN npm install -g @anthropic-ai/claude-code@2.1.168:
+0.164 /bin/sh: 1: npm: not found
+------
+base.Dockerfile:40
+--------------------
+  38 |
+  39 |     # Claude Code CLI (pinned to avoid breaking .claude.json schema 
+changes)
+  40 | >>> RUN npm install -g 
+@anthropic-ai/claude-code@${CLAUDE_CODE_CLI_VERSION}
+  41 |
+  42 |     # pwntools for input crafting
+--------------------
+ERROR: failed to solve: process "/bin/sh -c npm install -g 
+@anthropic-ai/claude-code@${CLAUDE_CODE_CLI_VERSION}" did not complete 
+successfully: exit code: 127

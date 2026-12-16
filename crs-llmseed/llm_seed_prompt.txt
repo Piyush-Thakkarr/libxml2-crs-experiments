@@ -1,0 +1,6 @@
+You are writing starting seeds for a libFuzzer harness called HARNESS_NAME. The project source is in /work/src. Only read files under /work/src, and only write files under /work.
+
+1. Find the fuzz target source for this harness: the file that defines LLVMFuzzerTestOneInput and builds the HARNESS_NAME binary. Read exactly how it turns the input bytes into calls, including any helper functions it uses to split or decode the input.
+2. Read the library code that this harness reaches, and pick the parts that are complex and easy to get wrong.
+3. Write /work/gen.py, a Python 3 script that writes SEED_COUNT seed files into /work/llm_seeds. Each file must use the exact byte format the harness expects, and each should aim at a different deep code path from step 2. Mix inputs that should be accepted with ones that should be rejected in interesting ways.
+4. Run python3 /work/gen.py and check that the files are there.

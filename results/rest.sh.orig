@@ -1,0 +1,12 @@
+#!/bin/bash
+export PATH="$HOME/.local/bin:$PATH"; cd /workspaces/oss-crs
+sed -n '/^run_one()/,/^}/p' /workspaces/queue.sh > /tmp/fn.sh; . /tmp/fn.sh
+run_one lane3 435781342 reader 1 /workspaces/seeds/xml-reader
+run_one lane3 424242614 schema 1 /workspaces/seeds/xml-schema
+run_one lane1 435781342 reader 2 ""
+run_one lane1 424242614 schema 2 ""
+run_one lane1b 435781342 reader 2 /workspaces/seeds/own-reader
+run_one lane1b 424242614 schema 2 /workspaces/seeds/own-schema
+run_one lane3 435781342 reader 2 /workspaces/seeds/xml-reader
+run_one lane3 424242614 schema 2 /workspaces/seeds/xml-schema
+echo "ALL FINISHED"

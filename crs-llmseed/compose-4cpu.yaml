@@ -1,0 +1,14 @@
+# crs-llmseed on a 4 core / 16 GB GitHub Codespace.
+# The OAuth token comes from CLAUDE_CODE_OAUTH_TOKEN in the shell or oss-crs/.env. Never commit .env.
+run_env: local
+docker_registry: local
+oss_crs_infra:
+  cpuset: "0-3"
+  memory: "6G"
+crs-llmseed:
+  source:
+    local_path: /workspaces/crs-llmseed
+  cpuset: "0-3"
+  memory: "6G"
+  additional_env:
+    CLAUDE_CODE_OAUTH_TOKEN: "${CLAUDE_CODE_OAUTH_TOKEN}"

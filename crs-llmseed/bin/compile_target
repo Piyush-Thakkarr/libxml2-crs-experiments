@@ -1,0 +1,12 @@
+#!/bin/bash
+# Same as crs-libfuzzer's build step, plus a copy of the project source
+# (without git history) so the run step can show the harness code to an LLM.
+set -e
+
+PROJ_DIR=$(pwd)
+compile
+libCRS submit-build-output $OUT build
+
+mkdir -p /tmp/crs-src
+rsync -a --exclude .git "$PROJ_DIR"/ /tmp/crs-src/
+libCRS submit-build-output /tmp/crs-src src

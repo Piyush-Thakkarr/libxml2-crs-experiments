@@ -23,19 +23,23 @@ for log in sorted(glob.glob(os.path.join(res_dir, 'lane*', 'bug*-run*.log'))):
     # the run dir whose name starts with the epoch closest after START
     cands = [k for k in run_dirs if start - 5 <= k <= start + 300]
     rd = run_dirs[min(cands)] if cands else None
-    seed_in, first = '', ''
+    seed_in, first, cov = '', '', ''
     if rd:
         for e in glob.glob(os.path.join(rd, 'crs', '*', '*', 'LOG_DIR', h, 'stderr.log')):
-            m = re.search(r'INFO: -fork=\d+: (\d+) seed inputs', open(e, errors='replace').read())
+            et = open(e, errors='replace').read()
+            m = re.search(r'INFO: -fork=\d+: (\d+) seed inputs', et)
             if m:
                 seed_in = m.group(1)
+            c = re.findall(r'cov: (\d+) ft: (\d+)', et)
+            if c:
+                cov = c[-1][0]
         pf = glob.glob(os.path.join(rd, 'crs', '*', '*', 'SUBMIT_DIR', h, 'povs', '*'))
         if pf:
             first = str(int(min(os.path.getmtime(p) for p in pf) - (min(cands))))
-    rows.append((lane, bug, h, run, seed_in or '?', povs.group(1) if povs else '?',
+    rows.append((lane, bug, h, run, seed_in or '?', cov or '?', povs.group(1) if povs else '?',
                  first or '-', 'yes' if ended else 'cut off'))
 
-print('| lane | bug | harness | run | seeds at start | POV files | first crash after (s) | finished |')
-print('|---|---|---|---|---|---|---|---|')
+print('| lane | bug | harness | run | seeds at start | coverage at end | POV files | first crash after (s) | finished |')
+print('|---|---|---|---|---|---|---|---|---|')
 for r in rows:
     print('| ' + ' | '.join(r) + ' |')
