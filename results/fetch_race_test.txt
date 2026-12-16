@@ -1,0 +1,6 @@
+date: 2026-12-16T18:18Z
+libCRS from oss-crs 39592dc, python 3.13.18, 2 cores
+seeds in FETCH_DIR: 300, tries per mode: 10
+bg: 0 0 0 0 0 0 0 0 0 0
+no_bg: 0 0 0 0 0 0 0 0 0 0
+fetch: 300 300 300 300 300 300 300 300 300 300

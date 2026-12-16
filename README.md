@@ -59,6 +59,16 @@ Lane 2 kept failing to build on this Codespace because of broken package downloa
 
 **2. Seeds passed with `--seed-dir` often arrive after libFuzzer has started, and then they don't count.** The crs-libfuzzer wrapper starts the seed fetch in the background and launches libFuzzer right away. Out of the 6 crs-libfuzzer runs I gave seeds to, only 2 started with them (321 of 366 and 330 of 378). The other 4 started with 0 seed inputs, even though the seeds did land in the corpus folder later (for the lane 1b schema run, all 233 unique schema seeds show up among the seeds the CRS submitted). The coverage shows late seeds were not used: those 4 runs ended at about the same coverage as runs with no seeds at all, around 2000 to 2200 edges on schema and around 2900 to 3200 on reader, while the 2 runs that started with seeds reached about 8500 on reader. Because of this I dropped the second schema run of lanes 1b and 3 and tested the schema seeds with plain libFuzzer instead, see finding 4.
 
+Why it happens, from the code: libCRS `register-fetch-dir` forks into a daemon before its first copy, see `DaemonContext` in `libCRS/libCRS/cli/main.py`, so the command returns before any seed is copied, with or without the `&`. And libFuzzer in fork mode lists the corpus folder only once at start in `FuzzerFork.cpp`, and gives its jobs `-reload=0`, so `-reload=1` does not bring late seeds in. `scripts/fetch_race_test.sh` checks the first part without docker: 300 seeds in FETCH_DIR, 10 tries per mode, counting what is in the corpus folder right when the command returns. Output in `results/fetch_race_test.txt`:
+
+| how the seeds are fetched | seeds there on return |
+|---|---|
+| `register-fetch-dir seed DIR &`, what the wrapper does now | 0 in all 10 tries |
+| `register-fetch-dir seed DIR` without `&` | 0 in all 10 tries |
+| `libCRS fetch seed DIR` | 300 in all 10 tries |
+
+So the fix is a `libCRS fetch seed` that finishes before libFuzzer starts, keeping `register-fetch-dir` for seeds that come later. naksh00x also points at the background fetch in oss-crs PR #692.
+
 **3. Whether the run starts with seeds decides whether bug 435781342 gets found.** Every reader run that started with seeds found it (3 of 3, including crs-llmseed), and every reader run that started with 0 seeds found nothing in 15 minutes (0 of 4). The crash is not the use after free that ARVO recorded. It is libxml2's fuzzing only check for an internal error, raised from `xmlCtxtVErr`, the function the fix commit changed. To check it is the same bug I rebuilt libxml2 the same way at two commits and replayed the input:
 
 | libxml2 commit | result |
@@ -137,6 +147,10 @@ scripts/run_direct.sh own <image> <build out dir> schema 900 /workspaces/results
 # lane 4 (crs-llmseed) and lane 2 (crs-bug-finding-claude-code)
 scripts/lane4.sh
 scripts/lane2_last.sh
+
+# seed fetch timing test, no docker needed
+python3 -m venv /tmp/lv && /tmp/lv/bin/pip install -e /workspaces/oss-crs/libCRS
+scripts/fetch_race_test.sh /tmp/lv/bin/libCRS 300 10
 
 # table
 scripts/summarize.py /workspaces/results /workspaces/oss-crs/.oss-crs-workdir
