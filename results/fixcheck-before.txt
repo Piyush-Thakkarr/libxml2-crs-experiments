@@ -1,0 +1,5 @@
+nohup: ignoring input
+BEFORE FIX: 149c04c0 html: Escape < and > when serializing attributes
+COMPILE_EXIT=0
+Unexpected internal error: %s: %s
+DONE

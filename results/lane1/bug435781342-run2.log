@@ -1,0 +1,89 @@
+START 1797432535 lane=lane1 bug=435781342 harness=reader run=2
+Init CRS: crs-libfuzzer
+START Git Fetch
+Command: git fetch --recurse-submodules origin main
+CWD: 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/../crs_src/crs-lib
+fuzzer
+From https://github.com/Team-Atlanta/crs-libfuzzer
+ * branch            main       -> FETCH_HEAD
+OK Git Fetch
+START Git Reset
+Command: git reset --hard origin/main
+CWD: 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/../crs_src/crs-lib
+fuzzer
+HEAD is now at dd60bdb feat: build builder dockerfile using nix to support 
+offline builds
+OK Git Reset
+Validate Configuration for Running
+START Validate required inputs for CRS targets
+OK Validate required inputs for CRS targets
+START Validate required environment variables for CRS targets
+OK Validate required environment variables for CRS targets
+CRS Compose Check Target Built
+START crs-libfuzzer
+START Check build outputs for build
+START 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/builds/179
+7413335wg40hk/crs/crs-libfuzzer/libxml2-vul-435781342_17076471ea05/BUILD_OUT_DIR
+/build
+OK 
+/workspaces/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/builds/179
+7413335wg40hk/crs/crs-libfuzzer/libxml2-vul-435781342_17076471ea05/BUILD_OUT_DIR
+/build
+OK Check build outputs for build
+OK crs-libfuzzer
+CRS Compose Run
+START Prepare Running Environment
+START Clean up exchange directory
+OK Clean up exchange directory
+START Clean up shared directories
+START Clean up shared directory for crs-libfuzzer
+OK Clean up shared directory for crs-libfuzzer
+OK Clean up shared directories
+START Prepare combined docker compose file
+OK Prepare combined docker compose file
+START Build docker images in the combined docker compose file
+Info: Building Docker images with docker-compose
+Command: docker compose -p crs_compose_1797432536e91ax9 -f 
+/tmp/9rd0o4b9tt/docker-compose.yaml build
+CWD: .
+time="2026-12-16T14:48:57Z" level=warning msg="No services to build"
+OK Build docker images in the combined docker compose file
+OK Prepare Running Environment
+START Run CRSs!
+Info: Bringing up services with docker-compose
+Command: docker compose -p crs_compose_1797432536e91ax9 -f 
+/tmp/9rd0o4b9tt/docker-compose.yaml up --abort-on-container-exit
+CWD: .
+ Network crs_compose_1797432536e91ax9-crs-libfuzzer-network Creating
+ Network crs_compose_1797432536e91ax9-crs-libfuzzer-network Creating
+ Network crs_compose_1797432536e91ax9-infra-only-network Creating
+ Network crs_compose_1797432536e91ax9-infra-only-network Creating
+ Network crs_compose_1797432536e91ax9-network Creating
+ Network crs_compose_1797432536e91ax9-network Creating
+ Network crs_compose_1797432536e91ax9-infra-only-network Created
+ Network crs_compose_1797432536e91ax9-infra-only-network Created
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Creating
+ Network crs_compose_1797432536e91ax9-crs-libfuzzer-network Created
+ Network crs_compose_1797432536e91ax9-crs-libfuzzer-network Created
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Created
+ Network crs_compose_1797432536e91ax9-network Created
+ Network crs_compose_1797432536e91ax9-network Created
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Creating
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Creating
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Creating
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Created
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Created
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Created
+Attaching to crs-libfuzzer_fuzzer-1
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Starting
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Starting
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Starting
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Starting
+crs-libfuzzer_fuzzer-1  | reader
+ Container crs_compose_1797432536e91ax9-crs-libfuzzer_fuzzer-1 Started
+ Container crs_compose_1797432536e91ax9-oss-crs-exchange-1 Started
+ Container crs_compose_1797432536e91ax9-oss-crs-builder-sidecar-1 Started
+ Container crs_compose_1797432536e91ax9-oss-crs-runner-sidecar-1 Started

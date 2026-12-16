@@ -1,0 +1,10 @@
+# crs-libfuzzer on a 4 core / 16 GB GitHub Codespace.
+# Copy to oss-crs/example/crs-libfuzzer/my-compose.yaml
+run_env: local
+docker_registry: local
+oss_crs_infra:
+  cpuset: "0-3"
+  memory: "6G"
+crs-libfuzzer:
+  cpuset: "0-3"
+  memory: "6G"

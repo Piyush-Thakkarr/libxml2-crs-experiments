@@ -1,0 +1,17 @@
+# crs-bug-finding-claude-code on a 4 core / 16 GB GitHub Codespace, using OAuth.
+# Copy to oss-crs/example/crs-bug-finding-claude-code/my-oauth.yaml
+# The token is read from CLAUDE_CODE_OAUTH_TOKEN in the shell or in oss-crs/.env.
+# Never commit .env.
+run_env: local
+docker_registry: local
+oss_crs_infra:
+  cpuset: "0-3"
+  memory: "4G"
+crs-bug-finding-claude-code:
+  cpuset: "0-3"
+  memory: "8G"
+  llm_budget: 10
+  additional_env:
+    CRS_AGENT: claude_code
+    ANTHROPIC_MODEL: claude-opus-4-8
+    CLAUDE_CODE_OAUTH_TOKEN: "${CLAUDE_CODE_OAUTH_TOKEN}"

@@ -1,0 +1,8 @@
+nohup: ignoring input
+AT FIX: 152fbb60 parser: Make sure to stop parser before checking max errors
+COMPILE_EXIT=0
+  adding: vid-7 (deflated 66%)
+  adding: vid-8 (deflated 65%)
+  adding: vid-9 (deflated 66%)
+Executed /pov/b315f5a5278c94927ef1dd3ce55f2bf3 in 44 ms
+DONE
