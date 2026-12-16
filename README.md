@@ -50,8 +50,12 @@ Lane 2 kept failing to build on this Codespace because of broken package downloa
 | lane3 | 435781342 | reader | 2 | 0 | 2941 | 0 | - | yes |
 | lane4 | 424242614 | schema | 1 | 229 | 10219 | 0 | - | yes |
 | lane4 | 435781342 | reader | 1 | 354 | 9252 | 2 | 623 | yes |
+| lane4 | 424242614 | schema | 2 | ? | 10432 | 0 | - | yes |
+| lane4 | 424242614 | schema | 3 | ? | 10949 | 0 | - | yes |
+| lane4 | 435781342 | reader | 2 | ? | 9152 | 1 | 272 | yes |
+| lane4 | 435781342 | reader | 3 | ? | 9312 | 1 | 159 | yes |
 
-"first crash after" is seconds from the start of the run to the first crash file. It includes container start up, and for lane 4 the LLM step, so treat it as rough. The lane 2 schema crash is not the ARVO bug, see finding 6.
+"first crash after" is seconds from the start of the run to the first crash file. It includes container start up, and for lane 4 the LLM step, so treat it as rough. The lane 2 schema crash is not the ARVO bug, see finding 6, and neither is the lane 4 reader run 3 crash file, see finding 5.
 
 ## What I found
 
@@ -87,14 +91,24 @@ So the input is fixed by the same commit. See `scripts/check_fix.sh` and the inp
 
 So the LLM seeds reached about 17% more code edges in the same time, but this is one run each and neither run found the bug. Logs are in `results/direct/`.
 
-**5. crs-llmseed, my small CRS, found the reader bug and reached about 5 times the schema coverage of crs-libfuzzer, but found no schema crash.** It ran through the same OSS-CRS path with the same 4 cores and 15 minutes, and its LLM step counts against those 15 minutes.
+**5. crs-llmseed, my small CRS, found the reader bug in 2 of 3 runs and reached about 5 times the schema coverage of crs-libfuzzer, but it never found a schema crash.** It ran through the same OSS-CRS path with the same 4 cores and 15 minutes per run, and its LLM step counts against those 15 minutes. Run 1 of each bug is from the first batch, runs 2 and 3 were added later to check the numbers were not a fluke.
 
-| bug | LLM step | LLM seeds | inputs at start | coverage at end | crashes |
-|---|---|---|---|---|---|
-| 435781342, reader | 137 s | 40 | 354 | 9252 | 2, first after 623 s |
-| 424242614, schema | 161 s | 40 | 229 | 10219 | 0 |
+| bug | run | inputs at start | coverage at end | crash files | first crash after | replays as the ARVO bug |
+|---|---|---|---|---|---|---|
+| 435781342, reader | 1 | 354 | 9252 | 2 | 623 s | yes |
+| 435781342, reader | 2 | ? | 9152 | 1 | 272 s | yes |
+| 435781342, reader | 3 | ? | 9312 | 1 | 159 s | no |
+| 424242614, schema | 1 | 229 | 10219 | 0 | - | - |
+| 424242614, schema | 2 | ? | 10432 | 0 | - | - |
+| 424242614, schema | 3 | ? | 10949 | 0 | - | - |
 
-For comparison, every crs-libfuzzer schema run ended between 2000 and 2200 edges, and its seeded reader runs at about 8500. On the reader bug it was slower than the faster crs-libfuzzer run (623 s against 355 s), and the first 2 to 3 minutes of each run go to the LLM. This is one run per bug, so it shows the CRS works end to end and fixes the seed problems from findings 1 and 2. It does not show that it finds bugs faster.
+I did not record inputs at start for runs 2 and 3, so those cells are blank.
+
+On the schema harness the three runs ended at 10219, 10432 and 10949 edges, a mean of about 10500. All four crs-libfuzzer schema runs ended between 2000 and 2201. So the gap is about 5 times, and it now rests on 3 runs against 4 instead of 1 against 4. None of the six schema runs found the ARVO heap buffer overflow.
+
+On the reader harness the three runs ended at 9152 to 9312 edges, close to the seeded crs-libfuzzer runs at about 8500. Two of the three produced a crash file that replays as the ARVO bug, aborting with "Unexpected internal error" at 149c04c0 and running clean at 152fbb60. The run 3 file does not. It runs clean at both commits, taking 10.3 s before the fix and 0.115 s after, so it looks like a slow input that libFuzzer saved rather than the bug. Both checks are in `results/fixcheck-lane4-extra.txt`.
+
+So this CRS fixes the seed problems from findings 1 and 2 and finds the reader bug repeatedly, 2 of 3 here plus 3 of 3 for seeded crs-libfuzzer runs in finding 3. Three runs per bug is still small, and the first crash times include container start up and the LLM step, which is why run 3 of the reader reads as 159 s. It does not show this CRS finds bugs faster than crs-libfuzzer, whose best seeded reader run was 355 s.
 
 **6. The LLM agent CRS, crs-bug-finding-claude-code, found neither target bug, but it found a different crash in the schema harness twice.** It ran with Claude Code over OAuth (`configs/claude-code-oauth-4cpu.yaml`), 4 cores, 15 minutes per run. On the reader bug it wrote its own test inputs and found nothing. On the schema harness both runs I have ended with one crash each, and both replay as the same thing: an AddressSanitizer stack overflow from deep recursion in `xmlFAParseCharGroup` in `xmlregexp.c`, on inputs of about 195 to 200 KB. That is not the ARVO heap buffer overflow. One of the two schema runs overlapped with a build and another run on the same cores, so its log is kept apart in `results/lane2/failed/`. I have not checked whether this recursion still exists in current libxml2, so I am not publishing those inputs here.
 
