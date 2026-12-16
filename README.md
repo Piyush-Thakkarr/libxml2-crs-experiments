@@ -51,7 +51,7 @@ Lane 2 kept failing to build on this Codespace because of broken package downloa
 | lane4 | 424242614 | schema | 1 | 229 | 10219 | 0 | - | yes |
 | lane4 | 435781342 | reader | 1 | 354 | 9252 | 2 | 623 | yes |
 
-"first crash after" is seconds from the start of the run to the first crash file. It includes container start up, and for lane 4 the LLM step, so treat it as rough.
+"first crash after" is seconds from the start of the run to the first crash file. It includes container start up, and for lane 4 the LLM step, so treat it as rough. The lane 2 schema crash is not the ARVO bug, see finding 6.
 
 ## What I found
 
